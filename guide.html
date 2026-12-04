@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="和江城小导游聊聊武汉的景点、过早文化和游览路线。">
+  <title>江城小导游｜江城手记</title>
+  <link rel="icon" href="assets/images/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <script defer src="config/guide-config.js"></script>
+  <script defer src="js/guide.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="wordmark" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span>江城手记<small>WUHAN FIELD NOTES</small></span></a>
+      <nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="login.html">旅人通行证</a>
+        <a href="scenery.html">寻景</a>
+        <a href="food.html">过早</a>
+        <a href="culture.html">拾忆</a>
+        <a href="guide.html" aria-current="page">江城小导游</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+
+    <section class="wrap page guide-page">
+      <header class="page-heading">
+        <p class="kicker">CITY GUIDE / 出行帮手</p>
+        <h1>江城小导游</h1>
+        <p class="intro">把出游的时间、范围和兴趣告诉导游，让它帮你整理武汉的游览思路。</p>
+      </header>
+      <div class="guide-layout">
+        <section class="guide-panel" aria-labelledby="guide-title">
+          <div class="guide-top"><h2 id="guide-title">导游服务</h2><span id="guide-badge" class="guide-badge" hidden></span></div>
+          <div class="guide-body">
+            <div><h3 id="guide-state" role="status">正在准备导游</h3><p id="guide-info" class="metadata">在线导游需要网络连接。</p></div>
+            <a id="guide-external" class="button primary" target="_blank" rel="noopener noreferrer" hidden>在新窗口打开导游</a>
+          </div>
+          <div id="guide-embed" hidden></div>
+        </section>
+        <aside class="guide-prompts" aria-labelledby="prompts-title"><h2 id="prompts-title">可以这样问</h2>
+          <ul>
+            <li><span>我只有半天，想体验武汉过早，尽量少走路。</span><button class="copy-button" type="button" aria-label="复制提问：我只有半天，想体验武汉过早，尽量少走路。">复制</button></li>
+            <li><span>第一次来武汉，推荐几个有代表性的景点。</span><button class="copy-button" type="button" aria-label="复制提问：第一次来武汉，推荐几个有代表性的景点。">复制</button></li>
+            <li><span>我想了解武汉长江大桥的历史。</span><button class="copy-button" type="button" aria-label="复制提问：我想了解武汉长江大桥的历史。">复制</button></li>
+          </ul>
+          <p id="copy-status" class="feedback" role="status"></p>
+          <textarea id="copy-manual" rows="3" readonly aria-label="手动复制提问" hidden></textarea>
+        </aside>
+      </div>
+      <p class="network-note"><strong>网络说明</strong> 在线导游需要网络连接。其余五个页面的内容、图片、搜索和演示登录均可在离线时打开使用。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span>江城手记<small>我的家乡 · 湖北武汉</small></span></a>
+      <div class="footer-links"><a href="culture.html#sources">资料与素材来源</a><a href="#main">回到页首 ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

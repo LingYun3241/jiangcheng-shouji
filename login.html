@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="领取江城手记的课堂演示通行证。">
+  <title>旅人通行证｜江城手记</title>
+  <link rel="icon" href="assets/images/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <script defer src="js/login.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="wordmark" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span>江城手记<small>WUHAN FIELD NOTES</small></span></a>
+      <nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="login.html" aria-current="page">旅人通行证</a>
+        <a href="scenery.html">寻景</a>
+        <a href="food.html">过早</a>
+        <a href="culture.html">拾忆</a>
+        <a href="guide.html">江城小导游</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+
+    <section class="wrap page">
+      <header class="page-heading">
+      <p class="kicker">TRAVEL PASS / 登记处</p>
+      <h1>旅人通行证</h1>
+      <p class="intro">演示登录，非真实身份认证。你可以随时翻阅其他章节。</p>
+    </header>
+      <div class="passport">
+        <aside class="pass-cover" aria-label="公开演示凭据">
+          <span class="kicker">JIANGCHENG · WUHAN</span><div class="pass-emblem"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h2>旅人登记卡</h2>
+          <dl><dt>演示账号</dt><dd><code>wuhan-demo</code></dd><dt>演示密码</dt><dd><code>jiangcheng2026</code></dd></dl>
+        </aside>
+        <div class="pass-form">
+          <form id="login-form" novalidate>
+            <h2>领取演示通行证</h2>
+            <label for="account">账号</label>
+            <input id="account" name="account" autocomplete="username" aria-describedby="login-feedback" required>
+            <label for="password">密码</label>
+            <div class="password-row"><input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="login-feedback" required><button id="toggle-password" class="button secondary" type="button" aria-controls="password">显示密码</button></div>
+            <p id="login-feedback" class="feedback" role="alert"></p>
+            <button class="button primary" type="submit">登录并领取</button>
+          </form>
+          <div id="pass-issued" hidden>
+            <div class="issued-stamp" aria-hidden="true">已签发</div>
+            <h2 id="login-success" tabindex="-1">通行证已签发</h2>
+            <p>当前登录状态：已登录（<strong>wuhan-demo</strong>）。</p>
+            <a class="button primary" href="scenery.html">前往寻景</a>
+            <button id="logout" class="button secondary" type="button">退出登录</button>
+          </div>
+          <p id="current-state" class="session-state" role="status">当前登录状态：未登录。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span>江城手记<small>我的家乡 · 湖北武汉</small></span></a>
+      <div class="footer-links"><a href="culture.html#sources">资料与素材来源</a><a href="#main">回到页首 ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

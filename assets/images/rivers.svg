@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#365e50" stroke-opacity=".15"/></pattern>
+    <pattern id="waves" width="34" height="15" patternUnits="userSpaceOnUse"><path d="M0 8Q8 3 17 8T34 8" fill="none" stroke="#e1eada" stroke-opacity=".44"/></pattern>
+    <path id="yangtze" d="M145 520C175 470 262 417 342 365C408 322 467 255 548 198C646 129 735 117 843 73"/>
+    <path id="han" d="M-20 168C65 175 120 248 195 268C270 288 325 250 397 274C431 285 448 292 467 263"/>
+  </defs>
+  <rect width="800" height="500" fill="#efe8d6"/>
+  <rect x="22" y="22" width="756" height="456" fill="url(#grid)" stroke="#a99d82"/>
+  <g fill="none" stroke-linecap="round">
+    <use href="#han" stroke="#355e50" stroke-width="55"/><use href="#yangtze" stroke="#355e50" stroke-width="110"/>
+    <use href="#han" stroke="#638c7c" stroke-width="50"/><use href="#yangtze" stroke="#638c7c" stroke-width="104"/>
+    <use href="#han" stroke="url(#waves)" stroke-width="46"/><use href="#yangtze" stroke="url(#waves)" stroke-width="99"/>
+  </g>
+  <g fill="#264a3e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="700" font-size="33">
+    <text x="234" y="159">汉口</text><text x="134" y="375">汉阳</text><text x="550" y="355">武昌</text>
+  </g>
+  <g fill="#fff9e8" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="700" letter-spacing="4">
+    <text x="146" y="252" transform="rotate(14 146 252)">汉江</text>
+    <text x="575" y="195" transform="rotate(-25 575 195)">长江</text>
+  </g>
+  <g fill="none" stroke="#a63f35" stroke-width="2"><circle cx="450" cy="277" r="17"/><path d="M443 260l-25-47h-65"/></g>
+  <text x="353" y="201" fill="#7e2b25" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="700">两江交汇</text>
+  <g transform="translate(715 385)" stroke="#29483d" fill="none"><circle r="27"/><path d="M0-23l7 30-7-4-7 4z" fill="#29483d"/><path d="M0 29v13M-36 0h13m46 0h13"/><text x="-7" y="-34" fill="#29483d" stroke="none" font-family="Microsoft YaHei, sans-serif" font-size="14">北</text></g>
+  <text x="47" y="63" fill="#48594e" font-family="Georgia, serif" font-size="13" letter-spacing="4">WUHAN / RIVER ATLAS</text>
+  <text x="50" y="450" fill="#5b5d4e" font-family="Microsoft YaHei, sans-serif" font-size="15" letter-spacing="2">地理示意 · 非比例地图</text>
+</svg>

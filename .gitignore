@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+
+*.log
+*.tmp
+*.bak
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+/node_modules/
+/.cache/
+/playwright-report/
+/test-results/

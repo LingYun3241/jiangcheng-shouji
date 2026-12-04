@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="五个武汉景点的探索图鉴，支持分类与关键词搜索。">
+  <title>寻景｜江城手记</title>
+  <link rel="icon" href="assets/images/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <script defer src="js/scenery.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="wordmark" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span>江城手记<small>WUHAN FIELD NOTES</small></span></a>
+      <nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="login.html">旅人通行证</a>
+        <a href="scenery.html" aria-current="page">寻景</a>
+        <a href="food.html">过早</a>
+        <a href="culture.html">拾忆</a>
+        <a href="guide.html">江城小导游</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+
+    <section class="wrap page">
+      <header class="page-heading">
+      <p class="kicker">LANDSCAPE / 风景图鉴</p>
+      <h1>寻景</h1>
+      <p class="intro">从蛇山的楼顶到汉口的老街，循着水岸，挑一处武汉慢慢看。</p>
+    </header>
+      <form id="scenery-filters" class="filter-bar" role="search">
+        <div><label for="search">搜索景点</label><input id="search" type="search" placeholder="试试 长江、骑行、老街"></div>
+        <div><label for="category">景点类别</label><select id="category"><option value="">全部类别</option><option>古迹建筑</option><option>自然风光</option><option>城市街巷</option></select></div>
+        <button class="button secondary" type="reset">清除条件</button>
+      </form>
+      <p id="result-count" class="result-count" aria-live="polite">共 5 处景点</p>
+      <div id="places" class="places">
+        <article class="place" data-category="古迹建筑" data-keywords="登高 地标 古楼 园林">
+          <img src="assets/images/tower.jpg" alt="黄鹤楼层层叠起的飞檐">
+          <div class="place-body">
+            <p class="metadata"><span>01 / 武昌 · 蛇山</span><span>古迹建筑</span></p>
+            <h2>黄鹤楼</h2>
+            <p>从楼上辨认江面、桥梁和对岸龟山，体会蛇山为什么是一处观江高地。</p>
+            <details><summary>游览笔记<span class="visually-hidden"> 黄鹤楼</span></summary>
+              <dl><dt>推荐看点</dt><dd>登楼看不同楼层的视角，在户外回望飞檐。</dd><dt>游览方式</dt><dd>步行登楼，预留时间看楼内展陈。</dd><dt>搭配游览</dt><dd>武汉长江大桥</dd></dl>
+            </details>
+          </div>
+        </article>
+        <article class="place" data-category="自然风光" data-keywords="步道 骑行 环湖 湖中道 东湖">
+          <img src="assets/images/lake.jpg" alt="东湖开阔水面与湖岸">
+          <div class="place-body">
+            <p class="metadata"><span>02 / 东湖风景区</span><span>自然风光</span></p>
+            <h2>东湖绿道</h2>
+            <p>绿道沿湖湾延伸，同一趟行程可以遇到林荫、开阔湖面和贴水的堤道。</p>
+            <details><summary>游览笔记<span class="visually-hidden"> 东湖绿道</span></summary>
+              <dl><dt>推荐看点</dt><dd>在湖中道看两侧水面，天气好时可以停下来等日落。</dd><dt>游览方式</dt><dd>挑一小段步行，或在允许骑行的路段慢骑。</dd><dt>搭配游览</dt><dd>黄鹤楼（分作同日两段）</dd></dl>
+            </details>
+          </div>
+        </article>
+        <article class="place" data-category="古迹建筑" data-keywords="地标 长江 龟山 铁路 建筑">
+          <img src="assets/images/bridge.jpg" alt="从黄鹤楼俯瞰横跨长江的钢桁架桥" loading="lazy">
+          <div class="place-body">
+            <p class="metadata"><span>03 / 武昌蛇山 ↔ 汉阳龟山</span><span>古迹建筑</span></p>
+            <h2>武汉长江大桥</h2>
+            <p>双层公铁两用桥。上层走车和行人，下层是铁路。</p>
+            <details><summary>游览笔记<span class="visually-hidden"> 武汉长江大桥</span></summary>
+              <dl><dt>推荐看点</dt><dd>在武昌侧看钢桁架与桥堡，走到桥上再回望蛇山。</dd><dt>游览方式</dt><dd>从一岸走一小段再折返，或沿人行道步行过江。</dd><dt>搭配游览</dt><dd>黄鹤楼</dd></dl>
+            </details>
+          </div>
+        </article>
+        <article class="place" data-category="自然风光" data-keywords="自然 江岸 滨江 散步 轮渡 芦苇">
+          <img src="assets/images/bund.jpg" alt="汉口江滩与长江沿岸" loading="lazy">
+          <div class="place-body">
+            <p class="metadata"><span>04 / 汉口 · 沿江大道</span><span>自然风光</span></p>
+            <h2>汉口江滩</h2>
+            <p>从沿江大道走到滨水步道，能同时看见城市楼群、江面船只和对岸的天际线。</p>
+            <details><summary>游览笔记<span class="visually-hidden"> 汉口江滩</span></summary>
+              <dl><dt>推荐看点</dt><dd>傍晚看看江面的光线。由江汉关附近进入，还能把街区和江岸放在同一次散步里。</dd><dt>游览方式</dt><dd>沿开放步道散步，按现场提示亲水。</dd><dt>搭配游览</dt><dd>江汉路</dd></dl>
+            </details>
+          </div>
+        </article>
+        <article class="place" data-category="城市街巷" data-keywords="步行 商业街 老街 老建筑 街区 江汉关">
+          <img src="assets/images/street.jpg" alt="江汉路的步行街和历史建筑立面" loading="lazy">
+          <div class="place-body">
+            <p class="metadata"><span>05 / 汉口 · 江汉关一带</span><span>城市街巷</span></p>
+            <h2>江汉路</h2>
+            <p>商业街与老建筑相邻，沿路的门廊、窗套和转角立面值得慢看。</p>
+            <details><summary>游览笔记<span class="visually-hidden"> 江汉路</span></summary>
+              <dl><dt>推荐看点</dt><dd>从江汉关附近起步，抬头看街道两侧的建筑细部。</dd><dt>游览方式</dt><dd>步行逛主街，再看相邻街巷。</dd><dt>搭配游览</dt><dd>汉口江滩</dd></dl>
+            </details>
+          </div>
+        </article>
+      </div>
+      <div id="no-results" class="notice" hidden><h2>没有找到符合条件的景点</h2><p>换一个关键词，或回到完整图鉴。</p><button class="button primary" form="scenery-filters" type="reset">恢复全部景点</button></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span>江城手记<small>我的家乡 · 湖北武汉</small></span></a>
+      <div class="footer-links"><a href="culture.html#sources">资料与素材来源</a><a href="#main">回到页首 ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>
