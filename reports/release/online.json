@@ -1,0 +1,438 @@
+{
+  "version": "v1.3.1",
+  "git": "0b6e9dd26b93c3e34b863665fca24955dd769e8f",
+  "siteVersion": 3,
+  "siteSource": "3142108d5655045c77799da8f670066941af82ac",
+  "httpsOk": 138,
+  "htmlHostScriptRemovedForComparison": 6,
+  "layout": [
+    {
+      "page": "index",
+      "mode": "auto",
+      "width": 1440,
+      "overflow": 0,
+      "images": 9,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "login",
+      "mode": "auto",
+      "width": 1440,
+      "overflow": 0,
+      "images": 0,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "scenery",
+      "mode": "auto",
+      "width": 1440,
+      "overflow": 0,
+      "images": 5,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "food",
+      "mode": "auto",
+      "width": 1440,
+      "overflow": 0,
+      "images": 5,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "culture",
+      "mode": "auto",
+      "width": 1440,
+      "overflow": 0,
+      "images": 7,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "guide",
+      "mode": "auto",
+      "width": 1440,
+      "overflow": 0,
+      "images": 2,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "index",
+      "mode": "dawn",
+      "width": 1024,
+      "overflow": 0,
+      "images": 9,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "login",
+      "mode": "dawn",
+      "width": 1024,
+      "overflow": 0,
+      "images": 0,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "scenery",
+      "mode": "dawn",
+      "width": 1024,
+      "overflow": 0,
+      "images": 5,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "food",
+      "mode": "dawn",
+      "width": 1024,
+      "overflow": 0,
+      "images": 5,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "culture",
+      "mode": "dawn",
+      "width": 1024,
+      "overflow": 0,
+      "images": 7,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "guide",
+      "mode": "dawn",
+      "width": 1024,
+      "overflow": 0,
+      "images": 2,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "index",
+      "mode": "day",
+      "width": 768,
+      "overflow": 0,
+      "images": 9,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "login",
+      "mode": "day",
+      "width": 768,
+      "overflow": 0,
+      "images": 0,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "scenery",
+      "mode": "day",
+      "width": 768,
+      "overflow": 0,
+      "images": 5,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "food",
+      "mode": "day",
+      "width": 768,
+      "overflow": 0,
+      "images": 5,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "culture",
+      "mode": "day",
+      "width": 768,
+      "overflow": 0,
+      "images": 7,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "guide",
+      "mode": "day",
+      "width": 768,
+      "overflow": 0,
+      "images": 2,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "index",
+      "mode": "dusk",
+      "width": 390,
+      "overflow": 0,
+      "images": 9,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "login",
+      "mode": "dusk",
+      "width": 390,
+      "overflow": 0,
+      "images": 0,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "scenery",
+      "mode": "dusk",
+      "width": 390,
+      "overflow": 0,
+      "images": 5,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "food",
+      "mode": "dusk",
+      "width": 390,
+      "overflow": 0,
+      "images": 5,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "culture",
+      "mode": "dusk",
+      "width": 390,
+      "overflow": 0,
+      "images": 7,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "guide",
+      "mode": "dusk",
+      "width": 390,
+      "overflow": 0,
+      "images": 2,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "index",
+      "mode": "night",
+      "width": 345,
+      "overflow": 0,
+      "images": 9,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "login",
+      "mode": "night",
+      "width": 345,
+      "overflow": 0,
+      "images": 0,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "scenery",
+      "mode": "night",
+      "width": 345,
+      "overflow": 0,
+      "images": 5,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "food",
+      "mode": "night",
+      "width": 345,
+      "overflow": 0,
+      "images": 5,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "culture",
+      "mode": "night",
+      "width": 345,
+      "overflow": 0,
+      "images": 7,
+      "broken": [],
+      "clipped": []
+    },
+    {
+      "page": "guide",
+      "mode": "night",
+      "width": 345,
+      "overflow": 0,
+      "images": 2,
+      "broken": [],
+      "clipped": []
+    }
+  ],
+  "business": [
+    {
+      "name": "home manual, autoplay, paper notebook and five images",
+      "passed": true
+    },
+    {
+      "name": "login forms, keyboard, CSS flip, stamp, refresh, logout, reissue",
+      "passed": true
+    },
+    {
+      "name": "scenery aliases, category, result count, empty, map and notes",
+      "passed": true
+    },
+    {
+      "name": "breakfast images, reading and legacy step controls",
+      "passed": true
+    },
+    {
+      "name": "culture reading progress, chapter links and three-town map",
+      "passed": true
+    },
+    {
+      "name": "guide offline search and valid online destination",
+      "passed": true
+    },
+    {
+      "name": "guide external popup, retry, prompt clipboard and success",
+      "passed": true
+    },
+    {
+      "name": "six file pages without JavaScript",
+      "passed": true
+    },
+    {
+      "name": "six pages in reduced-motion mode",
+      "passed": true
+    }
+  ],
+  "models": [
+    "index noJS 600 0",
+    "index {} PASS 1",
+    "index { disabled: true } PASS 0",
+    "index { reduced: true } PASS 1",
+    "scenery noJS 700 0",
+    "scenery {} PASS 1",
+    "scenery { disabled: true } PASS 0",
+    "scenery { reduced: true } PASS 1",
+    "scenery drag changed true",
+    "culture noJS 1233 0",
+    "culture {} PASS 1",
+    "culture { disabled: true } PASS 0",
+    "culture { reduced: true } PASS 1",
+    "culture drag changed true",
+    "stage 1",
+    "stage 2",
+    "stage 3",
+    "food noJS 412 0",
+    "food {} PASS 1",
+    "food { disabled: true } PASS 0",
+    "food { reduced: true } PASS 1",
+    "food drag changed true",
+    "mix true",
+    "拌匀了，面条已裹上芝麻酱。",
+    "login noJS 194 0",
+    "login {} PASS 1",
+    "login { disabled: true } PASS 0",
+    "login { reduced: true } PASS 1",
+    "guide noJS 473 0",
+    "guide {} PASS 1",
+    "guide { disabled: true } PASS 0",
+    "guide { reduced: true } PASS 1"
+  ],
+  "media": {
+    "desktop": [
+      {
+        "name": "initial",
+        "passed": true
+      },
+      {
+        "name": "film 0 play and pause",
+        "passed": true
+      },
+      {
+        "name": "film 0 drag forward and backward",
+        "passed": true
+      },
+      {
+        "name": "film 0 fullscreen controls",
+        "passed": true
+      },
+      {
+        "name": "film 1 play and pause",
+        "passed": true
+      },
+      {
+        "name": "film 1 drag forward and backward",
+        "passed": true
+      },
+      {
+        "name": "film 1 fullscreen controls",
+        "passed": true
+      },
+      {
+        "name": "playing switch and title reset",
+        "passed": true
+      },
+      {
+        "name": "playing visibility pause and no autoplay on return",
+        "passed": true
+      },
+      {
+        "name": "force failure and retry",
+        "passed": true
+      }
+    ],
+    "mobile": [
+      {
+        "name": "initial",
+        "passed": true
+      },
+      {
+        "name": "film 0 play and pause",
+        "passed": true
+      },
+      {
+        "name": "film 0 drag forward and backward",
+        "passed": true
+      },
+      {
+        "name": "film 0 fullscreen controls",
+        "passed": true
+      },
+      {
+        "name": "film 1 play and pause",
+        "passed": true
+      },
+      {
+        "name": "film 1 drag forward and backward",
+        "passed": true
+      },
+      {
+        "name": "film 1 fullscreen controls",
+        "passed": true
+      },
+      {
+        "name": "playing switch and title reset",
+        "passed": true
+      },
+      {
+        "name": "playing visibility pause and no autoplay on return",
+        "passed": true
+      },
+      {
+        "name": "force failure and retry",
+        "passed": true
+      }
+    ]
+  }
+}
