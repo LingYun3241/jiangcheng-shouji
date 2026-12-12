@@ -280,6 +280,15 @@ test("时段系统支持 auto 与四种手动时段，并保留用户优先级",
   assert.equal(time.getActual(), "dawn");
 });
 
+test("Sites 无扩展名地址保留自动时段", () => {
+  for (const [pathname, expected] of [["/", "day"], ["/scenery", "dusk"], ["/food", "dawn"], ["/culture", "night"]]) {
+    const { window } = loadClassicScript("js/time-of-day.js", {
+      window: { location: { pathname, search: "" } }
+    });
+    assert.equal(window.JiangchengTime.getActual(), expected);
+  }
+});
+
 test("时段系统支持 ?tod 参数覆盖且不写入存储", () => {
   const { window, document, storage } = loadClassicScript("js/time-of-day.js", {
     window: { location: { pathname: "/culture.html", search: "?tod=dawn" } }

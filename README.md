@@ -1,6 +1,6 @@
 # 江城手记 · Wuhan Field Notes
 
-[GitHub 仓库](https://github.com/LingYun3241/jiangcheng-shouji) · v1.3.0
+[GitHub 仓库](https://github.com/LingYun3241/jiangcheng-shouji) · v1.3.1 · [公开站点](https://jiangcheng-shouji.amazingapple9.chatgpt.site)
 
 《我的家乡·湖北武汉》期末考核网站。以武汉旅行手账为主题，从两江三镇、景点、过早、江岸日常和真实夜景影像介绍武汉。
 
@@ -172,4 +172,4 @@ node tools/check-budget.mjs
 
 [最终验收报告](docs/江城手记目标模式开发验收报告.md) · [任务矩阵](docs/江城手记_非3D任务完成矩阵.md) · [3D 清单](docs/江城手记_剩余3D建模任务清单.md) · [视觉调整](specs/3d-finalization/final-review.md)
 
-预算脚本分别统计页面脚本和按需模型。首屏停留自动触发的模型须结合浏览器瀑布复核。v1.3.0 的首页、导游及两项脚本偏差见验收报告，原预算保留。
+预算脚本分别统计页面脚本和按需模型。首屏停留自动触发的模型须结合浏览器瀑布复核。v1.3.0 签认的首页、导游及两项脚本偏差见验收报告，原预算保留。

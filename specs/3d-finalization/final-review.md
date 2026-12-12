@@ -183,3 +183,7 @@ Chrome 实测 1440、768 像素本地 HTTP 和 390 像素离线直开均加载�
 [午间全页](../../reports/guide-refresh/1440-day.jpg) · [夜间全页](../../reports/guide-refresh/1440-night.jpg) · [1024 暮](../../reports/guide-refresh/1024-dusk.jpg) · [768 晨](../../reports/guide-refresh/768-dawn.jpg) · [390 午](../../reports/guide-refresh/390-day.jpg) · [345 夜](../../reports/guide-refresh/345-night.jpg)
 
 [问询亭特写](../../reports/guide-refresh/kiosk.png) · [SVG](../../reports/guide-refresh/svg.jpg) · [1024 聊天](../../reports/guide-refresh/1024-dusk-chat.jpg) · [390 聊天](../../reports/guide-refresh/390-day-chat.jpg) · [模拟 503](../../reports/guide-refresh/failure-503.jpg) · [离线检索](../../reports/guide-refresh/offline.jpg)
+
+## FIX-RELEASE-05 · Sites 自动时段
+
+2026-12-12，v1.3.0 公网把 HTML 地址重定向到无扩展名路径。自动时段仅识别 .html，寻景、过早、拾忆误用午间。新增无扩展名回归先复现 day 与 dusk 不符，再令页面名匹配两种路径，保留根路径和 file 语义。v1.3.1 只改这一处运行脚本，未增加原签认的 JS 上界。旧标签保留。

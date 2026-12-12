@@ -23,7 +23,7 @@
   let urlOverride = "";
 
   function pageName() {
-    const match = window.location.pathname.match(/([a-z-]+)\.html$/i);
+    const match = window.location.pathname.match(/\/([a-z-]+)(?:\.html)?$/i);
     return match ? match[1].toLowerCase() : "index";
   }
 
