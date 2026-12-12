@@ -6,8 +6,15 @@
   <meta name="description" content="五个武汉景点的探索图鉴，支持分类与关键词搜索。">
   <title>寻景｜江城手记</title>
   <link rel="icon" href="assets/images/seal.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css">
-  <script defer src="js/scenery.js"></script>
+  <link rel="stylesheet" href="css/site.css?v=scenery-1">
+  <script defer src="js/boot.js"></script>
+  <script defer src="js/motion.js"></script>
+  <script defer src="js/paper-texture.js"></script>
+  <script defer src="js/time-of-day.js"></script>
+  <script defer src="js/status.js"></script>
+  <script defer src="js/scenery-map.js"></script>
+  <script defer src="js/scenery.js?v=scenery-1"></script>
+  <script defer src="js/view-transition.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -22,86 +29,209 @@
         <a href="culture.html">拾忆</a>
         <a href="guide.html">江城小导游</a>
       </nav>
+      <div class="tod-switch" data-tod-switch></div>
     </div>
   </header>
   <main id="main" tabindex="-1">
-
-    <section class="wrap page">
+    <section class="wrap page scenery-page">
       <header class="page-heading">
-      <p class="kicker">LANDSCAPE / 风景图鉴</p>
-      <h1>寻景</h1>
-      <p class="intro">从蛇山的楼顶到汉口的老街，循着水岸，挑一处武汉慢慢看。</p>
-    </header>
+        <p class="kicker">LANDSCAPE / 风景图鉴</p>
+        <h1>寻景</h1>
+        <p class="intro">从蛇山的楼顶到汉口的老街，循着水岸，挑一处武汉慢慢看。</p>
+      </header>
+
+      <section class="scenery-map" data-scenery-map aria-labelledby="scenery-map-title">
+        <div class="scenery-map-head">
+          <div>
+            <p class="kicker">RIVER ATLAS / 两江三镇</p>
+            <h2 id="scenery-map-title">循着水岸找景点</h2>
+          </div>
+          <p>示意，非比例／非导航地图。依据页面现有岸别文字摆放，未使用精确坐标。</p>
+        </div>
+        <div class="scenery-map-stage">
+          <svg class="scenery-map-art" viewBox="0 0 800 500" role="img" aria-labelledby="scenery-map-svg-title scenery-map-svg-desc">
+            <title id="scenery-map-svg-title">两江三镇景点示意图</title>
+            <desc id="scenery-map-svg-desc">长江与汉江将武汉分为武昌、汉口和汉阳，五处景点按页面文字中的岸别关系示意摆放。</desc>
+            <defs>
+              <pattern id="scenery-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#365e50" stroke-opacity=".15"/></pattern>
+              <pattern id="scenery-waves" width="34" height="15" patternUnits="userSpaceOnUse"><path d="M0 8Q8 3 17 8T34 8" fill="none" stroke="#e1eada" stroke-opacity=".5"/></pattern>
+            </defs>
+            <rect width="800" height="500" fill="#efe8d6"/>
+            <rect x="22" y="22" width="756" height="456" fill="url(#scenery-grid)" stroke="#a99d82"/>
+            <g fill="none" stroke-linecap="round">
+              <path d="M-20 168C65 175 120 248 195 268C270 288 325 250 397 274C431 285 448 292 467 263" stroke="#355e50" stroke-width="55"/>
+              <path d="M145 520C175 470 262 417 342 365C408 322 467 255 548 198C646 129 735 117 843 73" stroke="#355e50" stroke-width="110"/>
+              <path d="M-20 168C65 175 120 248 195 268C270 288 325 250 397 274C431 285 448 292 467 263" stroke="#638c7c" stroke-width="50"/>
+              <path d="M145 520C175 470 262 417 342 365C408 322 467 255 548 198C646 129 735 117 843 73" stroke="#638c7c" stroke-width="104"/>
+              <path data-map-draw pathLength="1" d="M-20 168C65 175 120 248 195 268C270 288 325 250 397 274C431 285 448 292 467 263" stroke="#e1eada" stroke-width="3"/>
+              <path data-map-draw pathLength="1" d="M145 520C175 470 262 417 342 365C408 322 467 255 548 198C646 129 735 117 843 73" stroke="#e1eada" stroke-width="4"/>
+              <path d="M-20 168C65 175 120 248 195 268C270 288 325 250 397 274C431 285 448 292 467 263" stroke="url(#scenery-waves)" stroke-width="46"/>
+              <path d="M145 520C175 470 262 417 342 365C408 322 467 255 548 198C646 129 735 117 843 73" stroke="url(#scenery-waves)" stroke-width="99"/>
+            </g>
+            <g class="map-districts" fill="#264a3e" font-weight="700" font-size="34">
+              <text x="226" y="150">汉口</text><text x="112" y="392">汉阳</text><text x="566" y="372">武昌</text>
+            </g>
+            <g class="map-rivers" fill="#fff9e8" font-size="22" font-weight="700" letter-spacing="4">
+              <text x="139" y="247" transform="rotate(14 139 247)">汉江</text>
+              <text x="590" y="184" transform="rotate(-25 590 184)">长江</text>
+            </g>
+            <g class="map-points" data-state="match">
+              <g data-map-point="place-tower" transform="translate(544 318)"><circle r="18"/><path d="M-9 7h18M-6 7V0h12v7M0-9v9"/></g>
+              <g data-map-point="place-east-lake" transform="translate(694 416)"><circle r="18"/><path d="M-10 3q5-7 10 0t10 0M-10 9q5-7 10 0t10 0"/></g>
+              <g data-map-point="place-yangtze-bridge" transform="translate(404 322)"><circle r="18"/><path d="M-11 7h22M-9 7V-4l6 8 6-8v11M-3 7V-1M3 7V-1"/></g>
+              <g data-map-point="place-hankou-bund" transform="translate(292 222)"><circle r="18"/><path d="M-10 7h20M-7 3q4-5 8 0t8 0"/></g>
+              <g data-map-point="place-jianghan-road" transform="translate(352 132)"><circle r="18"/><path d="M-8 8V-6h16V8M-3 8V2h6v6M-3-2h6"/></g>
+            </g>
+          </svg>
+          <div class="map-links" aria-label="景点地图链接">
+            <a data-map-link="place-tower" href="#place-tower">黄鹤楼</a>
+            <a data-map-link="place-east-lake" href="#place-east-lake">东湖绿道</a>
+            <a data-map-link="place-yangtze-bridge" href="#place-yangtze-bridge">武汉长江大桥</a>
+            <a data-map-link="place-hankou-bund" href="#place-hankou-bund">汉口江滩</a>
+            <a data-map-link="place-jianghan-road" href="#place-jianghan-road">江汉路</a>
+          </div>
+          <div class="map-buttons" data-map-buttons role="group" aria-label="景点地图标记" hidden>
+            <button type="button" data-map-target="place-tower" aria-pressed="true"><span>01</span>黄鹤楼</button>
+            <button type="button" data-map-target="place-east-lake" aria-pressed="true"><span>02</span>东湖绿道</button>
+            <button type="button" data-map-target="place-yangtze-bridge" aria-pressed="true"><span>03</span>武汉长江大桥</button>
+            <button type="button" data-map-target="place-hankou-bund" aria-pressed="true"><span>04</span>汉口江滩</button>
+            <button type="button" data-map-target="place-jianghan-road" aria-pressed="true"><span>05</span>江汉路</button>
+          </div>
+        </div>
+      </section>
+
       <form id="scenery-filters" class="filter-bar" role="search">
-        <div><label for="search">搜索景点</label><input id="search" type="search" placeholder="试试 长江、骑行、老街"></div>
-        <div><label for="category">景点类别</label><select id="category"><option value="">全部类别</option><option>古迹建筑</option><option>自然风光</option><option>城市街巷</option></select></div>
+        <div class="search-field"><label for="search">搜索景点</label><span class="search-input"><svg class="search-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="search" type="search" placeholder="试试 长江、骑行、老街"></span></div>
+        <div data-category-field><label for="category">景点类别</label><select id="category"><option value="">全部类别</option><option>古迹建筑</option><option>自然风光</option><option>城市街巷</option></select></div>
+        <div class="category-segments" data-category-segments role="radiogroup" aria-label="景点类别" hidden>
+          <button type="button" role="radio" data-category-option="" aria-checked="true" aria-pressed="true" tabindex="0">全部</button>
+          <button type="button" role="radio" data-category-option="古迹建筑" aria-checked="false" aria-pressed="false" tabindex="-1">古迹建筑</button>
+          <button type="button" role="radio" data-category-option="自然风光" aria-checked="false" aria-pressed="false" tabindex="-1">自然风光</button>
+          <button type="button" role="radio" data-category-option="城市街巷" aria-checked="false" aria-pressed="false" tabindex="-1">城市街巷</button>
+        </div>
         <button class="button secondary" type="reset">清除条件</button>
       </form>
       <p id="result-count" class="result-count" aria-live="polite">共 5 处景点</p>
-      <div id="places" class="places">
-        <article class="place" data-category="古迹建筑" data-keywords="登高 地标 古楼 园林">
-          <img src="assets/images/tower.jpg" alt="黄鹤楼层层叠起的飞檐">
+      <div class="fact-chart" data-fact-chart hidden></div>
+
+      <div id="places" class="places" data-layout="featured-grid">
+        <article class="place place-featured" id="place-tower" data-category="古迹建筑" data-keywords="登高 地标 古楼 园林" data-aliases="Yellow Crane Tower|tower">
+          <figure class="place-media">
+            <picture>
+              <source type="image/webp" media="(max-width: 500px)" srcset="assets/images/scenery/yellow-crane-tower-480w.webp 480w, assets/images/scenery/yellow-crane-tower-720w.webp 720w" sizes="92vw">
+              <source type="image/webp" srcset="assets/images/scenery/yellow-crane-tower-480w.webp 480w, assets/images/scenery/yellow-crane-tower-960w.webp 960w, assets/images/scenery/yellow-crane-tower.webp 1440w" sizes="(max-width: 680px) 92vw, min(40vw, 516px)">
+              <img src="assets/images/scenery/yellow-crane-tower.jpg" alt="夕阳下的黄鹤楼与远处的武汉天际线" width="720" height="487" fetchpriority="high">
+            </picture>
+          </figure>
           <div class="place-body">
             <p class="metadata"><span>01 / 武昌 · 蛇山</span><span>古迹建筑</span></p>
-            <h2>黄鹤楼</h2>
-            <p>从楼上辨认江面、桥梁和对岸龟山，体会蛇山为什么是一处观江高地。</p>
-            <details><summary>游览笔记<span class="visually-hidden"> 黄鹤楼</span></summary>
-              <dl><dt>推荐看点</dt><dd>登楼看不同楼层的视角，在户外回望飞檐。</dd><dt>游览方式</dt><dd>步行登楼，预留时间看楼内展陈。</dd><dt>搭配游览</dt><dd>武汉长江大桥</dd></dl>
+            <h2 tabindex="-1">黄鹤楼</h2>
+            <p class="place-aliases" lang="en">Yellow Crane Tower</p>
+            <p class="place-intro">从楼上辨认江面、桥梁和对岸龟山，体会蛇山为什么是一处观江高地。</p>
+            <ul class="place-tags" aria-label="黄鹤楼关键词"><li>登高</li><li>古楼</li><li>地标</li></ul>
+            <figure class="model-plate">
+              <div class="model-slot model-study" data-model-slot="tower" data-model-src="js/model-tower.js"></div>
+              <figcaption>程序化示意，非实景</figcaption>
+            </figure>
+            <details><summary>翻阅游览笔记<span class="visually-hidden"> 黄鹤楼</span></summary>
+              <div class="details-content"><dl><dt>推荐看点</dt><dd>登楼看不同楼层的视角，在户外回望飞檐。</dd><dt>游览方式</dt><dd>步行登楼，预留时间看楼内展陈。</dd><dt>搭配游览</dt><dd>武汉长江大桥</dd></dl></div>
             </details>
           </div>
         </article>
-        <article class="place" data-category="自然风光" data-keywords="步道 骑行 环湖 湖中道 东湖">
-          <img src="assets/images/lake.jpg" alt="东湖开阔水面与湖岸">
+        <article class="place place-secondary" id="place-east-lake" data-category="自然风光" data-keywords="步道 骑行 环湖 湖中道 东湖" data-aliases="East Lake|greenway">
+          <figure class="place-media">
+            <picture>
+              <source type="image/webp" media="(max-width: 500px)" srcset="assets/images/scenery/east-lake-greenway-480w.webp 480w, assets/images/scenery/east-lake-greenway-720w.webp 720w" sizes="92vw">
+              <source type="image/webp" srcset="assets/images/scenery/east-lake-greenway-480w.webp 480w, assets/images/scenery/east-lake-greenway.webp 960w" sizes="(max-width: 680px) 92vw, min(46vw, 590px)">
+              <img src="assets/images/scenery/east-lake-greenway.jpg" alt="树荫下的东湖绿道贴着湖岸延伸" width="720" height="480" loading="lazy">
+            </picture>
+          </figure>
           <div class="place-body">
             <p class="metadata"><span>02 / 东湖风景区</span><span>自然风光</span></p>
-            <h2>东湖绿道</h2>
-            <p>绿道沿湖湾延伸，同一趟行程可以遇到林荫、开阔湖面和贴水的堤道。</p>
-            <details><summary>游览笔记<span class="visually-hidden"> 东湖绿道</span></summary>
-              <dl><dt>推荐看点</dt><dd>在湖中道看两侧水面，天气好时可以停下来等日落。</dd><dt>游览方式</dt><dd>挑一小段步行，或在允许骑行的路段慢骑。</dd><dt>搭配游览</dt><dd>黄鹤楼（分作同日两段）</dd></dl>
+            <h2 tabindex="-1">东湖绿道</h2>
+            <p class="place-aliases" lang="en">East Lake Greenway</p>
+            <p class="place-intro">绿道沿湖湾延伸，同一趟行程可以遇到林荫、开阔湖面和贴水的堤道。</p>
+            <ul class="place-tags" aria-label="东湖绿道关键词"><li>骑行</li><li>湖景</li><li>漫步</li></ul>
+            <details><summary>翻阅游览笔记<span class="visually-hidden"> 东湖绿道</span></summary>
+              <div class="details-content"><dl><dt>推荐看点</dt><dd>在湖中道看两侧水面，天气好时可以停下来等日落。</dd><dt>游览方式</dt><dd>挑一小段步行，或在允许骑行的路段慢骑。</dd><dt>搭配游览</dt><dd>黄鹤楼（分作同日两段）</dd></dl></div>
             </details>
           </div>
         </article>
-        <article class="place" data-category="古迹建筑" data-keywords="地标 长江 龟山 铁路 建筑">
-          <img src="assets/images/bridge.jpg" alt="从黄鹤楼俯瞰横跨长江的钢桁架桥" loading="lazy">
+        <article class="place place-secondary" id="place-yangtze-bridge" data-category="古迹建筑" data-keywords="地标 长江 龟山 铁路 建筑" data-aliases="Wuhan Yangtze River Bridge|bridge">
+          <figure class="place-media">
+            <picture>
+              <source type="image/webp" media="(max-width: 500px)" srcset="assets/images/scenery/wuhan-yangtze-river-bridge-480w.webp 480w, assets/images/scenery/wuhan-yangtze-river-bridge-720w.webp 720w" sizes="92vw">
+              <source type="image/webp" srcset="assets/images/scenery/wuhan-yangtze-river-bridge-480w.webp 480w, assets/images/scenery/wuhan-yangtze-river-bridge.webp 960w" sizes="(max-width: 680px) 92vw, min(46vw, 590px)">
+              <img src="assets/images/scenery/wuhan-yangtze-river-bridge.jpg" alt="落日下的武汉长江大桥，双层钢桁架和桥墩横跨江面" width="720" height="476" loading="lazy">
+            </picture>
+          </figure>
           <div class="place-body">
             <p class="metadata"><span>03 / 武昌蛇山 ↔ 汉阳龟山</span><span>古迹建筑</span></p>
-            <h2>武汉长江大桥</h2>
-            <p>双层公铁两用桥。上层走车和行人，下层是铁路。</p>
-            <details><summary>游览笔记<span class="visually-hidden"> 武汉长江大桥</span></summary>
-              <dl><dt>推荐看点</dt><dd>在武昌侧看钢桁架与桥堡，走到桥上再回望蛇山。</dd><dt>游览方式</dt><dd>从一岸走一小段再折返，或沿人行道步行过江。</dd><dt>搭配游览</dt><dd>黄鹤楼</dd></dl>
+            <h2 tabindex="-1">武汉长江大桥</h2>
+            <p class="place-aliases" lang="en">Wuhan Yangtze River Bridge</p>
+            <p class="place-intro">双层公铁两用桥。上层走车和行人，下层是铁路。</p>
+            <ul class="place-tags" aria-label="武汉长江大桥关键词"><li>长江</li><li>建筑</li><li>铁路</li></ul>
+            <details><summary>翻阅游览笔记<span class="visually-hidden"> 武汉长江大桥</span></summary>
+              <div class="details-content"><dl><dt>推荐看点</dt><dd>在武昌侧看钢桁架与桥堡，走到桥上再回望蛇山。</dd><dt>游览方式</dt><dd>从一岸走一小段再折返，或沿人行道步行过江。</dd><dt>搭配游览</dt><dd>黄鹤楼</dd></dl>
+                <figure class="place-bridge">
+                  <svg viewBox="0 0 480 180" role="img" aria-labelledby="bridge-diagram-title">
+                    <title id="bridge-diagram-title">武汉长江大桥双层钢桁架结构示意</title>
+                    <path d="M0 132h480M0 96h480M0 96v36M48 96v36M96 96v36M144 96v36M192 96v36M240 96v36M288 96v36M336 96v36M384 96v36M432 96v36M0 96l24-36 24 36 24-36 24 36 24-36 24 36 24-36 24 36 24-36 24 36 24-36 24 36 24-36 24 36 24-36 24 36 24-36 24 36M0 60h480"/>
+                    <path d="M72 132v30M216 132v30M360 132v30"/>
+                  </svg>
+                  <figcaption>程序化示意，非工程图 · 双层公铁钢桁架</figcaption>
+                </figure>
+              </div>
             </details>
           </div>
         </article>
-        <article class="place" data-category="自然风光" data-keywords="自然 江岸 滨江 散步 轮渡 芦苇">
-          <img src="assets/images/bund.jpg" alt="汉口江滩与长江沿岸" loading="lazy">
+        <article class="place place-secondary" id="place-hankou-bund" data-category="自然风光" data-keywords="自然 江岸 滨江 散步 轮渡 芦苇" data-aliases="Hankou River Beach|bund">
+          <figure class="place-media">
+            <picture>
+              <source type="image/webp" media="(max-width: 500px)" srcset="assets/images/scenery/hankou-river-beach-480w.webp 480w, assets/images/scenery/hankou-river-beach-720w.webp 720w" sizes="92vw">
+              <source type="image/webp" srcset="assets/images/scenery/hankou-river-beach-480w.webp 480w, assets/images/scenery/hankou-river-beach.webp 850w" sizes="(max-width: 680px) 92vw, min(46vw, 590px)">
+              <img src="assets/images/scenery/hankou-river-beach.jpg" alt="汉口江滩的滨水绿地、远处桥梁与江面" width="720" height="413" loading="lazy">
+            </picture>
+          </figure>
           <div class="place-body">
             <p class="metadata"><span>04 / 汉口 · 沿江大道</span><span>自然风光</span></p>
-            <h2>汉口江滩</h2>
-            <p>从沿江大道走到滨水步道，能同时看见城市楼群、江面船只和对岸的天际线。</p>
-            <details><summary>游览笔记<span class="visually-hidden"> 汉口江滩</span></summary>
-              <dl><dt>推荐看点</dt><dd>傍晚看看江面的光线。由江汉关附近进入，还能把街区和江岸放在同一次散步里。</dd><dt>游览方式</dt><dd>沿开放步道散步，按现场提示亲水。</dd><dt>搭配游览</dt><dd>江汉路</dd></dl>
+            <h2 tabindex="-1">汉口江滩</h2>
+            <p class="place-aliases" lang="en">Hankou River Beach</p>
+            <p class="place-intro">从沿江大道走到滨水步道，能同时看见城市楼群、江面船只和对岸的天际线。</p>
+            <ul class="place-tags" aria-label="汉口江滩关键词"><li>江岸</li><li>散步</li><li>滨江</li></ul>
+            <details><summary>翻阅游览笔记<span class="visually-hidden"> 汉口江滩</span></summary>
+              <div class="details-content"><dl><dt>推荐看点</dt><dd>傍晚看看江面的光线。由江汉关附近进入，还能把街区和江岸放在同一次散步里。</dd><dt>游览方式</dt><dd>沿开放步道散步，按现场提示亲水。</dd><dt>搭配游览</dt><dd>江汉路</dd></dl></div>
             </details>
           </div>
         </article>
-        <article class="place" data-category="城市街巷" data-keywords="步行 商业街 老街 老建筑 街区 江汉关">
-          <img src="assets/images/street.jpg" alt="江汉路的步行街和历史建筑立面" loading="lazy">
+        <article class="place place-secondary" id="place-jianghan-road" data-category="城市街巷" data-keywords="步行 商业街 老街 老建筑 街区 江汉关" data-aliases="Jianghan Road|street">
+          <figure class="place-media">
+            <picture>
+              <source type="image/webp" media="(max-width: 500px)" srcset="assets/images/scenery/jianghan-road-480w.webp 480w, assets/images/scenery/jianghan-road-720w.webp 720w" sizes="92vw">
+              <source type="image/webp" srcset="assets/images/scenery/jianghan-road-480w.webp 480w, assets/images/scenery/jianghan-road.webp 960w" sizes="(max-width: 680px) 92vw, min(46vw, 590px)">
+              <img src="assets/images/scenery/jianghan-road.jpg" alt="夜色下的江汉路步行街和灯光照亮的老建筑" width="720" height="436" loading="lazy">
+            </picture>
+          </figure>
           <div class="place-body">
             <p class="metadata"><span>05 / 汉口 · 江汉关一带</span><span>城市街巷</span></p>
-            <h2>江汉路</h2>
-            <p>商业街与老建筑相邻，沿路的门廊、窗套和转角立面值得慢看。</p>
-            <details><summary>游览笔记<span class="visually-hidden"> 江汉路</span></summary>
-              <dl><dt>推荐看点</dt><dd>从江汉关附近起步，抬头看街道两侧的建筑细部。</dd><dt>游览方式</dt><dd>步行逛主街，再看相邻街巷。</dd><dt>搭配游览</dt><dd>汉口江滩</dd></dl>
+            <h2 tabindex="-1">江汉路</h2>
+            <p class="place-aliases" lang="en">Jianghan Road</p>
+            <p class="place-intro">商业街与老建筑相邻，沿路的门廊、窗套和转角立面值得慢看。</p>
+            <ul class="place-tags" aria-label="江汉路关键词"><li>老街</li><li>建筑</li><li>人文</li></ul>
+            <details><summary>翻阅游览笔记<span class="visually-hidden"> 江汉路</span></summary>
+              <div class="details-content"><dl><dt>推荐看点</dt><dd>从江汉关附近起步，抬头看街道两侧的建筑细部。</dd><dt>游览方式</dt><dd>步行逛主街，再看相邻街巷。</dd><dt>搭配游览</dt><dd>汉口江滩</dd></dl></div>
             </details>
           </div>
         </article>
       </div>
-      <div id="no-results" class="notice" hidden><h2>没有找到符合条件的景点</h2><p>换一个关键词，或回到完整图鉴。</p><button class="button primary" form="scenery-filters" type="reset">恢复全部景点</button></div>
+      <div id="no-results" class="notice status-bar" data-state="empty" hidden><svg class="notice-illustration" viewBox="0 0 160 96" aria-hidden="true"><path d="M12 70c22-18 44-18 66 0s44 18 70 0"/><path d="M30 58h100M52 58V34h56v24M64 34l8-14h16l8 14"/><circle cx="80" cy="44" r="7"/></svg><h2 data-status-title>没有找到符合条件的景点</h2><p data-status-detail>换一个关键词，或回到完整图鉴。</p><button class="button primary" form="scenery-filters" type="reset">恢复全部景点</button></div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="wordmark" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span>江城手记<small>我的家乡 · 湖北武汉</small></span></a>
       <div class="footer-links"><a href="culture.html#sources">资料与素材来源</a><a href="#main">回到页首 ↑</a></div>
+      <div class="tod-switch tod-switch-footer" data-tod-switch></div>
     </div>
   </footer>
 </body>

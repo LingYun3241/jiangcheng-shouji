@@ -1,0 +1,655 @@
+{
+  "nativeTransitionRapidProbe": {
+    "baseline": "e009323",
+    "baselineResult": {
+      "checks": [
+        {
+          "name": "主导航到达 scenery.html",
+          "pass": true
+        },
+        {
+          "name": "主导航到达 food.html",
+          "pass": true
+        },
+        {
+          "name": "主导航到达 culture.html",
+          "pass": true
+        },
+        {
+          "name": "主导航到达 login.html",
+          "pass": true
+        },
+        {
+          "name": "主导航到达 guide.html",
+          "pass": true
+        },
+        {
+          "name": "主导航到达 index.html",
+          "pass": true
+        }
+      ],
+      "errors": [
+        "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+      ]
+    },
+    "currentResult": {
+      "checks": [
+        {
+          "name": "主导航到达 scenery.html",
+          "pass": true
+        },
+        {
+          "name": "主导航到达 food.html",
+          "pass": true
+        },
+        {
+          "name": "主导航到达 culture.html",
+          "pass": true
+        },
+        {
+          "name": "主导航到达 login.html",
+          "pass": true
+        },
+        {
+          "name": "主导航到达 guide.html",
+          "pass": true
+        },
+        {
+          "name": "主导航到达 index.html",
+          "pass": true
+        }
+      ],
+      "errors": [
+        "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+      ]
+    },
+    "context": "连续触发下一次导航而不等待前一次视图转场的独立诊断。"
+  },
+  "browser": "Chrome 158.0.8127.108",
+  "command": "node .cache/interaction-regression.cjs",
+  "scope": "本机 HTTP，1440px 桌面，移动无脚本 390px。主导航等待页面加载及转场后进入下一页。",
+  "fixtures": "导航用例在导游页报告离线，避免外部访问。独立导游用例在浏览器内拦截 HTTPS 请求并返回受控 200/503。复制正常路径使用浏览器 Clipboard API，回退路径模拟拒绝。未执行真实 Dify 问答。",
+  "summary": {
+    "checks": 89,
+    "pass": 89,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "scenery 顶栏六个入口",
+      "pass": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "name": "主导航到达 scenery.html",
+      "pass": true,
+      "actual": "scenery.html",
+      "expected": "scenery.html"
+    },
+    {
+      "name": "food 顶栏六个入口",
+      "pass": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "name": "主导航到达 food.html",
+      "pass": true,
+      "actual": "food.html",
+      "expected": "food.html"
+    },
+    {
+      "name": "culture 顶栏六个入口",
+      "pass": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "name": "主导航到达 culture.html",
+      "pass": true,
+      "actual": "culture.html",
+      "expected": "culture.html"
+    },
+    {
+      "name": "login 顶栏六个入口",
+      "pass": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "name": "主导航到达 login.html",
+      "pass": true,
+      "actual": "login.html",
+      "expected": "login.html"
+    },
+    {
+      "name": "guide 顶栏六个入口",
+      "pass": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "name": "主导航到达 guide.html",
+      "pass": true,
+      "actual": "guide.html",
+      "expected": "guide.html"
+    },
+    {
+      "name": "index 顶栏六个入口",
+      "pass": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "name": "主导航到达 index.html",
+      "pass": true,
+      "actual": "index.html",
+      "expected": "index.html"
+    },
+    {
+      "name": "六页主导航 无未捕获脚本错误",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "翻开手记目标",
+      "pass": true,
+      "actual": "#explore",
+      "expected": "#explore"
+    },
+    {
+      "name": "滚动后早点章节仍可读",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "滚动长卷场景控制权",
+      "pass": true,
+      "actual": "scroll",
+      "expected": "scroll"
+    },
+    {
+      "name": "滚动长卷详情入口可导航",
+      "pass": true,
+      "actual": "/food.html",
+      "expected": "/food.html"
+    },
+    {
+      "name": "首页滚动 无未捕获脚本错误",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "寻景搜索筛选 初始",
+      "pass": true,
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "寻景搜索筛选 骑行",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "寻景搜索筛选 自然风光",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "寻景搜索筛选 自然和骑行",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "寻景搜索筛选 古迹和骑行",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "寻景搜索筛选 多词",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "寻景搜索筛选 去空格",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "寻景搜索筛选 钢桁架",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "寻景搜索筛选 亲水",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "寻景搜索筛选 展陈",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "寻景搜索筛选 建筑细部",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "寻景搜索筛选 日落",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "寻景搜索筛选 英文别名",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "寻景空状态恢复焦点",
+      "pass": true,
+      "actual": "search",
+      "expected": "search"
+    },
+    {
+      "name": "寻景空状态恢复全部",
+      "pass": true,
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "地图选择黄鹤楼聚焦对应卡片",
+      "pass": true,
+      "actual": "place-tower",
+      "expected": "place-tower"
+    },
+    {
+      "name": "黄鹤楼游览笔记可展开",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "黄鹤楼笔记真实文字可见",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "黄鹤楼游览笔记可收起",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "寻景 无未捕获脚本错误",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "过早三道早点",
+      "pass": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "name": "recipe-noodles 标题打开食记",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "recipe-noodles 工序选中唯一",
+      "pass": true,
+      "actual": [
+        "false",
+        "true",
+        "false",
+        "false"
+      ],
+      "expected": [
+        "false",
+        "true",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "name": "recipe-noodles 图片收起食记",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "recipe-doupi 标题打开食记",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "recipe-doupi 工序选中唯一",
+      "pass": true,
+      "actual": [
+        "false",
+        "true",
+        "false",
+        "false"
+      ],
+      "expected": [
+        "false",
+        "true",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "name": "recipe-doupi 图片收起食记",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "recipe-shaomai 标题打开食记",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "recipe-shaomai 工序选中唯一",
+      "pass": true,
+      "actual": [
+        "false",
+        "true",
+        "false",
+        "false"
+      ],
+      "expected": [
+        "false",
+        "true",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "name": "recipe-shaomai 图片收起食记",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "过早 无未捕获脚本错误",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "演示登录空提交提示",
+      "pass": true,
+      "actual": "请输入账号和密码。",
+      "expected": "请输入账号和密码。"
+    },
+    {
+      "name": "演示登录空提交焦点",
+      "pass": true,
+      "actual": "account",
+      "expected": "account"
+    },
+    {
+      "name": "演示登录错误提示",
+      "pass": true,
+      "actual": "账号或密码不正确，请核对公开演示凭据。",
+      "expected": "账号或密码不正确，请核对公开演示凭据。"
+    },
+    {
+      "name": "演示登录密码显隐",
+      "pass": true,
+      "actual": "text",
+      "expected": "text"
+    },
+    {
+      "name": "签发焦点",
+      "pass": true,
+      "actual": "login-success",
+      "expected": "login-success"
+    },
+    {
+      "name": "签发内容可见",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "登录仅保存演示标记",
+      "pass": true,
+      "actual": {
+        "jiangcheng-demo-pass": "issued"
+      },
+      "expected": {
+        "jiangcheng-demo-pass": "issued"
+      }
+    },
+    {
+      "name": "刷新恢复签发",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "退出清除签发状态",
+      "pass": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "退出归还表单焦点",
+      "pass": true,
+      "actual": "account",
+      "expected": "account"
+    },
+    {
+      "name": "演示登录 无未捕获脚本错误",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "导游重试开始状态",
+      "pass": true,
+      "actual": "loading",
+      "expected": "loading"
+    },
+    {
+      "name": "iframe load 只进入未验证状态",
+      "pass": true,
+      "actual": "neutral",
+      "expected": "neutral"
+    },
+    {
+      "name": "导游外链仍可用",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "可验证预检错误显示 HTTP 503",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "导游断网终止 iframe",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "站内检索初始空结果",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "断网检索命中黄鹤楼",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "站内检索说明仍可读",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "站内检索无匹配",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "浏览器 Clipboard 复制提问",
+      "pass": true,
+      "actual": "我只有半天，想体验武汉过早，尽量少走路。",
+      "expected": "我只有半天，想体验武汉过早，尽量少走路。"
+    },
+    {
+      "name": "复制受限时提供正确可手动复制文案",
+      "pass": true,
+      "actual": "第一次来武汉，推荐几个有代表性的景点。",
+      "expected": "第一次来武汉，推荐几个有代表性的景点。"
+    },
+    {
+      "name": "手动复制聚焦并全选",
+      "pass": true,
+      "actual": [
+        "copy-manual",
+        0,
+        19
+      ],
+      "expected": [
+        "copy-manual",
+        0,
+        19
+      ]
+    },
+    {
+      "name": "复网不自动向导游发起新会话",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "导游 无未捕获脚本错误",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "拾忆来源锚点",
+      "pass": true,
+      "actual": "#sources",
+      "expected": "#sources"
+    },
+    {
+      "name": "保留五份资料来源",
+      "pass": true,
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "保留七张照片和一段媒体的 Commons 署名",
+      "pass": true,
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "name": "保留七张照片和一段媒体的 CC 许可",
+      "pass": true,
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "name": "两张 AI 创作示意保留标记",
+      "pass": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "识别黄鹤楼摄影署名",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "识别真实延时影像摄影署名",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "大桥合龙节点和二维阶段同步",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "大桥合龙节点移动焦点到阶段",
+      "pass": true,
+      "actual": "truss-stage-2",
+      "expected": "truss-stage-2"
+    },
+    {
+      "name": "拾忆 无未捕获脚本错误",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "无脚本保留五组轮播内容",
+      "pass": true,
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "无脚本隐藏轮播控制",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "无脚本滚动章节可读",
+      "pass": true,
+      "actual": "1",
+      "expected": "1"
+    },
+    {
+      "name": "无脚本保留原生视频控件",
+      "pass": true,
+      "actual": "",
+      "expected": ""
+    },
+    {
+      "name": "无脚本 无未捕获脚本错误",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    }
+  ]
+}

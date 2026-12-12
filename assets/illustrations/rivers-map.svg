@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#365e50" stroke-opacity=".15"/></pattern>
+    <pattern id="waves" width="34" height="15" patternUnits="userSpaceOnUse"><path d="M0 8Q8 3 17 8T34 8" fill="none" stroke="#e1eada" stroke-opacity=".5"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="#efe8d6"/>
+  <rect x="22" y="22" width="756" height="456" fill="url(#grid)" stroke="#a99d82"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M-20 168C65 175 120 248 195 268C270 288 325 250 397 274C431 285 448 292 467 263" stroke="#355e50" stroke-width="55"/>
+    <path d="M145 520C175 470 262 417 342 365C408 322 467 255 548 198C646 129 735 117 843 73" stroke="#355e50" stroke-width="110"/>
+    <path d="M-20 168C65 175 120 248 195 268C270 288 325 250 397 274C431 285 448 292 467 263" stroke="#638c7c" stroke-width="50"/>
+    <path d="M145 520C175 470 262 417 342 365C408 322 467 255 548 198C646 129 735 117 843 73" stroke="#638c7c" stroke-width="104"/>
+    <path d="M-20 168C65 175 120 248 195 268C270 288 325 250 397 274C431 285 448 292 467 263" stroke="url(#waves)" stroke-width="46"/>
+    <path d="M145 520C175 470 262 417 342 365C408 322 467 255 548 198C646 129 735 117 843 73" stroke="url(#waves)" stroke-width="99"/>
+  </g>
+  <g fill="#264a3e" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-weight="700" font-size="34">
+    <text x="226" y="150">汉口</text><text x="112" y="392">汉阳</text><text x="566" y="372">武昌</text>
+  </g>
+  <g fill="#fff9e8" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="700" letter-spacing="4">
+    <text x="139" y="247" transform="rotate(14 139 247)">汉江</text>
+    <text x="590" y="184" transform="rotate(-25 590 184)">长江</text>
+  </g>
+  <g fill="#a63f35" stroke="#fff9e8" stroke-width="2">
+    <circle data-map-point="place-tower" cx="544" cy="318" r="13"/>
+    <circle data-map-point="place-east-lake" cx="694" cy="416" r="13"/>
+    <circle data-map-point="place-yangtze-bridge" cx="404" cy="322" r="13"/>
+    <circle data-map-point="place-hankou-bund" cx="292" cy="222" r="13"/>
+    <circle data-map-point="place-jianghan-road" cx="352" cy="132" r="13"/>
+  </g>
+</svg>

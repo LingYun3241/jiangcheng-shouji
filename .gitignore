@@ -14,3 +14,11 @@ desktop.ini
 /.cache/
 /playwright-report/
 /test-results/
+
+# 本地原稿、交付包与编辑器状态
+/江城手记_GPT图片资源交付包.zip
+/assets/images/*/originals/
+/.vscode/
+/.idea/
+*.crdownload
+/assets/images/generated/scenery-tower-*w.jpg

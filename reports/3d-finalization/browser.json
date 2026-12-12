@@ -1,0 +1,2369 @@
+{
+  "chrome": "158.0.8127.108",
+  "edge": "159.0.4402.55",
+  "matrix": [
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 1440,
+      "dpr": 1,
+      "screenshot": "river-1440.jpg",
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      },
+      "dimensions": {
+        "buffer": [
+          1440,
+          900
+        ],
+        "css": [
+          1440,
+          900
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "width": 1440,
+      "dpr": 1,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      },
+      "dimensions": {
+        "buffer": [
+          674,
+          272
+        ],
+        "css": [
+          674,
+          272
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "culture",
+      "width": 1440,
+      "dpr": 1,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 17352
+      },
+      "dimensions": {
+        "buffer": [
+          561,
+          272
+        ],
+        "css": [
+          561,
+          272
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "food",
+      "width": 1440,
+      "dpr": 1,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 8,
+        "vertices": 48660
+      },
+      "dimensions": {
+        "buffer": [
+          352,
+          240
+        ],
+        "css": [
+          352,
+          240
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 1440,
+      "dpr": 1,
+      "scheme": "http",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 1440,
+      "dpr": 1,
+      "scheme": "http",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 1440,
+      "dpr": 1,
+      "prototype": true,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 3,
+        "draws": 4,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 11700
+      },
+      "dimensions": {
+        "buffer": [
+          928,
+          272
+        ],
+        "css": [
+          928,
+          272
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 1440,
+      "dpr": 1,
+      "prototype": true,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 0,
+        "draws": 1,
+        "level": 0,
+        "running": false
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 4074
+      },
+      "dimensions": {
+        "buffer": [
+          768,
+          432
+        ],
+        "css": [
+          768,
+          432
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 1024,
+      "dpr": 1,
+      "screenshot": "river-1024.jpg",
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      },
+      "dimensions": {
+        "buffer": [
+          1024,
+          900
+        ],
+        "css": [
+          1024,
+          900
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "width": 1024,
+      "dpr": 1,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      },
+      "dimensions": {
+        "buffer": [
+          522,
+          266
+        ],
+        "css": [
+          522,
+          266
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "culture",
+      "width": 1024,
+      "dpr": 1,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 17352
+      },
+      "dimensions": {
+        "buffer": [
+          437,
+          266
+        ],
+        "css": [
+          437,
+          266
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "food",
+      "width": 1024,
+      "dpr": 1,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 7,
+        "draws": 8,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 8,
+        "vertices": 48660
+      },
+      "dimensions": {
+        "buffer": [
+          273,
+          215
+        ],
+        "css": [
+          273,
+          215
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 1024,
+      "dpr": 1,
+      "scheme": "http",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 1024,
+      "dpr": 1,
+      "scheme": "http",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 1024,
+      "dpr": 1,
+      "prototype": true,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 11700
+      },
+      "dimensions": {
+        "buffer": [
+          928,
+          266
+        ],
+        "css": [
+          928,
+          266
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 1024,
+      "dpr": 1,
+      "prototype": true,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 0,
+        "draws": 1,
+        "level": 0,
+        "running": false
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 4074
+      },
+      "dimensions": {
+        "buffer": [
+          598,
+          336
+        ],
+        "css": [
+          598,
+          336
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 768,
+      "dpr": 2,
+      "screenshot": "river-768.jpg",
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      },
+      "dimensions": {
+        "buffer": [
+          1536,
+          1800
+        ],
+        "css": [
+          768,
+          900
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "width": 768,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      },
+      "dimensions": {
+        "buffer": [
+          768,
+          400
+        ],
+        "css": [
+          384,
+          200
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "culture",
+      "width": 768,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 17352
+      },
+      "dimensions": {
+        "buffer": [
+          646,
+          400
+        ],
+        "css": [
+          323,
+          200
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "food",
+      "width": 768,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 7,
+        "draws": 8,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 8,
+        "vertices": 48660
+      },
+      "dimensions": {
+        "buffer": [
+          400,
+          352
+        ],
+        "css": [
+          200,
+          176
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 768,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 768,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 768,
+      "dpr": 2,
+      "prototype": true,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 11700
+      },
+      "dimensions": {
+        "buffer": [
+          1414,
+          400
+        ],
+        "css": [
+          707,
+          200
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 768,
+      "dpr": 2,
+      "prototype": true,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 0,
+        "draws": 1,
+        "level": 0,
+        "running": false
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 4074
+      },
+      "dimensions": {
+        "buffer": [
+          882,
+          496
+        ],
+        "css": [
+          441,
+          248
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 390,
+      "dpr": 2,
+      "screenshot": "river-390.jpg",
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      },
+      "dimensions": {
+        "buffer": [
+          780,
+          1962
+        ],
+        "css": [
+          390,
+          981
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "width": 390,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      },
+      "dimensions": {
+        "buffer": [
+          352,
+          352
+        ],
+        "css": [
+          176,
+          176
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "culture",
+      "width": 390,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 17352
+      },
+      "dimensions": {
+        "buffer": [
+          670,
+          352
+        ],
+        "css": [
+          335,
+          176
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "food",
+      "width": 390,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 4,
+        "draws": 5,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 8,
+        "vertices": 48660
+      },
+      "dimensions": {
+        "buffer": [
+          666,
+          352
+        ],
+        "css": [
+          333,
+          176
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 390,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 390,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 390,
+      "dpr": 2,
+      "prototype": true,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 11700
+      },
+      "dimensions": {
+        "buffer": [
+          706,
+          352
+        ],
+        "css": [
+          353,
+          176
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 390,
+      "dpr": 2,
+      "prototype": true,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 0,
+        "draws": 1,
+        "level": 0,
+        "running": false
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 4074
+      },
+      "dimensions": {
+        "buffer": [
+          650,
+          366
+        ],
+        "css": [
+          325,
+          183
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 345,
+      "dpr": 2,
+      "screenshot": "river-345.jpg",
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      },
+      "header": {
+        "wordmarkRight": 141.21875,
+        "switchLeft": 152.84375,
+        "navRight": 326.59375,
+        "lastLinkRight": 312.03125
+      },
+      "dimensions": {
+        "buffer": [
+          690,
+          1876
+        ],
+        "css": [
+          345,
+          938
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "width": 345,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      },
+      "header": {
+        "wordmarkRight": 141.21875,
+        "switchLeft": 152.84375,
+        "navRight": 326.59375,
+        "lastLinkRight": 312.03125
+      },
+      "dimensions": {
+        "buffer": [
+          298,
+          352
+        ],
+        "css": [
+          149,
+          176
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "culture",
+      "width": 345,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 17352
+      },
+      "header": {
+        "wordmarkRight": 141.21875,
+        "switchLeft": 152.84375,
+        "navRight": 326.59375,
+        "lastLinkRight": 312.03125
+      },
+      "dimensions": {
+        "buffer": [
+          580,
+          352
+        ],
+        "css": [
+          290,
+          176
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "food",
+      "width": 345,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 4,
+        "draws": 5,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 8,
+        "vertices": 48660
+      },
+      "header": {
+        "wordmarkRight": 141.21875,
+        "switchLeft": 152.84375,
+        "navRight": 326.59375,
+        "lastLinkRight": 312.03125
+      },
+      "dimensions": {
+        "buffer": [
+          576,
+          352
+        ],
+        "css": [
+          288,
+          176
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 345,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": [],
+      "header": {
+        "wordmarkRight": 141.21875,
+        "switchLeft": 152.84375,
+        "navRight": 326.59375,
+        "lastLinkRight": 312.03125
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 345,
+      "dpr": 2,
+      "scheme": "http",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": [],
+      "header": {
+        "wordmarkRight": 141.21875,
+        "switchLeft": 152.84375,
+        "navRight": 326.59375,
+        "lastLinkRight": 312.03125
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 345,
+      "dpr": 2,
+      "prototype": true,
+      "screenshot": "q08-login-345.jpg",
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 11700
+      },
+      "header": {
+        "wordmarkRight": 141.21875,
+        "switchLeft": 152.84375,
+        "navRight": 326.59375,
+        "lastLinkRight": 312.03125
+      },
+      "dimensions": {
+        "buffer": [
+          616,
+          352
+        ],
+        "css": [
+          308,
+          176
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 345,
+      "dpr": 2,
+      "prototype": true,
+      "screenshot": "q08-guide-345.jpg",
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 0,
+        "draws": 1,
+        "level": 0,
+        "running": false
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 4074
+      },
+      "header": {
+        "wordmarkRight": 141.21875,
+        "switchLeft": 152.84375,
+        "navRight": 326.59375,
+        "lastLinkRight": 312.03125
+      },
+      "dimensions": {
+        "buffer": [
+          560,
+          316
+        ],
+        "css": [
+          280,
+          158
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "scheme": "file",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      },
+      "dimensions": {
+        "buffer": [
+          1440,
+          900
+        ],
+        "css": [
+          1440,
+          900
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "scheme": "file",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      },
+      "dimensions": {
+        "buffer": [
+          674,
+          272
+        ],
+        "css": [
+          674,
+          272
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "culture",
+      "scheme": "file",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 17352
+      },
+      "dimensions": {
+        "buffer": [
+          561,
+          272
+        ],
+        "css": [
+          561,
+          272
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "food",
+      "scheme": "file",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 8,
+        "vertices": 48660
+      },
+      "dimensions": {
+        "buffer": [
+          352,
+          240
+        ],
+        "css": [
+          352,
+          240
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "scheme": "file",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "scheme": "file",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 390,
+      "dpr": 2,
+      "reduced": true,
+      "screenshot": "river-reduced.jpg",
+      "scheme": "file",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 0,
+        "draws": 1,
+        "level": 0,
+        "running": false
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      },
+      "dimensions": {
+        "buffer": [
+          780,
+          1962
+        ],
+        "css": [
+          390,
+          981
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "disabled": true,
+      "screenshot": "river-no-webgl.jpg",
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "unsupported",
+        "frames": 0,
+        "draws": 0,
+        "level": 0,
+        "running": false
+      },
+      "resources": {
+        "programs": 0,
+        "meshes": 0,
+        "vertices": 0
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 390,
+      "dpr": 3,
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      },
+      "dimensions": {
+        "buffer": [
+          780,
+          1962
+        ],
+        "css": [
+          390,
+          981
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "reduced": true,
+      "scheme": "file",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 0,
+        "draws": 1,
+        "level": 0,
+        "running": false
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      },
+      "dimensions": {
+        "buffer": [
+          674,
+          272
+        ],
+        "css": [
+          674,
+          272
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "index",
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 5,
+        "draws": 6,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      },
+      "dimensions": {
+        "buffer": [
+          1425,
+          900
+        ],
+        "css": [
+          1425,
+          900
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "scenery",
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      },
+      "dimensions": {
+        "buffer": [
+          674,
+          272
+        ],
+        "css": [
+          674,
+          272
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "culture",
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 17352
+      },
+      "dimensions": {
+        "buffer": [
+          561,
+          272
+        ],
+        "css": [
+          561,
+          272
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "food",
+      "scheme": "http",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 8,
+        "vertices": 48660
+      },
+      "dimensions": {
+        "buffer": [
+          352,
+          240
+        ],
+        "css": [
+          352,
+          240
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "login",
+      "scheme": "http",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    },
+    {
+      "browser": "Edge",
+      "page": "guide",
+      "scheme": "http",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    },
+    {
+      "browser": "Edge",
+      "page": "index",
+      "scheme": "file",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      },
+      "dimensions": {
+        "buffer": [
+          1425,
+          900
+        ],
+        "css": [
+          1425,
+          900
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "scenery",
+      "scheme": "file",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      },
+      "dimensions": {
+        "buffer": [
+          674,
+          272
+        ],
+        "css": [
+          674,
+          272
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "culture",
+      "scheme": "file",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 1,
+        "draws": 2,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 17352
+      },
+      "dimensions": {
+        "buffer": [
+          561,
+          272
+        ],
+        "css": [
+          561,
+          272
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "food",
+      "scheme": "file",
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "overflow": 0,
+      "broken": [],
+      "state": {
+        "status": "ready",
+        "frames": 2,
+        "draws": 3,
+        "level": 0,
+        "running": true
+      },
+      "resources": {
+        "programs": 1,
+        "meshes": 8,
+        "vertices": 48660
+      },
+      "dimensions": {
+        "buffer": [
+          352,
+          240
+        ],
+        "css": [
+          352,
+          240
+        ],
+        "pointerEvents": "none",
+        "aria": "true"
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "login",
+      "scheme": "file",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    },
+    {
+      "browser": "Edge",
+      "page": "guide",
+      "scheme": "file",
+      "attempts": 0,
+      "contexts": 0,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "overflow": 0,
+      "broken": []
+    }
+  ],
+  "lifecycle": {
+    "firstPhoto": "/assets/images/generated/tower-720w.jpg",
+    "before": [
+      2880,
+      1800
+    ],
+    "resized": [
+      2048,
+      1640
+    ],
+    "dpr1": [
+      1024,
+      820
+    ],
+    "offscreen": {
+      "status": "ready",
+      "frames": 13,
+      "draws": 14,
+      "level": 0,
+      "running": false
+    },
+    "hidden": {
+      "status": "ready",
+      "frames": 14,
+      "draws": 16,
+      "level": 0,
+      "running": false
+    },
+    "beforeLoss": {
+      "programs": 1,
+      "meshes": 6,
+      "vertices": 3192
+    },
+    "history": {
+      "persisted": true,
+      "sameDocument": true,
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 0,
+      "vertexArrayDeletes": 0,
+      "programDeletes": 0,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "cacheMisses": [],
+    "disposals": {
+      "attempts": 1,
+      "contexts": 1,
+      "deletes": 6,
+      "vertexArrayDeletes": 6,
+      "programDeletes": 1,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046A3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "sameHost": true,
+      "rejectsSecondSlot": true,
+      "state": {
+        "status": "disposed",
+        "frames": 18,
+        "draws": 23,
+        "level": 0,
+        "running": false
+      },
+      "remainingCanvases": 0
+    },
+    "errors": []
+  },
+  "slowFrames": [
+    {
+      "status": "ready",
+      "frames": 31,
+      "draws": 32,
+      "level": 1,
+      "running": true,
+      "dpr": 2
+    },
+    {
+      "status": "ready",
+      "frames": 61,
+      "draws": 62,
+      "level": 2,
+      "running": true,
+      "dpr": 1.5
+    },
+    {
+      "status": "ready",
+      "frames": 91,
+      "draws": 92,
+      "level": 3,
+      "running": true,
+      "dpr": 1
+    },
+    {
+      "status": "ready",
+      "frames": 121,
+      "draws": 122,
+      "level": 4,
+      "running": false,
+      "dpr": 1
+    }
+  ],
+  "riverThemes": {
+    "snapshots": [
+      {
+        "index": 0,
+        "source": "manual",
+        "tod": "day",
+        "cameraOwner": "carousel",
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "scale": 1
+        },
+        "ripple": {
+          "x": 58,
+          "y": 44
+        },
+        "boat": {
+          "x": 54,
+          "y": 50,
+          "rotation": 0
+        },
+        "boatAnchor": {
+          "x": 54,
+          "y": 50
+        },
+        "rippleActive": true,
+        "scrollProgress": 0,
+        "cameraProgress": 0,
+        "renderer": "2d"
+      },
+      {
+        "index": 1,
+        "source": "manual",
+        "tod": "dusk",
+        "cameraOwner": "carousel",
+        "camera": {
+          "x": -18,
+          "y": 8,
+          "scale": 1.04
+        },
+        "ripple": {
+          "x": 48,
+          "y": 58
+        },
+        "boat": {
+          "x": 44,
+          "y": 61,
+          "rotation": 0
+        },
+        "boatAnchor": {
+          "x": 44,
+          "y": 61
+        },
+        "rippleActive": true,
+        "scrollProgress": 0,
+        "cameraProgress": 0,
+        "renderer": "2d"
+      },
+      {
+        "index": 2,
+        "source": "manual",
+        "tod": "day",
+        "cameraOwner": "carousel",
+        "camera": {
+          "x": 16,
+          "y": 12,
+          "scale": 1.08
+        },
+        "ripple": {
+          "x": 70,
+          "y": 36
+        },
+        "boat": {
+          "x": 66,
+          "y": 40,
+          "rotation": 0
+        },
+        "boatAnchor": {
+          "x": 66,
+          "y": 40
+        },
+        "rippleActive": true,
+        "scrollProgress": 0,
+        "cameraProgress": 0,
+        "renderer": "2d"
+      },
+      {
+        "index": 3,
+        "source": "manual",
+        "tod": "dusk",
+        "cameraOwner": "carousel",
+        "camera": {
+          "x": 10,
+          "y": -6,
+          "scale": 1.03
+        },
+        "ripple": {
+          "x": 36,
+          "y": 40
+        },
+        "boat": {
+          "x": 33,
+          "y": 43,
+          "rotation": 0
+        },
+        "boatAnchor": {
+          "x": 33,
+          "y": 43
+        },
+        "rippleActive": true,
+        "scrollProgress": 0,
+        "cameraProgress": 0,
+        "renderer": "2d"
+      },
+      {
+        "index": 4,
+        "source": "manual",
+        "tod": "dawn",
+        "cameraOwner": "carousel",
+        "camera": {
+          "x": -12,
+          "y": -10,
+          "scale": 1.06
+        },
+        "ripple": {
+          "x": 64,
+          "y": 66
+        },
+        "boat": {
+          "x": 60,
+          "y": 69,
+          "rotation": 0
+        },
+        "boatAnchor": {
+          "x": 60,
+          "y": 69
+        },
+        "rippleActive": true,
+        "scrollProgress": 0,
+        "cameraProgress": 0,
+        "renderer": "2d"
+      }
+    ],
+    "manual": {
+      "index": 4,
+      "source": "manual",
+      "tod": "night",
+      "cameraOwner": "carousel",
+      "camera": {
+        "x": -12,
+        "y": -10,
+        "scale": 1.06
+      },
+      "ripple": {
+        "x": 64,
+        "y": 66
+      },
+      "boat": {
+        "x": 60,
+        "y": 69,
+        "rotation": 0
+      },
+      "boatAnchor": {
+        "x": 60,
+        "y": 69
+      },
+      "rippleActive": true,
+      "scrollProgress": 0,
+      "cameraProgress": 0,
+      "renderer": "2d"
+    },
+    "automatic": {
+      "index": 0,
+      "source": "auto",
+      "tod": "night",
+      "cameraOwner": "carousel-static",
+      "camera": {
+        "x": -12,
+        "y": -10,
+        "scale": 1.06
+      },
+      "ripple": {
+        "x": 58,
+        "y": 44
+      },
+      "boat": {
+        "x": 60,
+        "y": 69,
+        "rotation": 0
+      },
+      "boatAnchor": {
+        "x": 60,
+        "y": 69
+      },
+      "rippleActive": true,
+      "scrollProgress": 0,
+      "cameraProgress": 0,
+      "renderer": "2d"
+    },
+    "scroll": {
+      "index": 0,
+      "source": "auto",
+      "tod": "day",
+      "cameraOwner": "scroll",
+      "camera": {
+        "x": -5.771929824561404,
+        "y": 7.6461988304093556,
+        "scale": 0.9561988304093567
+      },
+      "ripple": {
+        "x": 58,
+        "y": 44
+      },
+      "boat": {
+        "x": 68.873,
+        "y": 66.631,
+        "rotation": 2.852
+      },
+      "boatAnchor": {
+        "x": 60,
+        "y": 69
+      },
+      "rippleActive": true,
+      "scrollProgress": 0.3736842105263158,
+      "cameraProgress": 0.5190058479532164,
+      "renderer": "2d"
+    },
+    "rippleDelay": 298.59999999403954,
+    "pointerRippleDelay": 6.799999982118607
+  }
+}

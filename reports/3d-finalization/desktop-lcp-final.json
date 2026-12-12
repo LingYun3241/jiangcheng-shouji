@@ -1,0 +1,988 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": [
+    1440,
+    900
+  ],
+  "dpr": 2,
+  "profile": {
+    "downMbps": 4,
+    "upMbps": 1,
+    "latencyMs": 150,
+    "coldRuns": 5
+  },
+  "results": [
+    {
+      "label": "final",
+      "samples": [
+        {
+          "lcp": {
+            "time": 1376,
+            "load": 1169.5999999940395,
+            "render": 1376,
+            "tag": "IMG",
+            "url": "/assets/images/generated/tower-720w.jpg",
+            "box": [
+              649.1486206054688,
+              448.05364990234375
+            ]
+          },
+          "cls": 0,
+          "imageSource": "/assets/images/generated/tower-720w.jpg",
+          "load": 3301.2999999821186,
+          "resources": [
+            {
+              "url": "/js/boot.js",
+              "start": 297.90000000596046,
+              "end": 476.5,
+              "bytes": 1410,
+              "priority": "High"
+            },
+            {
+              "url": "/css/site.css",
+              "start": 298.09999999403954,
+              "end": 758.6999999880791,
+              "bytes": 62895,
+              "priority": "VeryHigh"
+            },
+            {
+              "url": "/js/motion.js",
+              "start": 298.19999998807907,
+              "end": 668.6999999880791,
+              "bytes": 4612,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/paper-texture.js",
+              "start": 298.2999999821186,
+              "end": 664.6999999880791,
+              "bytes": 3095,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/time-of-day.js",
+              "start": 298.2999999821186,
+              "end": 670.9000000059605,
+              "bytes": 3526,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/status.js",
+              "start": 298.40000000596046,
+              "end": 664.5,
+              "bytes": 1239,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scene-adapter.js",
+              "start": 298.40000000596046,
+              "end": 947,
+              "bytes": 10677,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/carousel.js",
+              "start": 298.40000000596046,
+              "end": 962.5999999940395,
+              "bytes": 16733,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/steam.js",
+              "start": 298.5,
+              "end": 899,
+              "bytes": 7267,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/view-transition.js",
+              "start": 298.5,
+              "end": 931.1999999880791,
+              "bytes": 869,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scroll-story.js",
+              "start": 298.5,
+              "end": 946.6999999880791,
+              "bytes": 11613,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/illustrations/rivers-legible.svg",
+              "start": 298.69999998807907,
+              "end": 480.69999998807907,
+              "bytes": 2829,
+              "priority": "Medium"
+            },
+            {
+              "url": "/assets/illustrations/paper-boat.svg",
+              "start": 298.69999998807907,
+              "end": 1073.5,
+              "bytes": 978,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/generated/tower-720w.jpg",
+              "start": 298.7999999821186,
+              "end": 1042.5,
+              "bytes": 153896,
+              "priority": "High"
+            },
+            {
+              "url": "/assets/images/generated/wuhan-yangtze-bridge-illustration-1440w.webp",
+              "start": 298.90000000596046,
+              "end": 2777.2999999821186,
+              "bytes": 154190,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/paper.svg",
+              "start": 763.5,
+              "end": 1105.5999999940395,
+              "bytes": 579,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/lake.jpg",
+              "start": 844.1999999880791,
+              "end": 2011.699999988079,
+              "bytes": 84767,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/bund.jpg",
+              "start": 844.2999999821186,
+              "end": 2478.9000000059605,
+              "bytes": 129266,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/generated/wuhan-hot-dry-noodles-illustration-1440w.webp",
+              "start": 844.2999999821186,
+              "end": 2731.5999999940395,
+              "bytes": 163670,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/tower.jpg",
+              "start": 844.2999999821186,
+              "end": 3299.699999988079,
+              "bytes": 383993,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/wuhan-hot-dry-noodles-illustration.webp",
+              "start": 844.4000000059605,
+              "end": 2856.199999988079,
+              "bytes": 163670,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/seal.svg",
+              "start": 3302.5999999940395,
+              "end": 3471.2999999821186,
+              "bytes": 623,
+              "priority": "High"
+            },
+            {
+              "url": "/js/model-host.js",
+              "start": 3308.0999999940395,
+              "end": 3516.9000000059605,
+              "bytes": 7640,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/model-gl.js",
+              "start": 3308.2999999821186,
+              "end": 3548.9000000059605,
+              "bytes": 16900,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scene-river.js",
+              "start": 3308.4000000059605,
+              "end": 3532.7999999821186,
+              "bytes": 10377,
+              "priority": "Low"
+            }
+          ]
+        },
+        {
+          "lcp": {
+            "time": 988,
+            "load": 944.7000000178814,
+            "render": 988,
+            "tag": "IMG",
+            "url": "/assets/images/generated/tower-720w.jpg",
+            "box": [
+              649.1486206054688,
+              448.05364990234375
+            ]
+          },
+          "cls": 0,
+          "imageSource": "/assets/images/generated/tower-720w.jpg",
+          "load": 3167.5,
+          "resources": [
+            {
+              "url": "/js/boot.js",
+              "start": 180.40000000596046,
+              "end": 363,
+              "bytes": 1410,
+              "priority": "High"
+            },
+            {
+              "url": "/css/site.css",
+              "start": 180.7000000178814,
+              "end": 644.9000000059605,
+              "bytes": 62895,
+              "priority": "VeryHigh"
+            },
+            {
+              "url": "/js/motion.js",
+              "start": 180.80000001192093,
+              "end": 551.8000000119209,
+              "bytes": 4612,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/paper-texture.js",
+              "start": 180.90000000596046,
+              "end": 551.3000000119209,
+              "bytes": 3095,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/status.js",
+              "start": 180.90000000596046,
+              "end": 551.2000000178814,
+              "bytes": 1239,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/time-of-day.js",
+              "start": 180.90000000596046,
+              "end": 555.5999999940395,
+              "bytes": 3526,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scene-adapter.js",
+              "start": 180.90000000596046,
+              "end": 817.0999999940395,
+              "bytes": 10677,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/carousel.js",
+              "start": 180.90000000596046,
+              "end": 849,
+              "bytes": 16733,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/illustrations/rivers-legible.svg",
+              "start": 181.09999999403954,
+              "end": 378.30000001192093,
+              "bytes": 2829,
+              "priority": "Medium"
+            },
+            {
+              "url": "/js/steam.js",
+              "start": 181.09999999403954,
+              "end": 780.0999999940395,
+              "bytes": 7267,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/view-transition.js",
+              "start": 181.09999999403954,
+              "end": 817.3000000119209,
+              "bytes": 869,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scroll-story.js",
+              "start": 181.09999999403954,
+              "end": 833.0999999940395,
+              "bytes": 11613,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/illustrations/paper-boat.svg",
+              "start": 181.09999999403954,
+              "end": 992.3000000119209,
+              "bytes": 978,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/generated/tower-720w.jpg",
+              "start": 181.2000000178814,
+              "end": 942.8000000119209,
+              "bytes": 153896,
+              "priority": "High"
+            },
+            {
+              "url": "/assets/images/generated/wuhan-yangtze-bridge-illustration-1440w.webp",
+              "start": 185.2000000178814,
+              "end": 2667.2000000178814,
+              "bytes": 154190,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/paper.svg",
+              "start": 648.8000000119209,
+              "end": 949.4000000059605,
+              "bytes": 579,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/lake.jpg",
+              "start": 737.0999999940395,
+              "end": 1838.300000011921,
+              "bytes": 84767,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/bund.jpg",
+              "start": 737.2000000178814,
+              "end": 2371,
+              "bytes": 129266,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/generated/wuhan-hot-dry-noodles-illustration-1440w.webp",
+              "start": 737.3000000119209,
+              "end": 2620.5,
+              "bytes": 163670,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/wuhan-hot-dry-noodles-illustration.webp",
+              "start": 737.3000000119209,
+              "end": 2730.2000000178814,
+              "bytes": 163670,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/tower.jpg",
+              "start": 737.3000000119209,
+              "end": 3166.7000000178814,
+              "bytes": 383993,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/seal.svg",
+              "start": 3168.800000011921,
+              "end": 3339,
+              "bytes": 623,
+              "priority": "High"
+            },
+            {
+              "url": "/js/model-host.js",
+              "start": 3172.5,
+              "end": 3368.5,
+              "bytes": 7640,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scene-river.js",
+              "start": 3172.5999999940395,
+              "end": 3398.2000000178814,
+              "bytes": 10377,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/model-gl.js",
+              "start": 3172.5999999940395,
+              "end": 3413.800000011921,
+              "bytes": 16900,
+              "priority": "Low"
+            }
+          ]
+        },
+        {
+          "lcp": {
+            "time": 972,
+            "load": 947.6999999880791,
+            "render": 972,
+            "tag": "IMG",
+            "url": "/assets/images/generated/tower-720w.jpg",
+            "box": [
+              649.1486206054688,
+              448.05364990234375
+            ]
+          },
+          "cls": 0,
+          "imageSource": "/assets/images/generated/tower-720w.jpg",
+          "load": 3161.5999999940395,
+          "resources": [
+            {
+              "url": "/js/boot.js",
+              "start": 191.19999998807907,
+              "end": 368.19999998807907,
+              "bytes": 1410,
+              "priority": "High"
+            },
+            {
+              "url": "/css/site.css",
+              "start": 191.39999997615814,
+              "end": 649.2999999821186,
+              "bytes": 62895,
+              "priority": "VeryHigh"
+            },
+            {
+              "url": "/js/motion.js",
+              "start": 191.5,
+              "end": 556.0999999940395,
+              "bytes": 4612,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/paper-texture.js",
+              "start": 191.59999999403954,
+              "end": 560.0999999940395,
+              "bytes": 3095,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/status.js",
+              "start": 191.69999998807907,
+              "end": 555.5999999940395,
+              "bytes": 1239,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/time-of-day.js",
+              "start": 191.69999998807907,
+              "end": 570.1999999880791,
+              "bytes": 3526,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/carousel.js",
+              "start": 191.69999998807907,
+              "end": 867.1999999880791,
+              "bytes": 16733,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/steam.js",
+              "start": 191.7999999821186,
+              "end": 788.8999999761581,
+              "bytes": 7267,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scene-adapter.js",
+              "start": 191.7999999821186,
+              "end": 820.8999999761581,
+              "bytes": 10677,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scroll-story.js",
+              "start": 191.7999999821186,
+              "end": 835.5999999940395,
+              "bytes": 11613,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/view-transition.js",
+              "start": 191.89999997615814,
+              "end": 821,
+              "bytes": 869,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/illustrations/rivers-legible.svg",
+              "start": 192,
+              "end": 375.09999999403954,
+              "bytes": 2829,
+              "priority": "Medium"
+            },
+            {
+              "url": "/assets/illustrations/paper-boat.svg",
+              "start": 192,
+              "end": 991.5,
+              "bytes": 978,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/generated/tower-720w.jpg",
+              "start": 192.09999999403954,
+              "end": 944.7999999821186,
+              "bytes": 153896,
+              "priority": "High"
+            },
+            {
+              "url": "/assets/images/generated/wuhan-yangtze-bridge-illustration-1440w.webp",
+              "start": 192.19999998807907,
+              "end": 2660.2999999821186,
+              "bytes": 154190,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/paper.svg",
+              "start": 652.7999999821186,
+              "end": 946.5999999940395,
+              "bytes": 579,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/lake.jpg",
+              "start": 734,
+              "end": 1821.0999999940395,
+              "bytes": 84767,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/bund.jpg",
+              "start": 734.0999999940395,
+              "end": 2366.699999988079,
+              "bytes": 129266,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/generated/wuhan-hot-dry-noodles-illustration-1440w.webp",
+              "start": 734.0999999940395,
+              "end": 2598.399999976158,
+              "bytes": 163670,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/tower.jpg",
+              "start": 734.0999999940395,
+              "end": 3160.399999976158,
+              "bytes": 383993,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/wuhan-hot-dry-noodles-illustration.webp",
+              "start": 734.1999999880791,
+              "end": 2723.5,
+              "bytes": 163670,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/seal.svg",
+              "start": 3163.0999999940395,
+              "end": 3333.5,
+              "bytes": 623,
+              "priority": "High"
+            },
+            {
+              "url": "/js/model-host.js",
+              "start": 3167.2999999821186,
+              "end": 3380.899999976158,
+              "bytes": 7640,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/model-gl.js",
+              "start": 3167.5,
+              "end": 3411.5,
+              "bytes": 16900,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scene-river.js",
+              "start": 3167.5999999940395,
+              "end": 3396.5999999940395,
+              "bytes": 10377,
+              "priority": "Low"
+            }
+          ]
+        },
+        {
+          "lcp": {
+            "time": 936,
+            "load": 914.3000000119209,
+            "render": 936,
+            "tag": "IMG",
+            "url": "/assets/images/generated/tower-720w.jpg",
+            "box": [
+              649.1486206054688,
+              448.05364990234375
+            ]
+          },
+          "cls": 0,
+          "imageSource": "/assets/images/generated/tower-720w.jpg",
+          "load": 3152.800000011921,
+          "resources": [
+            {
+              "url": "/js/boot.js",
+              "start": 173.80000001192093,
+              "end": 346.30000001192093,
+              "bytes": 1410,
+              "priority": "High"
+            },
+            {
+              "url": "/css/site.css",
+              "start": 174.2000000178814,
+              "end": 614.7000000178814,
+              "bytes": 62895,
+              "priority": "VeryHigh"
+            },
+            {
+              "url": "/js/paper-texture.js",
+              "start": 174.40000000596046,
+              "end": 535,
+              "bytes": 3095,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/motion.js",
+              "start": 174.40000000596046,
+              "end": 550.4000000059605,
+              "bytes": 4612,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/status.js",
+              "start": 174.60000002384186,
+              "end": 519.5,
+              "bytes": 1239,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/time-of-day.js",
+              "start": 174.60000002384186,
+              "end": 550.1000000238419,
+              "bytes": 3526,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scene-adapter.js",
+              "start": 174.60000002384186,
+              "end": 803.2000000178814,
+              "bytes": 10677,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/carousel.js",
+              "start": 174.60000002384186,
+              "end": 819.1000000238419,
+              "bytes": 16733,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/steam.js",
+              "start": 174.90000000596046,
+              "end": 771.8000000119209,
+              "bytes": 7267,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scroll-story.js",
+              "start": 174.90000000596046,
+              "end": 819.3000000119209,
+              "bytes": 11613,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/view-transition.js",
+              "start": 175,
+              "end": 775,
+              "bytes": 869,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/illustrations/rivers-legible.svg",
+              "start": 175.10000002384186,
+              "end": 351.5,
+              "bytes": 2829,
+              "priority": "Medium"
+            },
+            {
+              "url": "/assets/illustrations/paper-boat.svg",
+              "start": 175.2000000178814,
+              "end": 946,
+              "bytes": 978,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/generated/tower-720w.jpg",
+              "start": 179.2000000178814,
+              "end": 913.1000000238419,
+              "bytes": 153896,
+              "priority": "High"
+            },
+            {
+              "url": "/assets/images/generated/wuhan-yangtze-bridge-illustration-1440w.webp",
+              "start": 179.40000000596046,
+              "end": 2637.2000000178814,
+              "bytes": 154190,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/paper.svg",
+              "start": 618,
+              "end": 946.1000000238419,
+              "bytes": 579,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/lake.jpg",
+              "start": 689.9000000059605,
+              "end": 1816.2000000178814,
+              "bytes": 84767,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/bund.jpg",
+              "start": 690.1000000238419,
+              "end": 2327.5,
+              "bytes": 129266,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/generated/wuhan-hot-dry-noodles-illustration-1440w.webp",
+              "start": 690.2000000178814,
+              "end": 2606.4000000059605,
+              "bytes": 163670,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/wuhan-hot-dry-noodles-illustration.webp",
+              "start": 690.3000000119209,
+              "end": 2698.5,
+              "bytes": 163670,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/tower.jpg",
+              "start": 690.3000000119209,
+              "end": 3151.4000000059605,
+              "bytes": 383993,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/seal.svg",
+              "start": 3155,
+              "end": 3327.2000000178814,
+              "bytes": 623,
+              "priority": "High"
+            },
+            {
+              "url": "/js/model-host.js",
+              "start": 3158.9000000059605,
+              "end": 3357.5,
+              "bytes": 7640,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scene-river.js",
+              "start": 3159.2000000178814,
+              "end": 3389,
+              "bytes": 10377,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/model-gl.js",
+              "start": 3159.2000000178814,
+              "end": 3403.4000000059605,
+              "bytes": 16900,
+              "priority": "Low"
+            }
+          ]
+        },
+        {
+          "lcp": {
+            "time": 980,
+            "load": 951.5999999940395,
+            "render": 980,
+            "tag": "IMG",
+            "url": "/assets/images/generated/tower-720w.jpg",
+            "box": [
+              649.1486206054688,
+              448.05364990234375
+            ]
+          },
+          "cls": 0,
+          "imageSource": "/assets/images/generated/tower-720w.jpg",
+          "load": 3177.5,
+          "resources": [
+            {
+              "url": "/js/boot.js",
+              "start": 194.5,
+              "end": 372.59999999403954,
+              "bytes": 1410,
+              "priority": "High"
+            },
+            {
+              "url": "/css/site.css",
+              "start": 194.7999999821186,
+              "end": 668.5999999940395,
+              "bytes": 62895,
+              "priority": "VeryHigh"
+            },
+            {
+              "url": "/js/motion.js",
+              "start": 194.90000000596046,
+              "end": 560.2999999821186,
+              "bytes": 4612,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/paper-texture.js",
+              "start": 195,
+              "end": 564.6999999880791,
+              "bytes": 3095,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/status.js",
+              "start": 195.09999999403954,
+              "end": 559.6999999880791,
+              "bytes": 1239,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/time-of-day.js",
+              "start": 195.09999999403954,
+              "end": 590.6999999880791,
+              "bytes": 3526,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/carousel.js",
+              "start": 195.19999998807907,
+              "end": 858,
+              "bytes": 16733,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/steam.js",
+              "start": 195.2999999821186,
+              "end": 794.2999999821186,
+              "bytes": 7267,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scene-adapter.js",
+              "start": 195.2999999821186,
+              "end": 810.9000000059605,
+              "bytes": 10677,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scroll-story.js",
+              "start": 195.2999999821186,
+              "end": 842.0999999940395,
+              "bytes": 11613,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/illustrations/rivers-legible.svg",
+              "start": 195.40000000596046,
+              "end": 377.59999999403954,
+              "bytes": 2829,
+              "priority": "Medium"
+            },
+            {
+              "url": "/js/view-transition.js",
+              "start": 195.40000000596046,
+              "end": 842.5999999940395,
+              "bytes": 869,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/illustrations/paper-boat.svg",
+              "start": 195.59999999403954,
+              "end": 982.4000000059605,
+              "bytes": 978,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/generated/tower-720w.jpg",
+              "start": 195.90000000596046,
+              "end": 950.4000000059605,
+              "bytes": 153896,
+              "priority": "High"
+            },
+            {
+              "url": "/assets/images/generated/wuhan-yangtze-bridge-illustration-1440w.webp",
+              "start": 196.19999998807907,
+              "end": 2694.9000000059605,
+              "bytes": 154190,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/paper.svg",
+              "start": 672.5,
+              "end": 953,
+              "bytes": 579,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/lake.jpg",
+              "start": 770.1999999880791,
+              "end": 1882.699999988079,
+              "bytes": 84767,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/bund.jpg",
+              "start": 770.2999999821186,
+              "end": 2366.699999988079,
+              "bytes": 129266,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/generated/wuhan-hot-dry-noodles-illustration-1440w.webp",
+              "start": 770.4000000059605,
+              "end": 2632.5,
+              "bytes": 163670,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/wuhan-hot-dry-noodles-illustration.webp",
+              "start": 770.4000000059605,
+              "end": 2742.4000000059605,
+              "bytes": 163670,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/tower.jpg",
+              "start": 770.4000000059605,
+              "end": 3175,
+              "bytes": 383993,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/model-host.js",
+              "start": 3181.0999999940395,
+              "end": 3392.0999999940395,
+              "bytes": 7640,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/model-gl.js",
+              "start": 3181.2999999821186,
+              "end": 3422.699999988079,
+              "bytes": 16900,
+              "priority": "Low"
+            },
+            {
+              "url": "/js/scene-river.js",
+              "start": 3181.4000000059605,
+              "end": 3407.5,
+              "bytes": 10377,
+              "priority": "Low"
+            },
+            {
+              "url": "/assets/images/seal.svg",
+              "start": 3181.699999988079,
+              "end": 3362.0999999940395,
+              "bytes": 623,
+              "priority": "High"
+            }
+          ]
+        }
+      ],
+      "medianLcp": 980,
+      "medianCls": 0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="96" height="64" role="img" aria-labelledby="paper-boat-title">
+  <title id="paper-boat-title">江面上的纸船</title>
+  <g data-boat-part="hull">
+    <path d="M6 38h84L74 56H22z" fill="#fcf9f2" stroke="#143b33" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M14 47h68" fill="none" stroke="#a63f35" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <path data-boat-part="sail" d="M48 6v32H24z" fill="#efe8d6" stroke="#143b33" stroke-width="2" stroke-linejoin="round"/>
+  <path data-boat-part="flag" d="M50 14v24h20z" fill="#a63f35" stroke="#143b33" stroke-width="2" stroke-linejoin="round"/>
+</svg>

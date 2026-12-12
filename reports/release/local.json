@@ -1,0 +1,2499 @@
+{
+  "preview": {
+    "browser": "preview 158.0.8127.108",
+    "layout": [
+      {
+        "page": "index",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": 0,
+        "images": 9,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "login",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": 0,
+        "images": 0,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "scenery",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "food",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "culture",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": 0,
+        "images": 7,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "guide",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": 0,
+        "images": 2,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "index",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": 0,
+        "images": 9,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "login",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": 0,
+        "images": 0,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "scenery",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "food",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "culture",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": 0,
+        "images": 7,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "guide",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": 0,
+        "images": 2,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "index",
+        "mode": "day",
+        "width": 768,
+        "overflow": 0,
+        "images": 9,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "login",
+        "mode": "day",
+        "width": 768,
+        "overflow": 0,
+        "images": 0,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "scenery",
+        "mode": "day",
+        "width": 768,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "food",
+        "mode": "day",
+        "width": 768,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "culture",
+        "mode": "day",
+        "width": 768,
+        "overflow": 0,
+        "images": 7,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "guide",
+        "mode": "day",
+        "width": 768,
+        "overflow": 0,
+        "images": 2,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "index",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 9,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "login",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 0,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "scenery",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "food",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "culture",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 7,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "guide",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 2,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "index",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 9,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "login",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 0,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "scenery",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "food",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "culture",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 7,
+        "broken": [],
+        "clipped": []
+      },
+      {
+        "page": "guide",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 2,
+        "broken": [],
+        "clipped": []
+      }
+    ],
+    "cases": [
+      {
+        "name": "home manual, autoplay, paper notebook and five images",
+        "passed": true
+      },
+      {
+        "name": "login forms, keyboard, CSS flip, stamp, refresh, logout, reissue",
+        "passed": true
+      },
+      {
+        "name": "scenery aliases, category, result count, empty, map and notes",
+        "passed": true
+      },
+      {
+        "name": "breakfast images, reading and legacy step controls",
+        "passed": true
+      },
+      {
+        "name": "culture reading progress, chapter links and three-town map",
+        "passed": true
+      },
+      {
+        "name": "guide offline file search and valid destination",
+        "passed": true
+      },
+      {
+        "name": "guide external popup, retry, prompt clipboard and success",
+        "passed": true
+      },
+      {
+        "name": "six file pages without JavaScript",
+        "passed": true
+      },
+      {
+        "name": "six pages in reduced-motion mode",
+        "passed": true
+      }
+    ],
+    "localErrors": []
+  },
+  "chrome": {
+    "browser": "chrome 158.0.8127.108",
+    "layout": [
+      {
+        "page": "index",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": 0,
+        "images": 9,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "login",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": 0,
+        "images": 0,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": 1
+      },
+      {
+        "page": "scenery",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [
+          [
+            "01黄鹤楼",
+            111,
+            1
+          ],
+          [
+            "02东湖绿道",
+            111,
+            1
+          ],
+          [
+            "03武汉长江大桥",
+            111,
+            1
+          ],
+          [
+            "04汉口江滩",
+            111,
+            1
+          ],
+          [
+            "05江汉路",
+            111,
+            1
+          ]
+        ],
+        "lines": null
+      },
+      {
+        "page": "food",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "culture",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": 0,
+        "images": 7,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "guide",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": 0,
+        "images": 2,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "index",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": 0,
+        "images": 9,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "login",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": 0,
+        "images": 0,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": 1
+      },
+      {
+        "page": "scenery",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [
+          [
+            "01黄鹤楼",
+            107,
+            1
+          ],
+          [
+            "02东湖绿道",
+            107,
+            1
+          ],
+          [
+            "03武汉长江大桥",
+            107,
+            1
+          ],
+          [
+            "04汉口江滩",
+            107,
+            1
+          ],
+          [
+            "05江汉路",
+            107,
+            1
+          ]
+        ],
+        "lines": null
+      },
+      {
+        "page": "food",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "culture",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": 0,
+        "images": 7,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "guide",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": 0,
+        "images": 2,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "index",
+        "mode": "day",
+        "width": 768,
+        "overflow": 0,
+        "images": 9,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "login",
+        "mode": "day",
+        "width": 768,
+        "overflow": 0,
+        "images": 0,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": 1
+      },
+      {
+        "page": "scenery",
+        "mode": "day",
+        "width": 768,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [
+          [
+            "01黄鹤楼",
+            104,
+            1
+          ],
+          [
+            "02东湖绿道",
+            104,
+            1
+          ],
+          [
+            "03武汉长江大桥",
+            104,
+            1
+          ],
+          [
+            "04汉口江滩",
+            104,
+            1
+          ],
+          [
+            "05江汉路",
+            104,
+            1
+          ]
+        ],
+        "lines": null
+      },
+      {
+        "page": "food",
+        "mode": "day",
+        "width": 768,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "culture",
+        "mode": "day",
+        "width": 768,
+        "overflow": 0,
+        "images": 7,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "guide",
+        "mode": "day",
+        "width": 768,
+        "overflow": 0,
+        "images": 2,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "index",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 9,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "login",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 0,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": 1
+      },
+      {
+        "page": "scenery",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [
+          [
+            "01黄鹤楼",
+            104,
+            1
+          ],
+          [
+            "02东湖绿道",
+            104,
+            1
+          ],
+          [
+            "03武汉长江大桥",
+            104,
+            1
+          ],
+          [
+            "04汉口江滩",
+            104,
+            1
+          ],
+          [
+            "05江汉路",
+            104,
+            1
+          ]
+        ],
+        "lines": null
+      },
+      {
+        "page": "food",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "culture",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 7,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "guide",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 2,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "index",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 9,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "login",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 0,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": 1
+      },
+      {
+        "page": "scenery",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [
+          [
+            "01黄鹤楼",
+            89,
+            1
+          ],
+          [
+            "02东湖绿道",
+            89,
+            1
+          ],
+          [
+            "03武汉长江大桥",
+            89,
+            1
+          ],
+          [
+            "04汉口江滩",
+            89,
+            1
+          ],
+          [
+            "05江汉路",
+            89,
+            1
+          ]
+        ],
+        "lines": null
+      },
+      {
+        "page": "food",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "culture",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 7,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "guide",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 2,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      }
+    ],
+    "cases": [],
+    "localErrors": []
+  },
+  "edge": {
+    "browser": "edge 159.0.4402.55",
+    "layout": [
+      {
+        "page": "index",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": -15,
+        "images": 9,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "login",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": -15,
+        "images": 0,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": 1
+      },
+      {
+        "page": "scenery",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": -15,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [
+          [
+            "01黄鹤楼",
+            111,
+            1
+          ],
+          [
+            "02东湖绿道",
+            111,
+            1
+          ],
+          [
+            "03武汉长江大桥",
+            111,
+            1
+          ],
+          [
+            "04汉口江滩",
+            111,
+            1
+          ],
+          [
+            "05江汉路",
+            111,
+            1
+          ]
+        ],
+        "lines": null
+      },
+      {
+        "page": "food",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": -15,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "culture",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": -15,
+        "images": 7,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "guide",
+        "mode": "auto",
+        "width": 1440,
+        "overflow": -15,
+        "images": 2,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "index",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": -15,
+        "images": 9,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "login",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": -15,
+        "images": 0,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": 1
+      },
+      {
+        "page": "scenery",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": -15,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [
+          [
+            "01黄鹤楼",
+            105,
+            1
+          ],
+          [
+            "02东湖绿道",
+            105,
+            1
+          ],
+          [
+            "03武汉长江大桥",
+            105,
+            1
+          ],
+          [
+            "04汉口江滩",
+            105,
+            1
+          ],
+          [
+            "05江汉路",
+            105,
+            1
+          ]
+        ],
+        "lines": null
+      },
+      {
+        "page": "food",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": -15,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "culture",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": -15,
+        "images": 7,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "guide",
+        "mode": "dawn",
+        "width": 1024,
+        "overflow": -15,
+        "images": 2,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "index",
+        "mode": "day",
+        "width": 768,
+        "overflow": -15,
+        "images": 9,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "login",
+        "mode": "day",
+        "width": 768,
+        "overflow": -15,
+        "images": 0,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": 1
+      },
+      {
+        "page": "scenery",
+        "mode": "day",
+        "width": 768,
+        "overflow": -15,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [
+          [
+            "01黄鹤楼",
+            101,
+            1
+          ],
+          [
+            "02东湖绿道",
+            101,
+            1
+          ],
+          [
+            "03武汉长江大桥",
+            101,
+            1
+          ],
+          [
+            "04汉口江滩",
+            101,
+            1
+          ],
+          [
+            "05江汉路",
+            101,
+            1
+          ]
+        ],
+        "lines": null
+      },
+      {
+        "page": "food",
+        "mode": "day",
+        "width": 768,
+        "overflow": -15,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "culture",
+        "mode": "day",
+        "width": 768,
+        "overflow": -15,
+        "images": 7,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "guide",
+        "mode": "day",
+        "width": 768,
+        "overflow": -15,
+        "images": 2,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "index",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 9,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "login",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 0,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": 1
+      },
+      {
+        "page": "scenery",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [
+          [
+            "01黄鹤楼",
+            104,
+            1
+          ],
+          [
+            "02东湖绿道",
+            104,
+            1
+          ],
+          [
+            "03武汉长江大桥",
+            104,
+            1
+          ],
+          [
+            "04汉口江滩",
+            104,
+            1
+          ],
+          [
+            "05江汉路",
+            104,
+            1
+          ]
+        ],
+        "lines": null
+      },
+      {
+        "page": "food",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "culture",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 7,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "guide",
+        "mode": "dusk",
+        "width": 390,
+        "overflow": 0,
+        "images": 2,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "index",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 9,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "login",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 0,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": 1
+      },
+      {
+        "page": "scenery",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [
+          [
+            "01黄鹤楼",
+            89,
+            1
+          ],
+          [
+            "02东湖绿道",
+            89,
+            1
+          ],
+          [
+            "03武汉长江大桥",
+            89,
+            1
+          ],
+          [
+            "04汉口江滩",
+            89,
+            1
+          ],
+          [
+            "05江汉路",
+            89,
+            1
+          ]
+        ],
+        "lines": null
+      },
+      {
+        "page": "food",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 5,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "culture",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 7,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      },
+      {
+        "page": "guide",
+        "mode": "night",
+        "width": 345,
+        "overflow": 0,
+        "images": 2,
+        "broken": [],
+        "clipped": [],
+        "labels": [],
+        "lines": null
+      }
+    ],
+    "cases": [],
+    "localErrors": []
+  },
+  "media": {
+    "desktop": [
+      {
+        "name": "initial",
+        "pass": true
+      },
+      {
+        "name": "film 0 play and pause",
+        "pass": true
+      },
+      {
+        "name": "film 0 drag forward and backward",
+        "pass": true
+      },
+      {
+        "name": "film 0 fullscreen controls",
+        "pass": true
+      },
+      {
+        "name": "film 1 play and pause",
+        "pass": true
+      },
+      {
+        "name": "film 1 drag forward and backward",
+        "pass": true
+      },
+      {
+        "name": "film 1 fullscreen controls",
+        "pass": true
+      },
+      {
+        "name": "playing switch and title reset",
+        "pass": true
+      },
+      {
+        "name": "playing visibility pause and no autoplay on return",
+        "pass": true
+      },
+      {
+        "name": "force failure and retry",
+        "pass": true
+      }
+    ],
+    "mobile": [
+      {
+        "name": "initial",
+        "pass": true
+      },
+      {
+        "name": "film 0 play and pause",
+        "pass": true
+      },
+      {
+        "name": "film 0 drag forward and backward",
+        "pass": true
+      },
+      {
+        "name": "film 0 fullscreen controls",
+        "pass": true
+      },
+      {
+        "name": "film 1 play and pause",
+        "pass": true
+      },
+      {
+        "name": "film 1 drag forward and backward",
+        "pass": true
+      },
+      {
+        "name": "film 1 fullscreen controls",
+        "pass": true
+      },
+      {
+        "name": "playing switch and title reset",
+        "pass": true
+      },
+      {
+        "name": "playing visibility pause and no autoplay on return",
+        "pass": true
+      },
+      {
+        "name": "force failure and retry",
+        "pass": true
+      }
+    ]
+  },
+  "models": [
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 1440,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "width": 1440,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "culture",
+      "width": 1440,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 29460
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "food",
+      "width": 1440,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 12,
+        "vertices": 107244
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 1440,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": null
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 1440,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 5,
+        "vertices": 46878
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 1440,
+      "scheme": "http",
+      "prototype": true,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 12960
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 1440,
+      "scheme": "http",
+      "prototype": true,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": null
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 1024,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "width": 1024,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "culture",
+      "width": 1024,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 29460
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "food",
+      "width": 1024,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 12,
+        "vertices": 107244
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 1024,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": null
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 1024,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 5,
+        "vertices": 46878
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 1024,
+      "scheme": "http",
+      "prototype": true,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 12960
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 1024,
+      "scheme": "http",
+      "prototype": true,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": null
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 768,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "width": 768,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "culture",
+      "width": 768,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 29460
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "food",
+      "width": 768,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 12,
+        "vertices": 107244
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 768,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": null
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 768,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 5,
+        "vertices": 46878
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 768,
+      "scheme": "http",
+      "prototype": true,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 12960
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 768,
+      "scheme": "http",
+      "prototype": true,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": null
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 390,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "width": 390,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "culture",
+      "width": 390,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 29460
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "food",
+      "width": 390,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 12,
+        "vertices": 107244
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 390,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": null
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 390,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 5,
+        "vertices": 46878
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 390,
+      "scheme": "http",
+      "prototype": true,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 12960
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 390,
+      "scheme": "http",
+      "prototype": true,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": null
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 345,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "width": 345,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "culture",
+      "width": 345,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 29460
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "food",
+      "width": 345,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 12,
+        "vertices": 107244
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 345,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": null
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 345,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 5,
+        "vertices": 46878
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 345,
+      "scheme": "http",
+      "prototype": true,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 2,
+        "vertices": 12960
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 345,
+      "scheme": "http",
+      "prototype": true,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": null
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": null,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "width": null,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "culture",
+      "width": null,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 29460
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "food",
+      "width": null,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 12,
+        "vertices": 107244
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": null,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": null
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": null,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 5,
+        "vertices": 46878
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 390,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": true,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": null,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": true,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 0,
+        "meshes": 0,
+        "vertices": 0
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "index",
+      "width": 390,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "width": null,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": true,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "scenery",
+      "width": 390,
+      "scheme": "http",
+      "prototype": false,
+      "disabled": true,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 0,
+        "meshes": 0,
+        "vertices": 0
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "culture",
+      "width": 390,
+      "scheme": "http",
+      "prototype": false,
+      "disabled": true,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 0,
+        "meshes": 0,
+        "vertices": 0
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "food",
+      "width": 390,
+      "scheme": "http",
+      "prototype": false,
+      "disabled": true,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 0,
+        "meshes": 0,
+        "vertices": 0
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "login",
+      "width": 390,
+      "scheme": "http",
+      "prototype": true,
+      "disabled": true,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 0,
+        "meshes": 0,
+        "vertices": 0
+      }
+    },
+    {
+      "browser": "Chrome",
+      "page": "guide",
+      "width": 390,
+      "scheme": "http",
+      "prototype": false,
+      "disabled": true,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 0,
+        "meshes": 0,
+        "vertices": 0
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "index",
+      "width": null,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "scenery",
+      "width": null,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "culture",
+      "width": null,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 29460
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "food",
+      "width": null,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 12,
+        "vertices": 107244
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "login",
+      "width": null,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": null
+    },
+    {
+      "browser": "Edge",
+      "page": "guide",
+      "width": null,
+      "scheme": "http",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 5,
+        "vertices": 46878
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "index",
+      "width": null,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 6,
+        "vertices": 3192
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "scenery",
+      "width": null,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 7,
+        "vertices": 31620
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "culture",
+      "width": null,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 18,
+        "vertices": 29460
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "food",
+      "width": null,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 12,
+        "vertices": 107244
+      }
+    },
+    {
+      "browser": "Edge",
+      "page": "login",
+      "width": null,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 0,
+      "overflow": 0,
+      "broken": [],
+      "resources": null
+    },
+    {
+      "browser": "Edge",
+      "page": "guide",
+      "width": null,
+      "scheme": "file",
+      "prototype": null,
+      "disabled": null,
+      "reduced": null,
+      "contexts": 1,
+      "overflow": 0,
+      "broken": [],
+      "resources": {
+        "programs": 1,
+        "meshes": 5,
+        "vertices": 46878
+      }
+    }
+  ],
+  "4g": [
+    {
+      "page": "index",
+      "width": 1440,
+      "medianLcp": 956,
+      "medianCls": 0
+    },
+    {
+      "page": "index",
+      "width": 390,
+      "medianLcp": 800,
+      "medianCls": 0
+    },
+    {
+      "page": "scenery",
+      "width": 1440,
+      "medianLcp": 1888,
+      "medianCls": 0.007398706975656935
+    },
+    {
+      "page": "scenery",
+      "width": 390,
+      "medianLcp": 836,
+      "medianCls": 0.030869276401866538
+    },
+    {
+      "page": "food",
+      "width": 1440,
+      "medianLcp": 1584,
+      "medianCls": 0
+    },
+    {
+      "page": "food",
+      "width": 390,
+      "medianLcp": 1052,
+      "medianCls": 0
+    },
+    {
+      "page": "culture",
+      "width": 1440,
+      "medianLcp": 856,
+      "medianCls": 0
+    },
+    {
+      "page": "culture",
+      "width": 390,
+      "medianLcp": 848,
+      "medianCls": 0
+    },
+    {
+      "page": "login",
+      "width": 1440,
+      "medianLcp": 624,
+      "medianCls": 0
+    },
+    {
+      "page": "login",
+      "width": 390,
+      "medianLcp": 616,
+      "medianCls": 0
+    },
+    {
+      "page": "guide",
+      "width": 1440,
+      "medianLcp": 1080,
+      "medianCls": 0.00016520845389660495
+    },
+    {
+      "page": "guide",
+      "width": 390,
+      "medianLcp": 1064,
+      "medianCls": 0.000547208725038429
+    }
+  ]
+}

@@ -6,8 +6,14 @@
   <meta name="description" content="一本介绍武汉热干面、三鲜豆皮和油饼包烧麦的早餐图鉴。">
   <title>过早｜江城手记</title>
   <link rel="icon" href="assets/images/seal.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css">
-
+  <link rel="stylesheet" href="css/site.css?v=food-1">
+  <script defer src="js/boot.js?v=food-1"></script>
+  <script defer src="js/motion.js"></script>
+  <script defer src="js/paper-texture.js"></script>
+  <script defer src="js/time-of-day.js"></script>
+  <script defer src="js/status.js"></script>
+  <script defer src="js/steam.js?v=food-1"></script>
+  <script defer src="js/view-transition.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -22,51 +28,128 @@
         <a href="culture.html">拾忆</a>
         <a href="guide.html">江城小导游</a>
       </nav>
+      <div class="tod-switch" data-tod-switch></div>
     </div>
   </header>
   <main id="main" tabindex="-1">
-
     <section class="wrap page food-page">
       <header class="page-heading">
-      <p class="kicker">BREAKFAST / 早餐册</p>
-      <h1>过早</h1>
-      <p class="intro">在武汉，吃早餐叫过早。第一口可以是浓香的芝麻酱、热乎的糯米，也可以是刚咬开的酥脆油饼。</p>
-    </header>
+        <p class="kicker">BREAKFAST / 江城早餐册</p>
+        <h1>过早 · 一口江城</h1>
+        <p class="intro">在武汉，吃早餐叫过早。第一口可以是浓香的芝麻酱、热乎的糯米，也可以是刚咬开的酥脆油饼。</p>
+        <p class="food-count" data-food-count>本页收录 3 道早点</p>
+      </header>
       <div class="recipe-grid">
-        <article class="recipe">
+        <article class="recipe" id="recipe-noodles" data-recipe-order="1">
           <details>
             <summary>
-              <span class="recipe-photo"><img src="assets/images/noodles.jpg" alt="武汉热干面，面条上有配料与芝麻酱"></span>
-              <span class="recipe-entry"><span class="kicker">早点手记 / 01</span><span class="recipe-title" role="heading" aria-level="2">热干面</span><span>芝麻香一拌开，武汉的早晨也跟着醒了。</span><span class="recipe-open"><span class="closed-label">展开食记</span><span class="open-label">收起食记</span></span></span>
+              <span class="recipe-photo"><picture>
+                <source type="image/webp" srcset="assets/images/food/wuhan-hot-dry-noodles-480w.webp 480w, assets/images/food/wuhan-hot-dry-noodles-720w.webp 720w, assets/images/food/wuhan-hot-dry-noodles-960w.webp 960w" sizes="(max-width: 580px) calc(100vw - 3.3rem), (max-width: 900px) 46vw, (max-width: 1280px) 30vw, 380px">
+                <img src="assets/images/food/wuhan-hot-dry-noodles-720w.jpg" alt="一碗热干面，芝麻酱裹着面条，碗中点缀葱花和萝卜丁" width="720" height="540">
+              </picture><small>AI 创作示意</small><canvas class="steam-canvas" aria-hidden="true" hidden></canvas></span>
+              <span class="recipe-entry"><span class="kicker">早点手记 / 01</span><h2 class="recipe-title">热干面</h2><span class="recipe-flavor">芝麻浓香 · 武汉经典</span><span>芝麻香一拌开，武汉的早晨也跟着醒了。</span><span class="recipe-open"><span class="closed-label">翻阅食记</span><span class="open-label">收起食记</span><span class="recipe-arrow" aria-hidden="true">→</span></span></span>
             </summary>
-            <dl><dt>主要食材</dt><dd>碱水面、芝麻酱、萝卜丁等，配料随做法而异。</dd><dt>口感</dt><dd>面条筋道，酱汁裹得浓，萝卜丁给软韧的面添一点脆。</dd><dt>吃法</dt><dd>酱还温热时从碗底翻拌，拌到每根面条都裹上芝麻酱。</dd><dt>过早日常</dt><dd>出餐快，也方便打包，是武汉街巷晨间常见的一碗早点。</dd></dl>
+            <div class="recipe-content">
+              <figure class="recipe-detail-photo">
+                <img src="assets/images/noodles.jpg" alt="武汉热干面实景近照，面条上有配料与芝麻酱" width="960" height="1280" loading="lazy">
+                <figcaption>实景近照 · 摄影 / Syouziiye</figcaption>
+              </figure>
+              <dl><dt>主要食材</dt><dd>碱水面、芝麻酱、萝卜丁等，配料随做法而异。</dd><dt>口感</dt><dd>面条筋道，酱汁裹得浓，萝卜丁给软韧的面添一点脆。</dd><dt>吃法</dt><dd>酱还温热时从碗底翻拌，拌到每根面条都裹上芝麻酱。</dd><dt>过早日常</dt><dd>出餐快，也方便打包，是武汉街巷晨间常见的一碗早点。</dd></dl>
+              <svg class="texture-strip" viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9c10-8 20 8 30 0s20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0 20 8 30 0"/></svg>
+              <ol class="recipe-steps" aria-label="热干面工序" hidden>
+                <li><button type="button" data-step-source="eat" aria-pressed="true">酱还温热时</button></li>
+                <li><button type="button" data-step-source="eat" aria-pressed="false">从碗底翻拌</button></li>
+                <li><button type="button" data-step-source="eat" aria-pressed="false">每根面条都裹上芝麻酱</button></li>
+                <li><button type="button" data-step-source="daily" aria-pressed="false">方便打包</button></li>
+              </ol>
+            </div>
           </details>
         </article>
-        <article class="recipe">
+        <article class="recipe" id="recipe-doupi" data-recipe-order="2">
           <details>
             <summary>
-              <span class="recipe-photo"><img src="assets/images/doupi.jpeg" alt="金黄的武汉豆皮与米酒早点" loading="lazy"></span>
-              <span class="recipe-entry"><span class="kicker">早点手记 / 02</span><span class="recipe-title" role="heading" aria-level="2">三鲜豆皮</span><span>煎到金黄的薄皮，包着一层扎实的糯米和鲜馅。</span><span class="recipe-open"><span class="closed-label">展开食记</span><span class="open-label">收起食记</span></span></span>
+              <span class="recipe-photo"><picture>
+                <source type="image/webp" srcset="assets/images/food/wuhan-three-delicacies-doupi-480w.webp 480w, assets/images/food/wuhan-three-delicacies-doupi-720w.webp 720w, assets/images/food/wuhan-three-delicacies-doupi-960w.webp 960w" sizes="(max-width: 580px) calc(100vw - 3.3rem), (max-width: 900px) 46vw, (max-width: 1280px) 30vw, 380px">
+                <img src="assets/images/food/wuhan-three-delicacies-doupi-720w.jpg" alt="三鲜豆皮切块，金黄外皮下露出糯米和鲜馅" width="720" height="540">
+              </picture><small>AI 创作示意</small><canvas class="steam-canvas" aria-hidden="true" hidden></canvas></span>
+              <span class="recipe-entry"><span class="kicker">早点手记 / 02</span><h2 class="recipe-title">三鲜豆皮</h2><span class="recipe-flavor">金黄酥香 · 糯米鲜馅</span><span>煎到金黄的薄皮，包着一层扎实的糯米和鲜馅。</span><span class="recipe-open"><span class="closed-label">翻阅食记</span><span class="open-label">收起食记</span><span class="recipe-arrow" aria-hidden="true">→</span></span></span>
             </summary>
-            <dl><dt>主要食材</dt><dd>豆米浆摊成的薄皮、鸡蛋、糯米，馅常见肉丁、香菇、笋丁或豆干。</dd><dt>口感</dt><dd>外层微脆，糯米软糯，馅料咸鲜。</dd><dt>吃法</dt><dd>大锅摊煎后切块，趁热夹着吃，能同时尝到表皮和馅。</dd><dt>过早日常</dt><dd>摊开、翻面、切块的过程也是武汉早点摊常见的街头场景。</dd></dl>
+            <div class="recipe-content">
+              <dl><dt>主要食材</dt><dd>豆米浆摊成的薄皮、鸡蛋、糯米，馅常见肉丁、香菇、笋丁或豆干。</dd><dt>口感</dt><dd>外层微脆，糯米软糯，馅料咸鲜。</dd><dt>吃法</dt><dd>大锅摊煎后切块，趁热夹着吃，能同时尝到表皮和馅。</dd><dt>过早日常</dt><dd>摊开、翻面、切块的过程也是武汉早点摊常见的街头场景。</dd></dl>
+              <svg class="texture-strip" viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3h240M0 9h240M0 15h240"/></svg>
+              <ol class="recipe-steps" aria-label="三鲜豆皮工序" hidden>
+                <li><button type="button" data-step-source="daily" aria-pressed="true">摊开</button></li>
+                <li><button type="button" data-step-source="daily" aria-pressed="false">翻面</button></li>
+                <li><button type="button" data-step-source="daily" aria-pressed="false">切块</button></li>
+                <li><button type="button" data-step-source="eat" aria-pressed="false">趁热夹着吃</button></li>
+              </ol>
+            </div>
           </details>
         </article>
-        <article class="recipe">
+        <article class="recipe" id="recipe-shaomai" data-recipe-order="3">
           <details>
             <summary>
-              <span class="recipe-photo"><img src="assets/images/shaomai.svg" alt="原创示意插画：炸油饼切开，包入糯米烧麦" loading="lazy"><small>原创插画</small></span>
-              <span class="recipe-entry"><span class="kicker">早点手记 / 03</span><span class="recipe-title" role="heading" aria-level="2">油饼包烧麦</span><span>外面是炸得酥脆的油饼，里面塞一颗糯润的烧麦。</span><span class="recipe-open"><span class="closed-label">展开食记</span><span class="open-label">收起食记</span></span></span>
+              <span class="recipe-photo"><picture>
+                <source type="image/webp" srcset="assets/images/food/wuhan-youbing-shaomai-480w.webp 480w, assets/images/food/wuhan-youbing-shaomai-720w.webp 720w, assets/images/food/wuhan-youbing-shaomai-960w.webp 960w" sizes="(max-width: 580px) calc(100vw - 3.3rem), (max-width: 900px) 46vw, (max-width: 1280px) 30vw, 380px">
+                <img src="assets/images/food/wuhan-youbing-shaomai-720w.jpg" alt="掰开的金黄油饼里夹着糯米烧麦" width="720" height="540">
+              </picture><small>AI 创作示意</small><canvas class="steam-canvas" aria-hidden="true" hidden></canvas></span>
+              <span class="recipe-entry"><span class="kicker">早点手记 / 03</span><h2 class="recipe-title">油饼包烧麦</h2><span class="recipe-flavor">外酥内糯 · 市井风味</span><span>外面是炸得酥脆的油饼，里面塞一颗糯润的烧麦。</span><span class="recipe-open"><span class="closed-label">翻阅食记</span><span class="open-label">收起食记</span><span class="recipe-arrow" aria-hidden="true">→</span></span></span>
             </summary>
-            <dl><dt>主要食材</dt><dd>油饼以面粉面团油炸，烧麦常用薄面皮包裹糯米、猪肉等，带胡椒风味。</dd><dt>口感</dt><dd>饼边酥脆，烧麦黏糯咸香，两层口感在同一口里相遇。</dd><dt>吃法</dt><dd>把油饼掰开或割开，夹入烧麦，趁热一起咬。</dd><dt>过早日常</dt><dd>把两样常见早点合在手里，是武汉过早中方便边走边吃的一种搭配。</dd></dl>
+            <div class="recipe-content">
+              <dl><dt>主要食材</dt><dd>油饼以面粉面团油炸，烧麦常用薄面皮包裹糯米、猪肉等，带胡椒风味。</dd><dt>口感</dt><dd>饼边酥脆，烧麦黏糯咸香，两层口感在同一口里相遇。</dd><dt>吃法</dt><dd>把油饼掰开或割开，夹入烧麦，趁热一起咬。</dd><dt>过早日常</dt><dd>把两样常见早点合在手里，是武汉过早中方便边走边吃的一种搭配。</dd></dl>
+              <svg class="texture-strip" viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9l12-6 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12"/></svg>
+              <ol class="recipe-steps" aria-label="油饼包烧麦工序" hidden>
+                <li><button type="button" data-step-source="eat" aria-pressed="true">把油饼掰开或割开</button></li>
+                <li><button type="button" data-step-source="eat" aria-pressed="false">夹入烧麦</button></li>
+                <li><button type="button" data-step-source="eat" aria-pressed="false">趁热一起咬</button></li>
+                <li><button type="button" data-step-source="daily" aria-pressed="false">方便边走边吃</button></li>
+              </ol>
+            </div>
           </details>
         </article>
       </div>
+      <section class="bowl-experience" aria-labelledby="bowl-title">
+        <p class="kicker bowl-section-label">INTERACTIVE / 江城早餐体验</p>
+        <div class="bowl-layout">
+          <figure class="bowl-plate" id="bowl-view" data-steam-host>
+            <div class="bowl-stage">
+              <div class="model-slot model-study" data-model-slot="bowl" data-model-src="js/model-bowl.js?v=food-1" hidden></div>
+              <picture class="bowl-fallback">
+                <source type="image/webp" srcset="assets/images/food/wuhan-hot-dry-noodles-480w.webp 480w, assets/images/food/wuhan-hot-dry-noodles-720w.webp 720w, assets/images/food/wuhan-hot-dry-noodles-960w.webp 960w" sizes="(max-width: 580px) calc(100vw - 3.65rem), (max-width: 820px) 90vw, 600px">
+                <img src="assets/images/food/wuhan-hot-dry-noodles-720w.jpg" alt="热干面的二维示意图" width="720" height="540" loading="lazy">
+              </picture>
+              <canvas class="steam-canvas bowl-steam" data-steam aria-hidden="true" hidden></canvas>
+            </div>
+            <figcaption>
+              <span class="bowl-model-note">热干面 · 程序化示意，非实景</span>
+              <span class="bowl-orbit-hint">拖拽或按方向键旋转</span>
+              <span class="bowl-fallback-note">热干面 · AI 创作示意</span>
+            </figcaption>
+          </figure>
+          <div class="bowl-entry">
+            <h2 id="bowl-title">亲手拌一碗热干面</h2>
+            <p class="bowl-intro">感受面条与芝麻酱交融的过程。</p>
+            <p>碱水面、芝麻酱、萝卜丁等，配料随做法而异。</p>
+            <ol class="bowl-steps" aria-label="翻拌步骤">
+              <li>趁芝麻酱还温热</li>
+              <li>从碗底向上翻拌</li>
+              <li>让面条均匀裹上芝麻酱</li>
+            </ol>
+            <div class="bowl-actions">
+              <button type="button" class="button primary" data-mix-bowl>开始拌面</button>
+              <p data-mix-status role="status"></p>
+            </div>
+            <p class="bowl-fallback-note">当前显示二维图，可继续翻阅食记和制作工序。</p>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="wordmark" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span>江城手记<small>我的家乡 · 湖北武汉</small></span></a>
       <div class="footer-links"><a href="culture.html#sources">资料与素材来源</a><a href="#main">回到页首 ↑</a></div>
+      <div class="tod-switch tod-switch-footer" data-tod-switch></div>
     </div>
   </footer>
 </body>

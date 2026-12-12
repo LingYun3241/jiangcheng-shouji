@@ -1,0 +1,15 @@
+{
+  "agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "state": {
+    "status": "ready",
+    "frames": 1,
+    "draws": 2,
+    "level": 0,
+    "running": true
+  },
+  "resources": {
+    "programs": 1,
+    "meshes": 8,
+    "vertices": 48660
+  }
+}

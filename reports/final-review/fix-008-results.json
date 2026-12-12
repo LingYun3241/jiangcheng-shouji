@@ -1,0 +1,543 @@
+{
+  "345": {
+    "width": 345,
+    "overflow": 0,
+    "cards": [
+      {
+        "card": {
+          "x": 18.40625,
+          "y": -1192.9375,
+          "width": 308.1875,
+          "height": 460.265625
+        },
+        "photo": {
+          "x": 26.125,
+          "y": -1185.21875,
+          "width": 292.75,
+          "height": 219.5625
+        },
+        "image": "/assets/images/food/wuhan-hot-dry-noodles-720w.webp",
+        "bytes": 67162,
+        "entrance": {
+          "x": 35.71875,
+          "y": -788.390625,
+          "width": 273.5625,
+          "height": 44
+        },
+        "title": "热干面",
+        "titleHeight": 30.25,
+        "lineHeight": 30.256
+      },
+      {
+        "card": {
+          "x": 18.40625,
+          "y": -716.671875,
+          "width": 308.1875,
+          "height": 460.265625
+        },
+        "photo": {
+          "x": 26.125,
+          "y": -708.953125,
+          "width": 292.75,
+          "height": 219.5625
+        },
+        "image": "/assets/images/food/wuhan-three-delicacies-doupi-720w.webp",
+        "bytes": 82962,
+        "entrance": {
+          "x": 35.71875,
+          "y": -312.125,
+          "width": 273.5625,
+          "height": 44
+        },
+        "title": "三鲜豆皮",
+        "titleHeight": 30.25,
+        "lineHeight": 30.256
+      },
+      {
+        "card": {
+          "x": 18.40625,
+          "y": -240.40625,
+          "width": 308.1875,
+          "height": 460.265625
+        },
+        "photo": {
+          "x": 26.125,
+          "y": -232.6875,
+          "width": 292.75,
+          "height": 219.5625
+        },
+        "image": "/assets/images/food/wuhan-youbing-shaomai-720w.webp",
+        "bytes": 68402,
+        "entrance": {
+          "x": 35.71875,
+          "y": 164.140625,
+          "width": 273.5625,
+          "height": 44
+        },
+        "title": "油饼包烧麦",
+        "titleHeight": 30.25,
+        "lineHeight": 30.256
+      }
+    ],
+    "stage": {
+      "x": 28.203125,
+      "y": 310.140625,
+      "width": 288.59375,
+      "height": 248.390625
+    },
+    "details": {
+      "x": 19.40625,
+      "y": 627.515625,
+      "width": 306.1875,
+      "height": 375.234375
+    },
+    "resources": {
+      "programs": 1,
+      "meshes": 12,
+      "vertices": 107244
+    },
+    "render": {
+      "status": "ready",
+      "frames": 6,
+      "draws": 7,
+      "level": 0,
+      "running": true
+    },
+    "dpr": 2
+  },
+  "390": {
+    "width": 390,
+    "overflow": 0,
+    "cards": [
+      {
+        "card": {
+          "x": 18.40625,
+          "y": -1282.546875,
+          "width": 353.1875,
+          "height": 466.015625
+        },
+        "photo": {
+          "x": 26.125,
+          "y": -1274.828125,
+          "width": 337.75,
+          "height": 253.3125
+        },
+        "image": "/assets/images/food/wuhan-hot-dry-noodles-720w.webp",
+        "bytes": 67162,
+        "entrance": {
+          "x": 35.71875,
+          "y": -872.25,
+          "width": 318.5625,
+          "height": 44
+        },
+        "title": "热干面",
+        "titleHeight": 30.25,
+        "lineHeight": 30.256
+      },
+      {
+        "card": {
+          "x": 18.40625,
+          "y": -800.53125,
+          "width": 353.1875,
+          "height": 494.015625
+        },
+        "photo": {
+          "x": 26.125,
+          "y": -792.8125,
+          "width": 337.75,
+          "height": 253.3125
+        },
+        "image": "/assets/images/food/wuhan-three-delicacies-doupi-720w.webp",
+        "bytes": 82962,
+        "entrance": {
+          "x": 35.71875,
+          "y": -362.234375,
+          "width": 318.5625,
+          "height": 44
+        },
+        "title": "三鲜豆皮",
+        "titleHeight": 30.25,
+        "lineHeight": 30.256
+      },
+      {
+        "card": {
+          "x": 18.40625,
+          "y": -290.515625,
+          "width": 353.1875,
+          "height": 494.015625
+        },
+        "photo": {
+          "x": 26.125,
+          "y": -282.796875,
+          "width": 337.75,
+          "height": 253.3125
+        },
+        "image": "/assets/images/food/wuhan-youbing-shaomai-720w.webp",
+        "bytes": 68402,
+        "entrance": {
+          "x": 35.71875,
+          "y": 147.78125,
+          "width": 318.5625,
+          "height": 44
+        },
+        "title": "油饼包烧麦",
+        "titleHeight": 30.25,
+        "lineHeight": 30.256
+      }
+    ],
+    "stage": {
+      "x": 28.203125,
+      "y": 293.78125,
+      "width": 333.59375,
+      "height": 280.796875
+    },
+    "details": {
+      "x": 19.40625,
+      "y": 615.875,
+      "width": 351.1875,
+      "height": 375.234375
+    },
+    "resources": {
+      "programs": 1,
+      "meshes": 12,
+      "vertices": 107244
+    },
+    "render": {
+      "status": "ready",
+      "frames": 6,
+      "draws": 7,
+      "level": 0,
+      "running": true
+    },
+    "dpr": 2
+  },
+  "768": {
+    "width": 768,
+    "overflow": 0,
+    "cards": [
+      {
+        "card": {
+          "x": 30.71875,
+          "y": -825.703125,
+          "width": 344.4375,
+          "height": 487.546875
+        },
+        "photo": {
+          "x": 38.625,
+          "y": -817.796875,
+          "width": 328.625,
+          "height": 246.46875
+        },
+        "image": "/assets/images/food/wuhan-hot-dry-noodles-480w.webp",
+        "bytes": 40526,
+        "entrance": {
+          "x": 50.140625,
+          "y": -394.0625,
+          "width": 305.59375,
+          "height": 44
+        },
+        "title": "热干面",
+        "titleHeight": 30.25,
+        "lineHeight": 30.256
+      },
+      {
+        "card": {
+          "x": 392.8125,
+          "y": -825.703125,
+          "width": 344.453125,
+          "height": 487.546875
+        },
+        "photo": {
+          "x": 400.71875,
+          "y": -817.796875,
+          "width": 328.640625,
+          "height": 246.46875
+        },
+        "image": "/assets/images/food/wuhan-three-delicacies-doupi-480w.webp",
+        "bytes": 48554,
+        "entrance": {
+          "x": 412.234375,
+          "y": -394.0625,
+          "width": 305.609375,
+          "height": 44
+        },
+        "title": "三鲜豆皮",
+        "titleHeight": 30.25,
+        "lineHeight": 30.256
+      },
+      {
+        "card": {
+          "x": 211.765625,
+          "y": -320.5,
+          "width": 344.4375,
+          "height": 487.546875
+        },
+        "photo": {
+          "x": 219.671875,
+          "y": -312.59375,
+          "width": 328.625,
+          "height": 246.46875
+        },
+        "image": "/assets/images/food/wuhan-youbing-shaomai-480w.webp",
+        "bytes": 40934,
+        "entrance": {
+          "x": 231.1875,
+          "y": 111.140625,
+          "width": 305.59375,
+          "height": 44
+        },
+        "title": "油饼包烧麦",
+        "titleHeight": 30.25,
+        "lineHeight": 30.256
+      }
+    ],
+    "stage": {
+      "x": 42.46875,
+      "y": 263.765625,
+      "width": 683.046875,
+      "height": 416
+    },
+    "details": {
+      "x": 31.71875,
+      "y": 723.015625,
+      "width": 704.546875,
+      "height": 367.453125
+    },
+    "resources": {
+      "programs": 1,
+      "meshes": 12,
+      "vertices": 107244
+    },
+    "render": {
+      "status": "ready",
+      "frames": 2,
+      "draws": 3,
+      "level": 0,
+      "running": true
+    },
+    "dpr": 1
+  },
+  "1024": {
+    "width": 1024,
+    "overflow": 0,
+    "cards": [
+      {
+        "card": {
+          "x": 40.953125,
+          "y": -14.46875,
+          "width": 298.328125,
+          "height": 458.828125
+        },
+        "photo": {
+          "x": 51.15625,
+          "y": -4.265625,
+          "width": 277.921875,
+          "height": 208.4375
+        },
+        "image": "/assets/images/food/wuhan-hot-dry-noodles-480w.webp",
+        "bytes": 40526,
+        "entrance": {
+          "x": 66.515625,
+          "y": 386.15625,
+          "width": 247.203125,
+          "height": 44
+        },
+        "title": "热干面",
+        "titleHeight": 34.96875,
+        "lineHeight": 34.9798
+      },
+      {
+        "card": {
+          "x": 362.828125,
+          "y": -14.46875,
+          "width": 298.328125,
+          "height": 458.828125
+        },
+        "photo": {
+          "x": 373.03125,
+          "y": -4.265625,
+          "width": 277.921875,
+          "height": 208.4375
+        },
+        "image": "/assets/images/food/wuhan-three-delicacies-doupi-480w.webp",
+        "bytes": 48554,
+        "entrance": {
+          "x": 388.390625,
+          "y": 386.15625,
+          "width": 247.203125,
+          "height": 44
+        },
+        "title": "三鲜豆皮",
+        "titleHeight": 34.96875,
+        "lineHeight": 34.9798
+      },
+      {
+        "card": {
+          "x": 684.703125,
+          "y": -14.46875,
+          "width": 298.328125,
+          "height": 458.828125
+        },
+        "photo": {
+          "x": 694.90625,
+          "y": -4.265625,
+          "width": 277.921875,
+          "height": 208.4375
+        },
+        "image": "/assets/images/food/wuhan-youbing-shaomai-480w.webp",
+        "bytes": 40934,
+        "entrance": {
+          "x": 710.265625,
+          "y": 386.15625,
+          "width": 247.203125,
+          "height": 44
+        },
+        "title": "油饼包烧麦",
+        "titleHeight": 34.96875,
+        "lineHeight": 34.9798
+      }
+    ],
+    "stage": {
+      "x": 56.28125,
+      "y": 560.015625,
+      "width": 488.375,
+      "height": 360
+    },
+    "details": {
+      "x": 558.984375,
+      "y": 561.3125,
+      "width": 423.046875,
+      "height": 389.90625
+    },
+    "resources": {
+      "programs": 1,
+      "meshes": 12,
+      "vertices": 107244
+    },
+    "render": {
+      "status": "ready",
+      "frames": 3,
+      "draws": 4,
+      "level": 0,
+      "running": true
+    },
+    "dpr": 1
+  },
+  "1440": {
+    "width": 1440,
+    "overflow": 0,
+    "cards": [
+      {
+        "card": {
+          "x": 120,
+          "y": -418.375,
+          "width": 378.65625,
+          "height": 533.078125
+        },
+        "photo": {
+          "x": 132.515625,
+          "y": -405.859375,
+          "width": 353.625,
+          "height": 265.21875
+        },
+        "image": "/assets/images/food/wuhan-hot-dry-noodles-480w.webp",
+        "bytes": 40526,
+        "entrance": {
+          "x": 150.90625,
+          "y": 54.1875,
+          "width": 316.84375,
+          "height": 44
+        },
+        "title": "热干面",
+        "titleHeight": 47.8125,
+        "lineHeight": 47.824
+      },
+      {
+        "card": {
+          "x": 530.65625,
+          "y": -418.375,
+          "width": 378.671875,
+          "height": 533.078125
+        },
+        "photo": {
+          "x": 543.171875,
+          "y": -405.859375,
+          "width": 353.640625,
+          "height": 265.21875
+        },
+        "image": "/assets/images/food/wuhan-three-delicacies-doupi-480w.webp",
+        "bytes": 48554,
+        "entrance": {
+          "x": 561.5625,
+          "y": 54.1875,
+          "width": 316.859375,
+          "height": 44
+        },
+        "title": "三鲜豆皮",
+        "titleHeight": 47.8125,
+        "lineHeight": 47.824
+      },
+      {
+        "card": {
+          "x": 941.328125,
+          "y": -418.375,
+          "width": 378.65625,
+          "height": 533.078125
+        },
+        "photo": {
+          "x": 953.84375,
+          "y": -405.859375,
+          "width": 353.625,
+          "height": 265.21875
+        },
+        "image": "/assets/images/food/wuhan-youbing-shaomai-480w.webp",
+        "bytes": 40934,
+        "entrance": {
+          "x": 972.234375,
+          "y": 54.1875,
+          "width": 316.84375,
+          "height": 44
+        },
+        "title": "油饼包烧麦",
+        "titleHeight": 47.8125,
+        "lineHeight": 47.824
+      }
+    ],
+    "stage": {
+      "x": 138.59375,
+      "y": 252.1875,
+      "width": 623.703125,
+      "height": 440
+    },
+    "details": {
+      "x": 779.890625,
+      "y": 276.1875,
+      "width": 539.09375,
+      "height": 424.484375
+    },
+    "resources": {
+      "programs": 1,
+      "meshes": 12,
+      "vertices": 107244
+    },
+    "render": {
+      "status": "ready",
+      "frames": 3,
+      "draws": 4,
+      "level": 0,
+      "running": true
+    },
+    "dpr": 1
+  },
+  "contrast": {
+    "dawn": 4.7,
+    "day": 5.46,
+    "dusk": 4.86,
+    "night": 6.06
+  },
+  "interactive": "reentry lock, three phases, completion; pointer drag, keyboard, shared visibility scheduling, context loss/restore, steam, disclosures and step buttons, hover, four themes",
+  "no-gl": "pass",
+  "reduced": "pass",
+  "file": "pass",
+  "no-js": "pass"
+}

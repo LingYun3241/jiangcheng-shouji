@@ -6,8 +6,14 @@
   <meta name="description" content="领取江城手记的课堂演示通行证。">
   <title>旅人通行证｜江城手记</title>
   <link rel="icon" href="assets/images/seal.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css">
-  <script defer src="js/login.js"></script>
+  <link rel="stylesheet" href="css/site.css?v=issued-pass">
+  <script defer src="js/boot.js"></script>
+  <script defer src="js/motion.js"></script>
+  <script defer src="js/paper-texture.js"></script>
+  <script defer src="js/time-of-day.js"></script>
+  <script defer src="js/status.js"></script>
+  <script defer src="js/pass-flip.js?v=issued-pass"></script>
+  <script defer src="js/login.js?v=issued-pass"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -22,41 +28,80 @@
         <a href="culture.html">拾忆</a>
         <a href="guide.html">江城小导游</a>
       </nav>
+      <div class="tod-switch" data-tod-switch></div>
     </div>
   </header>
   <main id="main" tabindex="-1">
-
     <section class="wrap page">
       <header class="page-heading">
-      <p class="kicker">TRAVEL PASS / 登记处</p>
-      <h1>旅人通行证</h1>
-      <p class="intro">演示登录，非真实身份认证。你可以随时翻阅其他章节。</p>
-    </header>
-      <div class="passport">
-        <aside class="pass-cover" aria-label="公开演示凭据">
-          <span class="kicker">JIANGCHENG · WUHAN</span><div class="pass-emblem"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h2>旅人登记卡</h2>
-          <dl><dt>演示账号</dt><dd><code>wuhan-demo</code></dd><dt>演示密码</dt><dd><code>jiangcheng2026</code></dd></dl>
-        </aside>
-        <div class="pass-form">
-          <form id="login-form" novalidate>
-            <h2>领取演示通行证</h2>
-            <label for="account">账号</label>
-            <input id="account" name="account" autocomplete="username" aria-describedby="login-feedback" required>
-            <label for="password">密码</label>
-            <div class="password-row"><input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="login-feedback" required><button id="toggle-password" class="button secondary" type="button" aria-controls="password">显示密码</button></div>
-            <p id="login-feedback" class="feedback" role="alert"></p>
-            <button class="button primary" type="submit">登录并领取</button>
-          </form>
-          <div id="pass-issued" hidden>
-            <div class="issued-stamp" aria-hidden="true">已签发</div>
-            <h2 id="login-success" tabindex="-1">通行证已签发</h2>
-            <p>当前登录状态：已登录（<strong>wuhan-demo</strong>）。</p>
-            <a class="button primary" href="scenery.html">前往寻景</a>
-            <button id="logout" class="button secondary" type="button">退出登录</button>
+        <p class="kicker">TRAVEL PASS / 登记处</p>
+        <h1>旅人通行证</h1>
+        <p class="intro">演示登录，非真实身份认证。你可以随时翻阅其他章节。</p>
+      </header>
+      <div id="passport-card" class="passport pass-ticket pass-card" data-pass-parallax>
+        <div class="pass-flipper">
+          <div class="pass-face pass-face-front">
+            <span class="pass-security-pattern" aria-hidden="true"></span>
+            <span class="pass-fold" aria-hidden="true"></span>
+            <aside class="pass-cover" aria-label="公开演示凭据">
+              <span class="kicker">JIANGCHENG · WUHAN</span>
+              <div class="pass-emblem"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h2>旅人登记卡</h2>
+              <dl><dt>演示账号</dt><dd><code>wuhan-demo</code></dd><dt>演示密码</dt><dd><code>jiangcheng2026</code></dd><dt>通行证号</dt><dd><code>JC-2026-0001</code></dd><dt>用途</dt><dd>课堂演示</dd></dl>
+              <p class="pass-demo-note">课堂演示／非真实身份认证</p>
+            </aside>
+            <div class="pass-form">
+              <form id="login-form" novalidate>
+                <h2>领取演示通行证</h2>
+                <label for="account">账号</label>
+                <input id="account" class="login-input" name="account" autocomplete="username" aria-describedby="account-error login-feedback" required>
+                <span id="account-error-icon" class="field-error-icon" aria-hidden="true"></span>
+                <p id="account-error" class="field-error field-error-bar" aria-live="polite"></p>
+                <label for="password">密码</label>
+                <div class="password-row"><input id="password" class="login-input" name="password" type="password" autocomplete="current-password" aria-describedby="password-error login-feedback" required><button id="toggle-password" class="button secondary" type="button" aria-controls="password">显示密码</button></div>
+                <span id="password-error-icon" class="field-error-icon" aria-hidden="true"></span>
+                <p id="password-error" class="field-error field-error-bar" aria-live="polite"></p>
+                <div id="login-feedback-status" class="status-bar login-feedback-status" data-state="idle">
+                  <span id="login-feedback-icon" class="status-icon" data-status-icon aria-hidden="true"></span>
+                  <p id="login-feedback" class="feedback" data-status-detail role="alert"></p>
+                </div>
+                <button id="login-submit" class="button primary login-submit" type="submit">登录并领取</button>
+              </form>
+            </div>
           </div>
-          <p id="current-state" class="session-state" role="status">当前登录状态：未登录。</p>
+          <div class="pass-face pass-face-back">
+            <div id="pass-issued" class="pass-issued" hidden>
+              <header class="pass-issue-header">
+                <div>
+                  <h2 id="login-success" tabindex="-1">旅人通行证</h2>
+                  <p lang="en">WUHAN TRAVEL PASS</p>
+                </div>
+                <svg class="pass-skyline" viewBox="0 0 252 80" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 67h246M18 62h66m-61-6h56m-51 0V44m46 12V44M22 44h58c-12-3-19-7-22-12H44c-3 5-10 9-22 12Zm12-12h34c-8-3-13-7-15-12h-4c-2 5-7 9-15 12Zm8-12h18c-5-3-8-8-9-13-1 5-4 10-9 13ZM38 44v12m13-12v12m13-12v12M37 62v5m28-5v5"/>
+                  <path d="M91 53h153m-148-5h142m-132-14h121v13H106zm0 13 12-13 12 13 12-13 12 13 13-13 12 13 12-13 12 13 12-13 12 13m-112 6v14m6-14v14m43-14v14m6-14v14m43-14v14m6-14v14"/>
+                  <path opacity=".55" d="M7 74c11-4 20 3 31 0s20-3 31 0 20-3 31 0 20-3 31 0 20 3 31 0 20-3 31 0 20-3 31 0 14-3 22-1"/>
+                </svg>
+              </header>
+              <div class="pass-issue-details">
+                <dl>
+                  <div><dt>持证旅人</dt><dd>wuhan-demo</dd></div>
+                  <div><dt>目的地</dt><dd>湖北 · 武汉</dd></div>
+                  <div><dt>通行证号</dt><dd>JC-2026-0001</dd></div>
+                </dl>
+                <span id="issued-stamp" class="issued-stamp" role="img" aria-label="已签发"><small>江城手记</small><strong>已签发</strong><small lang="en">WUHAN</small></span>
+              </div>
+              <div class="pass-issue-stub">
+                <p>课堂演示／非真实身份认证</p>
+                <div class="pass-issue-actions">
+                  <a class="button primary" href="scenery.html">开启江城之旅</a>
+                  <button id="logout" class="button secondary" type="button">退出登录</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+        <div class="model-slot model-study pass-model" data-model-slot="pass" data-model-src="js/model-pass.js" data-model-prototype></div>
+        <p id="current-state" class="session-state" role="status">当前登录状态：未登录。</p>
       </div>
     </section>
   </main>
@@ -68,3 +113,4 @@
   </footer>
 </body>
 </html>
+
