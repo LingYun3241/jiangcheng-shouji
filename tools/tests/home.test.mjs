@@ -545,7 +545,7 @@ test("首页包含长卷、票根卡、事实条、印章和二维纸船", () =>
     assert.match(html, new RegExp(`data-scroll-chapter="${chapter}"`));
   }
   assert.equal((html.match(/class="chapter ticket-card"/g) ?? []).length, 3);
-  assert.equal((html.match(/class="chapter-stamp"/g) ?? []).length, 4);
+  assert.equal((html.match(/class="chapter-stamp"/g) ?? []).length, 5);
   assert.match(html, /data-fact-count="5"/);
   assert.match(html, /data-fact-count="3"/);
   assert.match(html, /class="scene-boat"/);

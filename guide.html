@@ -16,6 +16,8 @@
   <script defer src="js/data.js"></script>
   <script defer src="js/notebook-search.js"></script>
   <script defer src="js/guide.js"></script>
+  <link rel="stylesheet" href="css/itinerary.css">
+  <script defer src="js/itinerary.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -42,16 +44,39 @@
             <p class="kicker">CITY GUIDE / 随身问路笺</p>
             <h1>江城小导游</h1>
             <p class="intro">想登楼望江，还是沿湖慢走？</p>
-            <p class="guide-features"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7zM12 1v2m0 18v2M1 12h2m18 0h2"/></svg><a href="#notebook-title">查手记</a> · <a href="#walks">选路线</a> · <a href="#guide-chat">问导游</a></p>
+            <p class="guide-features"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7zM12 1v2m0 18v2M1 12h2m18 0h2"/></svg><a href="#daybook">排路线</a> · <a href="#notebook-title">查手记</a> · <a href="#guide-chat">问导游</a> · <a href="guide.html?prototype=3d">立体问询亭</a></p>
           </div>
           <figure id="guide-kiosk" class="guide-kiosk" data-state="idle">
             <img src="assets/illustrations/dock-kiosk.svg" alt="江畔码头的旅行问询亭与纸船" width="640" height="360">
             <span id="guide-kiosk-lamp" class="guide-kiosk-lamp" aria-hidden="true"></span>
-            <div class="model-slot kiosk-model" data-model-slot="kiosk" data-model-src="js/model-kiosk.js"><span class="kiosk-sign" aria-hidden="true">江城旅行问询</span></div>
+            <div class="model-slot kiosk-model" data-model-slot="kiosk" data-model-src="js/model-kiosk.js" data-model-prototype><span class="kiosk-sign" aria-hidden="true">江城旅行问询</span></div>
             <figcaption class="visually-hidden">江城旅行问询 · 码头微缩场景，背景为 AI 创作示意</figcaption>
           </figure>
         </div>
       </header>
+      <noscript><p class="wrap">编排行程需要 JavaScript。也可直接浏览<a href="#walks">三条慢行路线</a>。</p></noscript>
+      <section class="wrap daybook" id="daybook" aria-labelledby="daybook-title" hidden>
+        <header><p class="kicker">FIELD PLANNER / 武汉一日手记</p><h2 id="daybook-title">把武汉排进一天</h2><p>从一条慢行模板开始，按自己的节奏增减停靠点。</p></header>
+        <div class="daybook-grid">
+          <div class="daybook-controls">
+            <div class="daybook-panelhead"><h3>我的一日路线</h3><span>手账 / 01</span></div>
+            <div class="daybook-presets" aria-label="路线模板">
+              <button type="button" data-day-preset="0">蛇山望江</button><button type="button" data-day-preset="1">汉口老街</button><button type="button" data-day-preset="2">东湖慢行</button>
+            </div>
+            <form data-day-form><label for="day-stop">加入地点</label><div><select id="day-stop"></select><button class="button primary">加入</button></div></form>
+            <ol data-day-list aria-label="停靠顺序"></ol>
+            <p data-day-total></p>
+            <div class="daybook-actions"><button class="button secondary" type="button" data-day-copy>复制路线</button><a class="button secondary" data-day-download download="江城一日手记.txt">下载 TXT</a></div>
+            <p class="daybook-status" data-day-status role="status"></p>
+            <textarea data-day-export aria-label="可手动复制的路线" readonly hidden></textarea>
+          </div>
+          <figure class="daybook-figure">
+            <header class="daybook-maphead"><span>01 / 行程地图</span><span lang="en">RIVER ATLAS</span></header>
+            <div class="daybook-map"><img src="assets/illustrations/rivers-legible.svg" width="800" height="500" alt=""><svg viewBox="0 0 800 500" aria-hidden="true"><polyline fill="none" stroke="#9c4534" stroke-width="5" stroke-dasharray="9 7"></polyline><g data-day-leaders fill="none" stroke="#56372c" stroke-width="2.3"></g></svg><div data-day-map></div></div>
+            <figcaption>两江三镇示意 · 连线只表示顺序；早点标记不代表店址，也不表示实际道路。</figcaption>
+          </figure>
+        </div>
+      </section>
       <div class="wrap guide-layout">
         <div class="guide-local">
           <section class="notebook-search" aria-labelledby="notebook-title">

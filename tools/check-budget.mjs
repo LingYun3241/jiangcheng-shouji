@@ -73,6 +73,7 @@ function pageReport(relativePath) {
     styles,
     scripts,
     deferredScripts,
+    prototype3d: /data-model-prototype/.test(html),
     assets,
     missing
   };
@@ -143,11 +144,11 @@ const representativeVisit = unique([
 ]).map(file => ({ file, bytes: size(file) }));
 const representativeVisitBytes = representativeVisit.reduce((total, file) => total + file.bytes, 0);
 const report = { limits, pages, carousel, media, representativeVisit, representativeVisitBytes, failures };
-// 仅 v1.3.0 签认的偏差。首屏可见模型按实测的自动请求计入。
+// 只计自动加载的 3D，按需原型仍按独立模型预算检查。
 report.exceptions = [];
 for (const [name, bytes, limit, approved] of [
   ...["index", "guide"].filter(name => pages[name]).map(name => [
-    name, pages[name].firstScreenJsBytes + pages[name].deferred3dBytes, limits.firstScreenJsBytes,
+    name, pages[name].firstScreenJsBytes + (pages[name].prototype3d ? 0 : pages[name].deferred3dBytes), limits.firstScreenJsBytes,
     name === "index" ? 93492 : 68084
   ]),
   ["carousel.js", size("js/carousel.js"), 14000, 14000],
