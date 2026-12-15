@@ -825,10 +825,6 @@ dt { font-weight: 700; color: var(--green); }
 .pass-emblem svg { width: 3.25rem; height: 3.25rem; }
 .pass-cover dt + dd { margin-bottom: .65rem; }
 .pass-cover code { display: inline-block; background: #284e45; padding: .06rem .35rem; }
-:root[data-tod="night"] .pass-cover { background: #0f2a24; color: #f2ecdf; border-color: #8fb7a8; }
-:root[data-tod="night"] .pass-cover h2, :root[data-tod="night"] .pass-cover dt { color: #f2ecdf; }
-:root[data-tod="night"] .pass-cover .kicker { color: #f0d9a6; }
-:root[data-tod="night"] .pass-cover code { background: #1f4a40; color: #f2ecdf; }
 .pass-form { align-self: center; padding: clamp(1.15rem, 4vw, 3rem); }
 .pass-form h2 { margin-bottom: .9rem; font-size: clamp(1.6rem, 3.3vw, 2.4rem); }
 .pass-form label:not(:first-of-type) { margin-top: .65rem; }
