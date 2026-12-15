@@ -3,7 +3,26 @@
 document.documentElement.classList.remove("no-js");
 
 (() => {
+  // 普通跳转和历史缓存返回都要反映本标签页的通行证状态。
+  function updateNav(issued) {
+    const link = document.querySelector('.masthead nav a[href="login.html"]');
+    if (!link) return;
+    link.textContent = issued ? "通行证" : "登录";
+    link.title = issued ? "通行证，已登录，查看或退出" : "登录，领取演示通行证";
+    link.setAttribute("aria-label", link.title);
+  }
+
+  window.JiangchengLoginNav = updateNav;
+  window.addEventListener("pageshow", () => {
+    try { updateNav(sessionStorage.getItem("jiangcheng-demo-pass") === "issued"); }
+    catch { /* 会话不可读，保留静态入口。 */ }
+  });
+
   function observe() {
+    if (!window.JiangchengCarousel?.instance && document.querySelector("[data-carousel]")) {
+      document.documentElement.classList.add("no-js");
+    }
+    if (!window.JiangchengMotion) return;
     const slot = document.querySelector("[data-model-src]");
     if (!slot) return;
     const prototype = slot.hasAttribute("data-model-prototype");

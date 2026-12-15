@@ -306,64 +306,58 @@ test("iframe load 只进入未验证中性状态", () => {
   assert.equal(runtime.document.querySelector("[data-guide-status]").dataset.state, "neutral");
 });
 
-test("辅助预检无法判定时继续加载 iframe，load 仍为中性状态", async () => {
-  let resolvePreflight;
-  const runtime = guideFixture({
-    online: true,
-    fetch: () => new Promise(resolve => { resolvePreflight = resolve; })
-  });
-  runtime.byId("guide-retry").dispatch("click");
-  const frame = runtime.byId("guide-embed").children[0];
-  assert.ok(frame, "预检不得阻止 iframe 创建");
-  resolvePreflight({ type: "opaque", ok: false, status: 0 });
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(runtime.byId("guide-state").textContent, "正在加载");
-  assert.equal(frame.removed, false);
-  frame.dispatch("load");
-  assert.equal(runtime.byId("guide-state").textContent, "服务未验证");
-  assert.equal(runtime.byId("guide-kiosk").dataset.state, "embedded-unverified");
-});
-
-test("辅助预检被策略拒绝时视为无法判定，不阻断 iframe", async () => {
-  const runtime = guideFixture({
-    online: true,
-    fetch: async () => { throw new TypeError("Failed to fetch"); }
-  });
-  runtime.byId("guide-retry").dispatch("click");
-  const frame = runtime.byId("guide-embed").children[0];
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(frame.removed, false);
-  assert.equal(runtime.byId("guide-state").textContent, "正在加载");
-  frame.dispatch("load");
-  assert.equal(runtime.byId("guide-state").textContent, "服务未验证");
-});
-
-test("辅助预检确知同源 HTTP 失败时才进入失败态", async () => {
-  const runtime = guideFixture({
-    online: true,
-    fetch: async () => ({ type: "basic", ok: false, status: 404 })
-  });
-  runtime.byId("guide-retry").dispatch("click");
-  const frame = runtime.byId("guide-embed").children[0];
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(frame.removed, true);
-  assert.equal(runtime.byId("guide-state").textContent, "导游服务预检失败");
-  assert.equal(runtime.byId("guide-kiosk").dataset.state, "failure");
+test("导游在线首开也不连接第三方，加载后只请求 iframe", () => {
+  let requests = 0;
+  const runtime = guideFixture({ online: true, fetch: () => { requests += 1; } });
+  assert.equal(runtime.byId("guide-embed").children.length, 0);
+  assert.equal(runtime.byId("guide-state").textContent, "导游尚未加载");
+  assert.equal(runtime.byId("guide-retry").textContent, "加载在线导游");
   assert.equal(runtime.timers.size, 0);
+  runtime.byId("guide-retry").dispatch("click");
+  const frames = runtime.byId("guide-embed").children;
+  assert.equal(frames.length, 1);
+  assert.equal(frames[0].referrerPolicy, "no-referrer");
+  assert.equal(frames[0].allow, undefined);
+  assert.equal(requests, 0);
 });
 
-test("旧尝试的预检结果不能覆盖新尝试", async () => {
-  const responses = [];
-  const runtime = guideFixture({
-    online: true,
-    fetch: () => new Promise(resolve => responses.push(resolve))
-  });
+test("收起在线面板会取消当前请求，旧回调不能改变离线检索状态", () => {
+  const runtime = guideFixture({ online: true });
   runtime.byId("guide-retry").dispatch("click");
-  runtime.byId("guide-retry").dispatch("click");
-  responses[0]({ type: "basic", ok: false, status: 500 });
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(runtime.byId("guide-state").textContent, "正在加载");
-  assert.equal(runtime.byId("guide-embed").children.length, 1);
+  const frame = runtime.byId("guide-embed").children[0];
+  const chat = runtime.byId("guide-chat");
+  chat.open = false;
+  chat.dispatch("toggle");
+  assert.equal(frame.removed, true);
+  assert.equal(runtime.timers.size, 0);
+  frame.dispatch("load");
+  frame.dispatch("error");
+  assert.equal(runtime.byId("guide-state").textContent, "导游尚未加载");
+  assert.equal(runtime.byId("guide-embed").children.length, 0);
+});
+
+test("三张路线笺包含三段正文、可直接访问的本地锚点和独立 TXT 文件名", () => {
+  const sheets = [...read("guide.html").matchAll(/<details class="walk-sheet"[^>]*>([\s\S]+?)<\/details>/g)];
+  assert.equal(sheets.length, 3);
+  const names = new Set();
+  for (const [, sheet] of sheets) {
+    assert.equal(sheet.match(/<li>/g).length, 3);
+    names.add(sheet.match(/download="([^"]+\.txt)"/)[1]);
+    const links = [...sheet.matchAll(/href="([a-z]+\.html)#([\w-]+)"/g)];
+    assert.ok(links.length > 0);
+    for (const [, file, id] of links) assert.ok(read(file).includes('id="' + id + '"'));
+  }
+  assert.equal(names.size, 3);
+});
+
+test("站内检索支持类别与多个词共同筛选", () => {
+  const runtime = guideFixture();
+  const input = runtime.byId("notebook-query");
+  input.value = "景点  骑行";
+  input.dispatch("input");
+  const results = runtime.byId("notebook-results").children;
+  assert.equal(results.length, 1);
+  assert.equal(results[0].children[0].href, "scenery.html#place-east-lake");
 });
 
 test("单次 12 秒截止进入可重试失败态", () => {
@@ -495,6 +489,8 @@ function loginFixture(storage = [], options = {}) {
   card.append(flipper);
   const elements = [
     new FakeElement("form", { id: "login-form" }),
+    new FakeElement("p", { id: "login-unavailable" }),
+    new FakeElement("button", { id: "fill-demo" }),
     new FakeElement("input", { id: "account" }),
     new FakeElement("input", { id: "password", type: "password" }),
     new FakeElement("button", { id: "toggle-password" }),
@@ -520,10 +516,44 @@ function loginFixture(storage = [], options = {}) {
   return createRuntime(elements, {
     pathname: "/login.html",
     storage,
-    ...options,
-    scripts: ["js/pass-flip.js", "js/login.js"]
+    scripts: ["js/pass-flip.js", "js/login.js"],
+    ...options
   });
 }
+
+test("表单无可提交的账号或密码，脚本未就绪时不能输入或提交", () => {
+  const html = read("login.html");
+  const form = html.match(/<form id="login-form"[\s\S]*?<\/form>/)[0];
+  assert.match(form, /method="post"/);
+  assert.match(form, /action="login.html"/);
+  assert.doesNotMatch(form, /\bname=/);
+  assert.equal((form.match(/<input [^>]*disabled/g) || []).length, 2);
+  assert.match(form, /id="login-submit"[^>]*disabled/);
+  assert.match(html, /id="login-unavailable"/);
+});
+
+test("动画脚本缺失时仍可填入演示凭据、签发、退出和同步历史缓存", () => {
+  const runtime = loginFixture([], { scripts: ["js/login.js"] });
+  const card = runtime.byId("passport-card");
+  const issued = () => card.classList.contains("is-issued");
+  runtime.byId("fill-demo").dispatch("click");
+  assert.equal(runtime.byId("account").value, "wuhan-demo");
+  assert.equal(runtime.byId("password").value, "jiangcheng2026");
+  assert.equal(runtime.byId("login-submit").focused, true);
+  assert.equal(issued(), false);
+  runtime.byId("login-form").dispatch("submit");
+  assert.equal(issued(), true);
+  assert.equal(card.querySelector(".pass-face-back").inert, false);
+  runtime.byId("logout").dispatch("click");
+  assert.equal(issued(), false);
+  assert.equal(card.querySelector(".pass-face-front").inert, false);
+  runtime.storage.set("session:jiangcheng-demo-pass", "issued");
+  runtime.window.dispatch("pageshow", { persisted: true });
+  assert.equal(issued(), true);
+  runtime.storage.clear();
+  runtime.window.dispatch("pageshow", { persisted: true });
+  assert.equal(issued(), false);
+});
 
 test("登录保留五种提交场景、焦点和字段级错误", () => {
   const runtime = loginFixture();

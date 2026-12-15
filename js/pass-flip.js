@@ -50,7 +50,7 @@
   function finish() {
     card.classList.remove("is-flipping");
     stamp.classList.remove("is-stamping");
-    if (reducedMotion()) setReducedFade(false);
+    if (reducedMotion() || front?.dataset.reducedFade || back?.dataset.reducedFade) setReducedFade(false);
     if (releaseSubmit) {
       releaseSubmit();
       releaseSubmit = null;
@@ -81,6 +81,12 @@
   }
 
   window.JiangchengPass = {
+    restore(issued) {
+      clearTimeout(cleanupTimer);
+      finish();
+      card.classList.toggle("is-issued", issued);
+      setFace(issued);
+    },
     showIssued() {
       card.classList.add("is-issued");
       setFace(true);

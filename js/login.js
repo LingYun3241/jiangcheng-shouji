@@ -1,133 +1,150 @@
 "use strict";
 
-const demoAccount = "wuhan-demo";
-const demoPassword = "jiangcheng2026";
-const sessionKey = "jiangcheng-demo-pass";
-const form = document.querySelector("#login-form");
-const account = document.querySelector("#account");
-const password = document.querySelector("#password");
-const toggle = document.querySelector("#toggle-password");
-const feedback = document.querySelector("#login-feedback");
-const feedbackStatus = document.querySelector("#login-feedback-status");
-const feedbackIcon = document.querySelector("#login-feedback-icon");
-const accountError = document.querySelector("#account-error");
-const passwordError = document.querySelector("#password-error");
-const accountErrorIcon = document.querySelector("#account-error-icon");
-const passwordErrorIcon = document.querySelector("#password-error-icon");
-const submit = document.querySelector("#login-submit");
-const issued = document.querySelector("#pass-issued");
-const state = document.querySelector("#current-state");
-const success = document.querySelector("#login-success");
-const logout = document.querySelector("#logout");
-const signedInMessage = "当前登录状态：已登录（wuhan-demo）。";
+(() => {
+  // 公开的课堂示例，只在浏览器内比较；不传送表单，不保存账号或密码。
+  const demoAccount = "wuhan-demo";
+  const demoPassword = "jiangcheng2026";
+  const sessionKey = "jiangcheng-demo-pass";
+  const get = id => document.querySelector("#" + id);
+  const card = get("passport-card");
+  const form = get("login-form");
+  const account = get("account");
+  const password = get("password");
+  const fill = get("fill-demo");
+  const toggle = get("toggle-password");
+  const submit = get("login-submit");
+  const feedback = get("login-feedback-status");
+  const state = get("current-state");
+  const issued = get("pass-issued");
 
-function setSignedIn(signedIn, message) {
-  form.hidden = signedIn;
-  issued.hidden = !signedIn;
-  state.hidden = false;
-  state.classList.toggle("visually-hidden", signedIn && (!message || message === signedInMessage));
-  state.textContent = message || (signedIn ? signedInMessage : "当前登录状态：未登录。");
-}
+  function showPass(signedIn, message = "", animate = false) {
+    form.hidden = signedIn;
+    issued.hidden = !signedIn;
+    state.classList.toggle("visually-hidden", signedIn && !message);
+    state.textContent = message || (signedIn ? "当前登录状态：已登录（wuhan-demo）。" : "当前登录状态：未登录。");
+    window.JiangchengLoginNav?.(signedIn);
 
-function clearFeedback() {
-  setFeedback("", "idle");
-  accountError.textContent = "";
-  passwordError.textContent = "";
-  accountErrorIcon.textContent = "";
-  passwordErrorIcon.textContent = "";
-  account.removeAttribute("aria-invalid");
-  password.removeAttribute("aria-invalid");
-}
+    const pass = window.JiangchengPass;
+    if (pass && animate) {
+      submit.disabled = true;
+      pass.lockSubmit(() => { submit.disabled = false; });
+      if (signedIn) pass.showIssued();
+      else pass.showForm();
+    } else if (pass) {
+      pass.restore(signedIn);
+    } else {
+      // 动效脚本未加载时，仍能用 CSS 完成签发和退出。
+      card.classList.toggle("is-issued", signedIn);
+      card.querySelector(".pass-face-front").inert = signedIn;
+      card.querySelector(".pass-face-back").inert = !signedIn;
+    }
+  }
 
-function setFeedback(message, state) {
-  if (window.JiangchengStatus) {
-    window.JiangchengStatus.set(feedbackStatus, { state, message, icon: state === "error" ? "!" : "" });
-  } else {
-    feedback.textContent = message;
-    feedbackStatus.dataset.state = state;
-    feedbackIcon.textContent = state === "error" ? "!" : "";
+  function restore() {
+    try {
+      showPass(sessionStorage.getItem(sessionKey) === "issued");
+    } catch {
+      showPass(false, "浏览器限制了会话存储。仍可演示登录，刷新后需要重新领取。");
+    }
   }
-}
 
-function showError(message, fields, fieldMessages) {
-  setFeedback(message, "error");
-  for (const field of fields) field.setAttribute("aria-invalid", "true");
-  if (fields.includes(account)) accountErrorIcon.textContent = "!";
-  if (fields.includes(password)) passwordErrorIcon.textContent = "!";
-  for (const [field, text] of fieldMessages) {
-    const target = field === account ? accountError : passwordError;
-    target.textContent = text;
+  function setFeedback(message = "") {
+    const status = message ? "error" : "idle";
+    if (window.JiangchengStatus) {
+      window.JiangchengStatus.set(feedback, { state: status, message, icon: message ? "!" : "" });
+    } else {
+      feedback.dataset.state = status;
+      get("login-feedback").textContent = message;
+      get("login-feedback-icon").textContent = message ? "!" : "";
+    }
   }
-  fields[0].focus();
-}
 
-function setPasswordVisibility(visible) {
-  password.type = visible ? "text" : "password";
-  toggle.textContent = visible ? "隐藏密码" : "显示密码";
-}
+  function clearFeedback() {
+    setFeedback();
+    for (const field of [account, password]) {
+      field.removeAttribute("aria-invalid");
+      get(field.id + "-error").textContent = "";
+      get(field.id + "-error-icon").textContent = "";
+    }
+  }
 
-try {
-  const signedIn = sessionStorage.getItem(sessionKey) === "issued";
-  setSignedIn(signedIn, signedIn ? signedInMessage : "");
-  if (signedIn && window.JiangchengPass) window.JiangchengPass.showIssued();
-} catch {
-  setSignedIn(false, "当前浏览器限制会话存储。仍可演示登录，刷新后需要重新登录。");
-}
+  function showError(message, fields) {
+    setFeedback(message);
+    for (const field of fields) {
+      field.setAttribute("aria-invalid", "true");
+      get(field.id + "-error-icon").textContent = "!";
+      if (!field.value.trim()) {
+        get(field.id + "-error").textContent = field === account ? "请输入账号。" : "请输入密码。";
+      }
+    }
+    fields[0].focus();
+  }
 
-toggle.addEventListener("click", () => setPasswordVisibility(password.type === "password"));
-form.addEventListener("input", clearFeedback);
-form.addEventListener("submit", event => {
-  event.preventDefault();
-  if (submit.disabled) return;
-  clearFeedback();
-  const name = account.value.trim();
-  if (!name || !password.value) {
-    const fields = [!name && account, !password.value && password].filter(Boolean);
-    const message = fields.length === 2 ? "请输入账号和密码。" : (!name ? "请输入账号。" : "请输入密码。");
-    const fieldMessages = [];
-    if (!name) fieldMessages.push([account, "请输入账号。"]);
-    if (!password.value) fieldMessages.push([password, "请输入密码。"]);
-    showError(message, fields, fieldMessages);
-    return;
+  function revealPassword(visible) {
+    password.type = visible ? "text" : "password";
+    toggle.textContent = visible ? "隐藏密码" : "显示密码";
   }
-  if (name !== demoAccount || password.value !== demoPassword) {
-    showError("账号或密码不正确，请核对公开演示凭据。", [account, password], []);
-    return;
-  }
-  let message = "";
-  try {
-    sessionStorage.setItem(sessionKey, "issued");
-  } catch {
-    message = "浏览器限制了会话存储，刷新后需要重新领取。";
-  }
-  form.reset();
-  setPasswordVisibility(false);
-  setSignedIn(true, message);
-  submit.disabled = true;
-  if (window.JiangchengPass) {
-    window.JiangchengPass.lockSubmit(() => { submit.disabled = false; });
-    window.JiangchengPass.showIssued();
-  } else {
-    submit.disabled = false;
-  }
-  success.focus();
-});
 
-logout.addEventListener("click", () => {
-  let message = "已退出。当前登录状态：未登录。";
-  try {
-    sessionStorage.removeItem(sessionKey);
-  } catch {
-    message = "已退出当前页面的演示登录。浏览器限制了会话存储。";
+  function resetForm() {
+    form.reset();
+    revealPassword(false);
+    clearFeedback();
   }
-  clearFeedback();
-  setSignedIn(false, message);
-  submit.disabled = true;
-  if (window.JiangchengPass) {
-    window.JiangchengPass.lockSubmit(() => { submit.disabled = false; });
-    window.JiangchengPass.showForm();
-  } else {
-    submit.disabled = false;
-  }
-  account.focus();
-});
+
+  fill.addEventListener("click", () => {
+    clearFeedback();
+    revealPassword(false);
+    account.value = demoAccount;
+    password.value = demoPassword;
+    submit.focus();
+  });
+  toggle.addEventListener("click", () => revealPassword(password.type === "password"));
+  form.addEventListener("input", clearFeedback);
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (submit.disabled || form.hidden) return;
+    clearFeedback();
+    const missing = [account, password].filter(field => !field.value.trim());
+    if (missing.length) {
+      const message = missing.length === 2 ? "请输入账号和密码。" :
+        missing[0] === account ? "请输入账号。" : "请输入密码。";
+      showError(message, missing);
+      return;
+    }
+    if (account.value.trim() !== demoAccount || password.value !== demoPassword) {
+      showError("账号或密码不正确，请核对公开演示凭据。", [account, password]);
+      return;
+    }
+    let message = "";
+    try {
+      sessionStorage.setItem(sessionKey, "issued");
+    } catch {
+      message = "已登录，仅本页有效。浏览器限制了会话存储，刷新后需要重新领取。";
+    }
+    resetForm();
+    showPass(true, message, true);
+    get("login-success").focus();
+  });
+
+  get("logout").addEventListener("click", () => {
+    let message = "已退出。当前登录状态：未登录。";
+    try {
+      sessionStorage.removeItem(sessionKey);
+    } catch {
+      message = "已退出当前页面的演示登录。浏览器限制了会话存储。";
+    }
+    resetForm();
+    showPass(false, message, true);
+    account.focus();
+  });
+
+  // 避免返回旧页面时残留密码或恢复已经退出的通行证。
+  window.addEventListener("pagehide", resetForm);
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) restore();
+  });
+  restore();
+  get("login-unavailable").hidden = true;
+  for (const control of [account, password, fill, toggle, submit]) control.disabled = false;
+})();

@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="领取江城手记的课堂演示通行证。">
-  <title>旅人通行证｜江城手记</title>
+  <title>演示登录 · 旅人通行证｜江城手记</title>
   <link rel="icon" href="assets/images/seal.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=issued-pass">
+  <link rel="stylesheet" href="css/site.css">
   <script defer src="js/boot.js"></script>
   <script defer src="js/motion.js"></script>
   <script defer src="js/paper-texture.js"></script>
   <script defer src="js/time-of-day.js"></script>
   <script defer src="js/status.js"></script>
-  <script defer src="js/pass-flip.js?v=issued-pass"></script>
-  <script defer src="js/login.js?v=issued-pass"></script>
+  <script defer src="js/pass-flip.js"></script>
+  <script defer src="js/login.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -22,7 +22,7 @@
       <a class="wordmark" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span>江城手记<small>WUHAN FIELD NOTES</small></span></a>
       <nav aria-label="主导航">
         <a href="index.html">首页</a>
-        <a href="login.html" aria-current="page">旅人通行证</a>
+        <a href="login.html" aria-current="page">登录</a>
         <a href="scenery.html">寻景</a>
         <a href="food.html">过早</a>
         <a href="culture.html">拾忆</a>
@@ -32,11 +32,11 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="wrap page">
+    <section class="wrap page login-page">
       <header class="page-heading">
         <p class="kicker">TRAVEL PASS / 登记处</p>
         <h1>旅人通行证</h1>
-        <p class="intro">演示登录，非真实身份认证。你可以随时翻阅其他章节。</p>
+        <p class="intro">演示登录，非真实身份认证。请只用卡片上的账号和密码，不要输入真实信息。</p>
       </header>
       <div id="passport-card" class="passport pass-ticket pass-card" data-pass-parallax>
         <div class="pass-flipper">
@@ -48,28 +48,30 @@
               <div class="pass-emblem"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
               <h2>旅人登记卡</h2>
               <dl><dt>演示账号</dt><dd><code>wuhan-demo</code></dd><dt>演示密码</dt><dd><code>jiangcheng2026</code></dd><dt>通行证号</dt><dd><code>JC-2026-0001</code></dd><dt>用途</dt><dd>课堂演示</dd></dl>
-              <p class="pass-demo-note">课堂演示／非真实身份认证</p>
+              <button id="fill-demo" class="button secondary" type="button" aria-controls="login-form" disabled>一键填入演示账号和密码</button>
             </aside>
             <div class="pass-form">
-              <form id="login-form" novalidate>
-                <h2>领取演示通行证</h2>
+              <p id="login-unavailable" role="status">登录需要 JavaScript。若此提示一直显示，请启用脚本并刷新页面，或先<a href="scenery.html">去寻景</a>。</p>
+              <!-- 只在本页校验公开凭据。输入框不设 name，脚本绑定提交事件后才启用表单。 -->
+              <form id="login-form" method="post" action="login.html" autocomplete="off" novalidate>
+                <h2>登录领通行证</h2>
                 <label for="account">账号</label>
-                <input id="account" class="login-input" name="account" autocomplete="username" aria-describedby="account-error login-feedback" required>
+                <input id="account" class="login-input" type="text" maxlength="32" spellcheck="false" autocapitalize="none" autocomplete="off" disabled aria-describedby="account-error login-feedback" required>
                 <span id="account-error-icon" class="field-error-icon" aria-hidden="true"></span>
                 <p id="account-error" class="field-error field-error-bar" aria-live="polite"></p>
                 <label for="password">密码</label>
-                <div class="password-row"><input id="password" class="login-input" name="password" type="password" autocomplete="current-password" aria-describedby="password-error login-feedback" required><button id="toggle-password" class="button secondary" type="button" aria-controls="password">显示密码</button></div>
+                <div class="password-row"><input id="password" class="login-input" type="password" maxlength="48" autocomplete="off" disabled aria-describedby="password-error login-feedback" required><button id="toggle-password" class="button secondary" type="button" aria-controls="password" disabled>显示密码</button></div>
                 <span id="password-error-icon" class="field-error-icon" aria-hidden="true"></span>
                 <p id="password-error" class="field-error field-error-bar" aria-live="polite"></p>
                 <div id="login-feedback-status" class="status-bar login-feedback-status" data-state="idle">
                   <span id="login-feedback-icon" class="status-icon" data-status-icon aria-hidden="true"></span>
                   <p id="login-feedback" class="feedback" data-status-detail role="alert"></p>
                 </div>
-                <button id="login-submit" class="button primary login-submit" type="submit">登录并领取</button>
+                <button id="login-submit" class="button primary login-submit" type="submit" disabled>登录并领取</button>
               </form>
             </div>
           </div>
-          <div class="pass-face pass-face-back">
+          <div class="pass-face pass-face-back" inert>
             <div id="pass-issued" class="pass-issued" hidden>
               <header class="pass-issue-header">
                 <div>
@@ -91,7 +93,7 @@
                 <span id="issued-stamp" class="issued-stamp" role="img" aria-label="已签发"><small>江城手记</small><strong>已签发</strong><small lang="en">WUHAN</small></span>
               </div>
               <div class="pass-issue-stub">
-                <p>课堂演示／非真实身份认证</p>
+                <p>登录成功 · 课堂演示</p>
                 <div class="pass-issue-actions">
                   <a class="button primary" href="scenery.html">开启江城之旅</a>
                   <button id="logout" class="button secondary" type="button">退出登录</button>

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="和江城小导游聊聊武汉的景点、过早文化和游览路线。">
+  <meta name="description" content="在江城手记中检索地点与掌故，带走武昌、汉口或东湖的一张离线路线笺。">
   <title>江城小导游｜江城手记</title>
   <link rel="icon" href="assets/images/seal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
@@ -24,7 +24,7 @@
       <a class="wordmark" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span>江城手记<small>WUHAN FIELD NOTES</small></span></a>
       <nav aria-label="主导航">
         <a href="index.html">首页</a>
-        <a href="login.html">旅人通行证</a>
+        <a href="login.html">登录</a>
         <a href="scenery.html">寻景</a>
         <a href="food.html">过早</a>
         <a href="culture.html">拾忆</a>
@@ -39,49 +39,38 @@
         <div class="wrap">
           <img class="guide-river" src="assets/images/guide/river.webp" alt="" width="1672" height="941">
           <div class="guide-intro">
-            <p class="kicker">CITY GUIDE / 江城旅行咨询中心</p>
+            <p class="kicker">CITY GUIDE / 随身问路笺</p>
             <h1>江城小导游</h1>
-            <p class="intro">从一碗热干面到两江三镇，让旅程从这里开始。</p>
-            <p class="guide-features"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7zM12 1v2m0 18v2M1 12h2m18 0h2"/></svg>AI旅行助手 · 站内手记检索 · 路线灵感推荐</p>
+            <p class="intro">想登楼望江，还是沿湖慢走？</p>
+            <p class="guide-features"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7zM12 1v2m0 18v2M1 12h2m18 0h2"/></svg><a href="#notebook-title">查手记</a> · <a href="#walks">选路线</a> · <a href="#guide-chat">问导游</a></p>
           </div>
           <figure id="guide-kiosk" class="guide-kiosk" data-state="idle">
             <img src="assets/illustrations/dock-kiosk.svg" alt="江畔码头的旅行问询亭与纸船" width="640" height="360">
             <span id="guide-kiosk-lamp" class="guide-kiosk-lamp" aria-hidden="true"></span>
             <div class="model-slot kiosk-model" data-model-slot="kiosk" data-model-src="js/model-kiosk.js"><span class="kiosk-sign" aria-hidden="true">江城旅行问询</span></div>
-            <figcaption class="visually-hidden">江城旅行问询 · 码头微缩场景</figcaption>
+            <figcaption class="visually-hidden">江城旅行问询 · 码头微缩场景，背景为 AI 创作示意</figcaption>
           </figure>
         </div>
       </header>
       <div class="wrap guide-layout">
-        <section class="guide-panel" aria-labelledby="guide-title">
-          <details id="guide-chat" class="guide-chat" data-guide-chat-region open>
-            <summary class="guide-top">
-              <h2 id="guide-title"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 19H6a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5h-5l-5 4zM8 11h.2m3.8 0h.2m3.8 0h.2"/></svg>江城旅行助手</h2>
-              <span class="status-bar guide-status" data-guide-status role="status" data-state="loading">
-                <span id="guide-state" data-status-title>等待加载</span>
-                <span id="guide-badge" hidden></span>
-              </span>
-            </summary>
-            <p id="guide-info" class="metadata">请启用 JavaScript 并联网使用 AI 导游。</p>
-            <div id="guide-embed"></div>
-          </details>
-          <div class="guide-actions">
-            <button id="guide-retry" type="button" title="重新加载导游" aria-label="重新加载导游"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0 0 5m0-11v6h-6"/></svg></button>
-            <a id="guide-external" target="_blank" rel="noopener noreferrer" title="在新窗口打开导游" aria-label="在新窗口打开导游" hidden><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14m0-10H4v16h16v-6"/></svg></a>
-          </div>
-        </section>
-        <aside class="guide-side" aria-label="站内手记与旅行灵感">
+        <div class="guide-local">
           <section class="notebook-search" aria-labelledby="notebook-title">
             <h2 id="notebook-title"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>站内手记检索</h2>
-            <form id="notebook-search" data-notebook-search role="search">
+            <form id="notebook-search" data-notebook-search role="search" aria-labelledby="notebook-title" hidden>
               <label class="search-input"><span class="visually-hidden">搜索已有手记</span>
                 <svg class="search-field-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-                <input id="notebook-query" type="search" placeholder="试试：黄鹤楼、长江大桥、热干面……">
+                <input id="notebook-query" type="search" placeholder="搜景点、美食或年份">
               </label>
               <button class="button primary" type="submit">检索</button>
             </form>
-            <p class="notebook-disclaimer">检索《江城手记》中的景点、美食与历史内容，无需AI。</p>
-            <p id="notebook-status" class="notebook-status status-bar" data-state="empty" role="status">站内检索，不是 AI 回答。</p>
+            <div class="notebook-examples" hidden>
+              <span>试试</span>
+              <button type="button" class="notebook-term">黄鹤楼</button>
+              <button type="button" class="notebook-term">过早</button>
+              <button type="button" class="notebook-term">1957</button>
+              <button type="button" class="notebook-term">骑行</button>
+            </div>
+            <p id="notebook-status" class="notebook-status status-bar" data-state="empty" role="status" hidden>站内检索，不是 AI 回答。</p>
             <ul id="notebook-results" class="notebook-results"></ul>
             <noscript>
               <p>JavaScript 未启用时可直接打开：</p>
@@ -93,37 +82,88 @@
               </ul>
             </noscript>
           </section>
-          <section class="guide-prompts" aria-labelledby="prompts-title">
-            <header><h2 id="prompts-title"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7zM12 1v2m0 18v2M1 12h2m18 0h2"/></svg>旅行灵感</h2><p>不知道问什么？试试这些热门问题。</p></header>
+          <section id="walks" aria-labelledby="walks-title">
+            <p class="kicker">WALK NOTES / 三条慢行路线</p>
+            <h2 id="walks-title">带走一张路线笺</h2>
+            <details class="walk-sheet" open>
+              <summary><span>01</span>武昌 · 从蛇山到桥头</summary>
+              <ol>
+                <li><a href="food.html#recipe-noodles">先拌一碗热干面</a>。早一点到，趁芝麻酱还热，用筷子从碗底往上翻。</li>
+                <li>登上<a href="scenery.html#place-tower">黄鹤楼</a>，找出江对面的龟山，再顺着大桥的方向看回脚下的蛇山。</li>
+                <li>下山到<a href="scenery.html#place-yangtze-bridge">长江大桥武昌桥头</a>，沿人行道走一段，回头看看刚才登过的楼。</li>
+              </ol>
+              <a class="walk-download" download="江城手记-武昌望江.txt" hidden>下载武昌路线笺 · TXT ↓</a>
+            </details>
+            <details class="walk-sheet">
+              <summary><span>02</span>汉口 · 沿老街走向江边</summary>
+              <ol>
+                <li>挑一段<a href="scenery.html#place-jianghan-road">江汉路</a>慢慢走。退后几步，看看店铺招牌上面的窗框、拱券和檐口。</li>
+                <li>顺着街道走到江汉关，绕到江边这一侧看钟楼，再朝沿江大道走。</li>
+                <li>从开放入口进入<a href="scenery.html#place-hankou-bund">汉口江滩</a>。在步道上坐一会儿，等渡船从对岸驶来。</li>
+              </ol>
+              <a class="walk-download" download="江城手记-汉口老街.txt" hidden>下载汉口路线笺 · TXT ↓</a>
+            </details>
+            <details class="walk-sheet">
+              <summary><span>03</span>东湖 · 只走一段湖中道</summary>
+              <ol>
+                <li>从<a href="scenery.html#place-east-lake">东湖绿道</a>的湖光序曲一带出发，认准湖中道的指示牌。</li>
+                <li>沿树荫慢走，等视线从林子里穿出来，在两侧都看得见水的地方停一停。</li>
+                <li>把一半时间留给返程，原路折返。若想骑车，先看路段的通行提示。</li>
+              </ol>
+              <a class="walk-download" download="江城手记-东湖慢行.txt" hidden>下载东湖路线笺 · TXT ↓</a>
+            </details>
+            <p class="walk-note">路线仅供参考，开放时间和通行情况以现场公告为准。</p>
+          </section>
+        </div>
+        <aside class="guide-side" aria-label="在线导游与备选问题">
+          <section class="guide-panel" aria-labelledby="guide-title">
+            <details id="guide-chat" class="guide-chat" data-guide-chat-region open>
+              <summary class="guide-top">
+                <h2 id="guide-title"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 19H6a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5h-5l-5 4zM8 11h.2m3.8 0h.2m3.8 0h.2"/></svg>在线导游</h2>
+                <span class="status-bar guide-status" data-guide-status role="status" data-state="idle">
+                  <span id="guide-state" data-status-title>尚未加载</span>
+                  <span id="guide-badge" hidden></span>
+                </span>
+              </summary>
+              <p id="guide-info" class="metadata">启用 JavaScript 并联网后可加载第三方导游。</p>
+              <div class="guide-actions">
+                <button id="guide-retry" type="button" class="button primary" hidden>加载在线导游</button>
+                <a id="guide-external" target="_blank" rel="noopener noreferrer" hidden>新窗口打开 ↗</a>
+              </div>
+              <div id="guide-embed" hidden></div>
+            </details>
+          </section>
+          <section class="guide-prompts" aria-labelledby="prompts-title" hidden>
+            <header><h2 id="prompts-title"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7zM12 1v2m0 18v2M1 12h2m18 0h2"/></svg>提问笺</h2><p>点一下复制，再粘贴到导游窗口。</p></header>
             <ul>
               <li class="question-item">
                 <svg class="question-art" aria-hidden="true" viewBox="0 0 48 48"><path d="m3 38 4-25 11-4 12 5 11-4 4 25-13 5-15-6zM18 9l-1 25m14-10 1 16"/><path stroke-dasharray="2 4" d="M9 29q3-12 11-5t10 3"/><path class="gold" d="M30 25Q16 10 26 5a8 8 0 0 1 11 9z"/><circle cx="30" cy="11" r="2.5" fill="white"/></svg>
-                <button class="question-button" type="button" data-question="第一次来武汉，有2～3天时间，有哪些值得游览的经典景点？请帮我规划路线。" aria-label="复制提问：第一次来武汉，有2～3天时间，有哪些值得游览的经典景点？请帮我规划路线。"><strong>第一次来武汉</strong><span class="question-scenario">2～3 天有哪些经典路线？</span></button>
+                <button class="question-button" type="button" data-question="第一次来武汉，有2～3天时间，有哪些值得游览的经典景点？请帮我规划路线。"><strong>第一次来武汉</strong><span class="question-scenario">2～3 天有哪些经典路线？</span><span class="visually-hidden">，复制提问</span></button>
                 <button class="copy-button" type="button" aria-label="复制问题：第一次来武汉"><svg class="copy-button-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM6 15H3V3h11v3"/></svg><span class="copy-button-label">复制问题</span></button>
               </li>
               <li class="question-item">
                 <svg class="question-art" aria-hidden="true" viewBox="0 0 48 48"><path d="M4 24q20 7 40 0-4 16-20 16T4 24Z" fill="currentColor"/><path d="M17 42h14M6 21q18-6 36 0M27 11l17-7M27 14l18-5"/><path class="gold" fill="none" d="M12 22q6-5 11 0t13 0m-17-2q-1-9 7-10m-3 11q-1-7 5-8m-1 8q1-5 4-5"/></svg>
-                <button class="question-button" type="button" data-question="武汉有哪些值得体验的特色早餐？热干面、三鲜豆皮和油饼包烧麦有什么特色？" aria-label="复制提问：武汉有哪些值得体验的特色早餐？热干面、三鲜豆皮和油饼包烧麦有什么特色？"><strong>地道过早指南</strong><span class="question-scenario">热干面、豆皮、烧麦怎么选？</span></button>
+                <button class="question-button" type="button" data-question="武汉有哪些值得体验的特色早餐？热干面、三鲜豆皮和油饼包烧麦有什么特色？"><strong>地道过早指南</strong><span class="question-scenario">热干面、豆皮、烧麦怎么选？</span><span class="visually-hidden">，复制提问</span></button>
                 <button class="copy-button" type="button" aria-label="复制问题：地道过早指南"><svg class="copy-button-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM6 15H3V3h11v3"/></svg><span class="copy-button-label">复制问题</span></button>
               </li>
               <li class="question-item">
                 <svg class="question-art" aria-hidden="true" viewBox="0 0 48 48"><path d="M2 21h44M2 28h44M3 22l7 6 7-6 7 6 7-6 7 6 7-6M10 28v8m28-8v8M2 37q4-3 8 0t8 0 8 0 8 0 8 0"/><path class="gold" d="M6 21v-8h7v8m22 0v-8h7v8M5 13l5-4 4 4m20 0 4-4 5 4"/></svg>
-                <button class="question-button" type="button" data-question="我想了解武汉长江大桥的历史、建筑特色和游览看点。" aria-label="复制提问：我想了解武汉长江大桥的历史、建筑特色和游览看点。"><strong>长江大桥的故事</strong><span class="question-scenario">大桥有哪些历史与看点？</span></button>
+                <button class="question-button" type="button" data-question="我想了解武汉长江大桥的历史、建筑特色和游览看点。"><strong>长江大桥的故事</strong><span class="question-scenario">大桥有哪些历史与看点？</span><span class="visually-hidden">，复制提问</span></button>
                 <button class="copy-button" type="button" aria-label="复制问题：长江大桥的故事"><svg class="copy-button-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM6 15H3V3h11v3"/></svg><span class="copy-button-label">复制问题</span></button>
               </li>
               <li class="question-item">
                 <svg class="question-art" aria-hidden="true" viewBox="0 0 48 48"><path class="gold" d="M10 32C-1 9 24 7 19 30zM11 36l9-2q2 12-7 8zM28 22C23-2 49-1 37 25zM27 26l9 3q-1 9-8 5z"/></svg>
-                <button class="question-button" type="button" data-question="我只有半天时间，希望少走路，体验武汉的代表性景点和特色美食，应该如何安排？" aria-label="复制提问：我只有半天时间，希望少走路，体验武汉的代表性景点和特色美食，应该如何安排？"><strong>半日轻松游</strong><span class="question-scenario">只有半天，怎样安排更轻松？</span></button>
+                <button class="question-button" type="button" data-question="我只有半天时间，希望少走路，体验武汉的代表性景点和特色美食，应该如何安排？"><strong>半日轻松游</strong><span class="question-scenario">只有半天，怎样安排更轻松？</span><span class="visually-hidden">，复制提问</span></button>
                 <button class="copy-button" type="button" aria-label="复制问题：半日轻松游"><svg class="copy-button-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM6 15H3V3h11v3"/></svg><span class="copy-button-label">复制问题</span></button>
               </li>
               <li class="question-item">
                 <svg class="question-art" aria-hidden="true" viewBox="0 0 48 48"><path class="gold" d="M21 5A19 19 0 1 0 43 30 18 18 0 0 1 21 5Z"/><path d="m34 6 2 6 5 2-5 2-2 6-2-6-5-2 5-2z"/></svg>
-                <button class="question-button" type="button" data-question="武汉有哪些适合晚上游览的地方？请推荐一条轻松的夜游路线。" aria-label="复制提问：武汉有哪些适合晚上游览的地方？请推荐一条轻松的夜游路线。"><strong>江城夜游</strong><span class="question-scenario">夜晚去哪儿看江景？</span></button>
+                <button class="question-button" type="button" data-question="武汉有哪些适合晚上游览的地方？请推荐一条轻松的夜游路线。"><strong>江城夜游</strong><span class="question-scenario">夜晚去哪儿看江景？</span><span class="visually-hidden">，复制提问</span></button>
                 <button class="copy-button" type="button" aria-label="复制问题：江城夜游"><svg class="copy-button-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM6 15H3V3h11v3"/></svg><span class="copy-button-label">复制问题</span></button>
               </li>
               <li class="question-item">
                 <svg class="question-art" aria-hidden="true" viewBox="0 0 48 48"><path d="m6 15 26-9 3 9"/><rect x="5" y="15" width="37" height="25" rx="4"/><path class="gold" d="M44 22H32a6 6 0 0 0 0 12h12Z"/><circle cx="33" cy="28" r="1.6"/></svg>
-                <button class="question-button" type="button" data-question="我是预算有限的大学生，如何高性价比地游览武汉？" aria-label="复制提问：我是预算有限的大学生，如何高性价比地游览武汉？"><strong>学生旅行</strong><span class="question-scenario">预算有限，怎么玩转武汉？</span></button>
+                <button class="question-button" type="button" data-question="我是预算有限的大学生，如何高性价比地游览武汉？"><strong>学生旅行</strong><span class="question-scenario">预算有限，怎么玩转武汉？</span><span class="visually-hidden">，复制提问</span></button>
                 <button class="copy-button" type="button" aria-label="复制问题：学生旅行"><svg class="copy-button-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM6 15H3V3h11v3"/></svg><span class="copy-button-label">复制问题</span></button>
               </li>
             </ul>
@@ -134,7 +174,7 @@
             <textarea id="copy-manual" rows="3" readonly aria-label="手动复制提问" hidden></textarea>
           </section>
         </aside>
-        <p class="guide-network network-note"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10v.5"/></svg><span><strong>使用说明：</strong>AI 导游由第三方 Dify 提供，请勿输入个人隐私信息。站内手记检索支持离线使用。旅行建议仅供参考，出行信息请以官方公告为准。</span></p>
+        <p class="guide-network network-note"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10v.5"/></svg><span><strong>离线也能用：</strong>站内检索和路线笺无需联网。在线导游由第三方 Dify 提供，请勿输入个人隐私信息。</span></p>
       </div>
     </section>
   </main>
@@ -146,5 +186,3 @@
   </footer>
 </body>
 </html>
-
-
