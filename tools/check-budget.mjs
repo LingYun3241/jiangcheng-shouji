@@ -19,6 +19,10 @@ function size(relativePath) {
   return fs.statSync(path.join(projectRoot, relativePath)).size;
 }
 
+function totalSize(files, missing) {
+  return files.reduce((sum, file) => sum + (missing.includes(file) ? 0 : size(file)), 0);
+}
+
 function references(html, attribute) {
   const pattern = new RegExp(`\\s${attribute}="([^"#?]+)`, "g");
   return [...html.matchAll(pattern)].map(match => match[1]).filter(value => !/^(?:https?:|data:|mailto:)/.test(value));
@@ -41,18 +45,20 @@ function pageReport(relativePath) {
   const styles = unique(references(html, "href").filter(value => value.endsWith(".css")));
   const assets = unique([
     ...references(html, "src").filter(value => !value.endsWith(".js")),
+    ...["poster", "data-poster", "data-film-src", "data-webm"].flatMap(attr => references(html, attr)),
     ...references(html, "href").filter(value => /\.(?:svg|png|jpe?g|webp|avif|mp4|webm)$/.test(value)),
     ...srcsetReferences(html).filter(value => /\.(?:svg|png|jpe?g|webp|avif)$/.test(value))
   ]);
   const allReferences = [...scripts, ...deferredScripts, ...styles, ...assets];
   const missing = allReferences.filter(value => !fs.existsSync(path.join(projectRoot, value)));
-  const existingAssets = assets.filter(value => !missing.includes(value));
+
   return {
     page: path.basename(relativePath, ".html"),
-    firstScreenJsBytes: scripts.reduce((total, file) => total + size(file), 0),
-    deferred3dBytes: deferredScripts.filter(file => !missing.includes(file)).reduce((total, file) => total + size(file), 0),
-    cssBytes: styles.reduce((total, file) => total + size(file), 0),
-    localAssetBytes: existingAssets.reduce((total, file) => total + size(file), 0),
+    firstScreenJsBytes: totalSize(scripts, missing),
+    deferred3dBytes: totalSize(deferredScripts, missing),
+    cssBytes: totalSize(styles, missing),
+    localAssetBytes: totalSize(assets, missing),
+    styles,
     scripts,
     deferredScripts,
     assets,
@@ -98,26 +104,27 @@ const carousel = {
   mobileBytes: Math.max(...carouselProfiles.filter(profile => profile.name.startsWith("mobile")).map(profile => profile.bytes)),
   profiles: carouselProfiles
 };
-const representativeVisit = [
+// 取桌面 DPR 2，沿首页读至拾忆，播放首部短片。按资源原始字节估算，共用文件只算一次。
+// 实际请求数取决于缓存、视口、图片格式与 WebGL；所有候选资源由 pageReport 另行核对。
+const representativeVisit = unique([
   "index.html",
   "culture.html",
-  "css/site.css",
-  ...unique(["index", "culture"].flatMap(page => {
+  ...["index", "culture"].flatMap(page => {
     const report = pages[page] || pageReport(`${page}.html`);
-    return [...report.scripts, ...report.deferredScripts].filter(file => !report.missing.includes(file));
-  })),
+    return [...report.styles, ...report.scripts, ...report.deferredScripts].filter(file => !report.missing.includes(file));
+  }),
   ...carouselProfiles.find(profile => profile.name === "desktop-dpr2").files,
   "assets/illustrations/rivers-legible.svg",
   "assets/illustrations/paper-boat.svg",
   "assets/images/paper.svg",
   "assets/images/seal.svg",
-  "assets/images/tower.jpg",
-  "assets/images/wuhan-hot-dry-noodles-illustration.webp",
+  ...["tower", "doupi", "street"].map(name => `assets/images/notes/${name}.webp`),
+  "assets/illustrations/river-street-life.svg",
   ...["panorama", "bridge"].map(name => `assets/images/culture/${name}-1280w.avif`),
   ...["breakfast", "ferry", "street", "riverfront"].map(name => `assets/images/culture/${name}-720w.avif`),
   "assets/media/wuhan-city-night.mp4",
   "assets/media/wuhan-city-night-poster.webp"
-].map(file => ({ file, bytes: size(file) }));
+]).map(file => ({ file, bytes: size(file) }));
 const representativeVisitBytes = representativeVisit.reduce((total, file) => total + file.bytes, 0);
 const report = { limits, pages, carousel, media, representativeVisit, representativeVisitBytes, failures };
 // 仅 v1.3.0 签认的偏差。首屏可见模型按实测的自动请求计入。
@@ -127,7 +134,7 @@ for (const [name, bytes, limit, approved] of [
     name, pages[name].firstScreenJsBytes + pages[name].deferred3dBytes, limits.firstScreenJsBytes,
     name === "index" ? 93492 : 68084
   ]),
-  ["carousel.js", size("js/carousel.js"), 14000, 14329],
+  ["carousel.js", size("js/carousel.js"), 14000, 14000],
   ["media-player.js", size("js/media-player.js"), 10000, 12222]
 ]) {
   if (bytes > limit) report.exceptions.push({ name, bytes, limit, approved });
@@ -151,7 +158,7 @@ else {
   }
   console.log(`轮播：桌面 ${carousel.desktopBytes} B，移动 ${carousel.mobileBytes} B`);
   console.log(`媒体：江城入夜 ${media.nightBytes} B，纪实 MP4 ${media.mp4Bytes} B，WebM ${media.webmBytes} B`);
-  console.log(`代表访问：${representativeVisitBytes} B`);
+  console.log(`代表访问估算（首页 + 拾忆 + 首部影片）：${representativeVisitBytes} B`);
   for (const item of report.exceptions) console.log(`Q-18 本版偏差：${item.name} ${item.bytes} / ${item.limit} B`);
 }
 if (failures.length) {

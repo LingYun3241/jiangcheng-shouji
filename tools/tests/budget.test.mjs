@@ -36,12 +36,20 @@ test("预算脚本输出逐页首屏 JS、轮播资源、媒体和发布包体�
   assert.ok(report.representativeVisit.every(file => file.bytes > 0));
   assert.ok(report.representativeVisit.some(file => file.file === "culture.html"));
   assert.ok(report.representativeVisit.some(file => file.file === "js/media-player.js"));
+  const visit = report.representativeVisit.map(item => item.file);
+  assert.equal(new Set(visit).size, visit.length, "共享资源只算一次");
+  assert.ok(visit.includes("css/editorial.css"));
+  for (const photo of ["tower", "doupi", "street"]) {
+    const file = `assets/images/notes/${photo}.webp`;
+    assert.ok(visit.includes(file) && report.pages.index.assets.includes(file), file);
+  }
+  assert.ok(report.pages.culture.assets.includes("assets/media/wuhan-timelapse-frame.jpg"));
   assert.equal(report.failures.length, 0);
 });
 
 test("预算脚本能对缺失资源返回非零退出码", () => {
   const temporary = path.join(projectRoot, "tools", "budget-missing.html");
-  fs.writeFileSync(temporary, '<!doctype html><link rel="stylesheet" href="css/site.css"><img src="assets/missing.webp">');
+  fs.writeFileSync(temporary, '<!doctype html><link rel="stylesheet" href="css/site.css"><img src="assets/missing.webp"><script src="js/missing.js"></script><link rel="stylesheet" href="css/missing.css"><video data-poster="assets/missing.jpg"></video>');
   try {
     const result = spawnSync(process.execPath, ["tools/check-budget.mjs", "--json", "--page", temporary], {
       cwd: projectRoot,
@@ -49,6 +57,8 @@ test("预算脚本能对缺失资源返回非零退出码", () => {
     });
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /缺失资源/);
+    assert.deepEqual(JSON.parse(result.stdout).pages["budget-missing"].missing.sort(),
+      ["assets/missing.jpg", "assets/missing.webp", "css/missing.css", "js/missing.js"]);
   } finally {
     fs.rmSync(temporary, { force: true });
   }
