@@ -1046,7 +1046,7 @@ dt { font-weight: 700; color: var(--green); }
 @keyframes pass-stamp { 0%, 45% { opacity: 0; transform: rotate(-9deg) scale(1.55); } 72% { opacity: 1; transform: rotate(-9deg) scale(.94); } 100% { opacity: 1; transform: rotate(-9deg) scale(1); } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
   .river-path use { stroke-dashoffset: 0; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .carousel-slide, .carousel-tape, .carousel-pin { transition: none; }
