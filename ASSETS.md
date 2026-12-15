@@ -36,7 +36,11 @@
 | `assets/images/wuhan-yangtze-bridge-illustration.webp` | 原大桥景点卡 | `CC84F64413F78E16D47015D4101E75D98980712F7CB3483318453DCB9249506C` |
 | `assets/images/wuhan-hot-dry-noodles-illustration.webp` | 原过早首卡 | `46337A7D4C1B70D83098A8A333D414948FE034888C04F9E90F8B9B62C985BF5C` |
 
-首页五张轮播图由项目作者提供，均为 AI 创作示意。`assets/images/carousel/` 保存按原比例缩放的 480、720 和 960 像素宽 WebP 派生图，导游页的江景背景同为 AI 创作。
+### 展示版封面与标题字型
+
+- 首页五幕：蓝调时分的黄鹤楼、武汉长江大桥、东湖、汉口江滩、热干面；登录页主图：长江渡轮。均用 OpenAI 图像生成按武汉题材制作，属于城市视觉演绎，不是实地摄影或实景导航资料。展示用图在 `assets/images/showcase/`，WebP 按原比例生成 760 / 1100 / 1536 像素宽（渡轮为 640 / 960），桌面宽幅另提供 1536 像素宽 AVIF。拾忆卷首的 1600 像素宽 AVIF 由站内原图等比编码。
+- 标题字 `assets/fonts/jiangcheng-display.woff` 是 [Noto Serif CJK SC](https://github.com/notofonts/noto-cjk/tree/main/Serif) 2.003 Bold 的中文子集，捆绑离线使用。仅保留封面与票根标题的字形，去除 hinting、重新命名并转换为 WOFF。版权及 [SIL Open Font License 1.1](assets/fonts/OFL.txt) 随字体提供。
+- 早期首页轮播图为项目作者提供的 AI 创作，旧资源保留于开发仓库。导游页的江景背景同为项目原有 AI 创作。
 
 寻景页的五张景点图由项目作者提供，均为 AI 创作示意。页面使用 `assets/images/scenery/` 下的响应式 WebP 和 JPEG 兼容图。
 
