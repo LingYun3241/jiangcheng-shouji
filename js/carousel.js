@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const HOLD_MS = 3000;
+  const HOLD_MS = 5000;
   const SWITCH_MS = 400;
   const PREPARE_MS = 2000;
   const INTENT_KEY = "jiangcheng-carousel-autoplay";
@@ -198,10 +198,11 @@
         event.preventDefault();
         request(targets[event.key]);
       });
-      root.addEventListener("pointerenter", event => {
+      const hoverArea = root.querySelector?.("[data-carousel-hover]") || root;
+      hoverArea.addEventListener("pointerenter", event => {
         if (event.pointerType === "mouse") addCause("hover");
       });
-      root.addEventListener("pointerleave", () => removeCause("hover"));
+      hoverArea.addEventListener("pointerleave", () => removeCause("hover"));
       stage.addEventListener("click", event => {
         if (skipCardClick) return;
         const index = slides.indexOf(event.target.closest("[data-carousel-slide]"));
@@ -294,7 +295,10 @@
   async function prepare(index) {
     let image = slides[index].querySelector("img");
     if (!image) return;
-    image.loading = "eager";
+    for (const source of slides[index].querySelectorAll("source[data-srcset]")) {
+      if (!source.srcset) source.srcset = source.dataset.srcset;
+    }
+    if (image.dataset.src && image.getAttribute("src") !== image.dataset.src) image.src = image.dataset.src;
     if (image.complete && !image.naturalWidth) {
       // 对失败的图片重新发起请求，而不是反复解码同一张坏图。
       const retry = image.cloneNode(true);

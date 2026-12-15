@@ -975,8 +975,11 @@ dt { font-weight: 700; color: var(--green); }
 .scenery-page .place-featured .place-media { view-transition-name: scenery-image; }
 .food-page .recipe:first-child .recipe-photo img { view-transition-name: food-image; }
 .culture-page .map-figure img, .culture-page .river-map-inline { view-transition-name: culture-image; }
-.is-arriving main { animation: page-arrive var(--dur-2) var(--ease-out); }
-@keyframes page-arrive { from { opacity: 0; } to { opacity: 1; } }
+/* 新页面始终留有可读的首帧，不用整屏淡入遮住本地页面。 */
+@media (prefers-reduced-motion: no-preference) {
+  .is-arriving main { animation: page-arrive var(--dur-2) var(--ease-out); }
+}
+@keyframes page-arrive { from { opacity: .93; } to { opacity: 1; } }
 
 .disclosure-summary { width: fit-content; }
 

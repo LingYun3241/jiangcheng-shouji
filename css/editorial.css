@@ -44,7 +44,7 @@
 .pass-fold { left: 39%; }
 .pass-cover, .pass-form { min-width: 0; padding: clamp(1.15rem, 3vw, 2.4rem); }
 .pass-cover { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.25rem .8rem; }
-.pass-cover :is(.kicker, dl, #fill-demo) { grid-column: 1 / -1; }
+.pass-cover :where(.kicker, dl, #fill-demo) { grid-column: 1 / -1; }
 .pass-cover .pass-emblem svg { display: block; width: 2.25rem; height: 2.25rem; }
 .pass-cover h2, .pass-form h2 { font-size: clamp(1.5rem, 2.55vw, 2rem); }
 .pass-cover dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .5rem .85rem; align-items: center; }
@@ -299,3 +299,31 @@
   .reading-links .route-stop { gap: .7rem; }
   .reading-map { margin-top: 1rem; }
 }
+
+/* 六页共享墨色书眉，内容区域保留各自的纸本色调。 */
+:root {
+  --exhibit-ink: #101916;
+  --exhibit-ink-dark: #0b1411;
+  --exhibit-ivory: #fcf0d9;
+  --exhibit-secondary: #e8dcc5;
+  --exhibit-gold: #f4cc87;
+  --exhibit-rule: #dfc99b65;
+  --exhibit-display: "Jiangcheng Display", var(--serif);
+  --exhibit-gutter: max(4.8vw, calc((100vw - 1472px) / 2));
+}
+.site-header {
+  background: var(--exhibit-ink);
+  border-bottom: 1px solid var(--exhibit-rule);
+  color: var(--exhibit-secondary);
+}
+.masthead { width: calc(100% - var(--exhibit-gutter) * 2); min-height: 4.25rem; }
+.masthead .wordmark { color: var(--exhibit-ivory); }
+.masthead .wordmark small { color: var(--exhibit-secondary); }
+.masthead nav [aria-current="page"], .masthead nav a:hover { color: var(--exhibit-gold); }
+.masthead nav [aria-current="page"]::after { border-color: var(--exhibit-gold); }
+.masthead .tod-option { color: var(--exhibit-secondary); }
+.masthead .tod-option[aria-pressed="true"] { background: var(--exhibit-gold); color: var(--exhibit-ink); }
+.masthead .tod-option:not([aria-pressed="true"]):hover { color: var(--exhibit-ivory); background: #ffffff20; }
+@media (max-width: 800px) { :root { --exhibit-gutter: max(1.05rem, 4.5vw); } }
+
+.masthead :focus-visible { outline-color: var(--exhibit-gold); }

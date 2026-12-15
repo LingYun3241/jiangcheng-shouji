@@ -29,8 +29,18 @@ function references(html, attribute) {
 }
 
 function srcsetReferences(html) {
-  const values = [...html.matchAll(/srcset="([^"]+)"/g)].map(match => match[1]);
+  const values = [...html.matchAll(/\s(?:data-)?srcset="([^"]+)"/g)].map(match => match[1]);
   return values.flatMap(value => value.split(",").map(item => item.trim().split(/\s+/)[0]));
+}
+
+function stylesheetAssets(file) {
+  const localPath = path.join(projectRoot, file);
+  if (!fs.existsSync(localPath)) return [];
+  const css = fs.readFileSync(localPath, "utf8");
+  return [...css.matchAll(/url\(\s*["']?([^"'\s)]+)/g)]
+    .map(match => match[1])
+    .filter(url => !/^(?:https?:|data:|#)/.test(url))
+    .map(url => path.posix.normalize(path.posix.join(path.posix.dirname(file), url)));
 }
 
 function unique(values) {
@@ -45,6 +55,8 @@ function pageReport(relativePath) {
   const styles = unique(references(html, "href").filter(value => value.endsWith(".css")));
   const assets = unique([
     ...references(html, "src").filter(value => !value.endsWith(".js")),
+    ...references(html, "data-src"),
+    ...styles.flatMap(stylesheetAssets),
     ...["poster", "data-poster", "data-film-src", "data-webm"].flatMap(attr => references(html, attr)),
     ...references(html, "href").filter(value => /\.(?:svg|png|jpe?g|webp|avif|mp4|webm)$/.test(value)),
     ...srcsetReferences(html).filter(value => /\.(?:svg|png|jpe?g|webp|avif)$/.test(value))
@@ -79,15 +91,16 @@ for (const file of pageFiles) {
   if (report.firstScreenJsBytes > limits.firstScreenJsBytes) failures.push(`首屏 JS 超限：${file}`);
 }
 
-const carouselThemes = ["tower", "bridge", "lake", "bund", "noodles"];
+const carouselThemes = ["blue-hour", "bridge", "eastlake", "bund", "breakfast"];
+const carouselFiles = variant => carouselThemes.map(theme => `assets/images/showcase/wuhan-${theme}-${variant}`);
 const carouselProfiles = [
-  ["desktop-dpr1", 480, limits.carouselDesktopBytes],
-  ["desktop-dpr2", 720, limits.carouselDesktopBytes],
-  ["mobile-dpr1", 480, limits.carouselMobileBytes],
-  ["mobile-dpr2", 720, limits.carouselMobileBytes],
-  ["mobile-dpr3", 720, limits.carouselMobileBytes]
-].map(([name, width, limit]) => {
-  const files = carouselThemes.map(theme => `assets/images/carousel/${theme}-${width}w.webp`);
+  ["desktop-dpr1", "1536.webp", limits.carouselDesktopBytes],
+  ["desktop-dpr2", "1536.webp", limits.carouselDesktopBytes],
+  ["mobile-dpr1", "760.webp", limits.carouselMobileBytes],
+  ["mobile-dpr2", "1100.webp", limits.carouselMobileBytes],
+  ["mobile-dpr3", "1100.webp", limits.carouselMobileBytes]
+].map(([name, variant, limit]) => {
+  const files = carouselFiles(variant);
   const bytes = files.reduce((total, file) => total + size(file), 0);
   return { name, limit, files, bytes };
 });
@@ -104,7 +117,8 @@ const carousel = {
   mobileBytes: Math.max(...carouselProfiles.filter(profile => profile.name.startsWith("mobile")).map(profile => profile.bytes)),
   profiles: carouselProfiles
 };
-// 取桌面 DPR 2，沿首页读至拾忆，播放首部短片。按资源原始字节估算，共用文件只算一次。
+// 现代浏览器以桌面 AVIF 看完五幕，翻到拾忆并播放首部短片。共用文件只算一次。
+// 旧浏览器的 WebP 替代按 carouselProfiles 另算，仍受原来的五幕总预算约束。
 // 实际请求数取决于缓存、视口、图片格式与 WebGL；所有候选资源由 pageReport 另行核对。
 const representativeVisit = unique([
   "index.html",
@@ -113,14 +127,16 @@ const representativeVisit = unique([
     const report = pages[page] || pageReport(`${page}.html`);
     return [...report.styles, ...report.scripts, ...report.deferredScripts].filter(file => !report.missing.includes(file));
   }),
-  ...carouselProfiles.find(profile => profile.name === "desktop-dpr2").files,
+  ...carouselFiles("1536.avif"),
+  "assets/fonts/jiangcheng-display.woff",
   "assets/illustrations/rivers-legible.svg",
   "assets/illustrations/paper-boat.svg",
   "assets/images/paper.svg",
   "assets/images/seal.svg",
   ...["tower", "doupi", "street"].map(name => `assets/images/notes/${name}.webp`),
   "assets/illustrations/river-street-life.svg",
-  ...["panorama", "bridge"].map(name => `assets/images/culture/${name}-1280w.avif`),
+  "assets/images/culture/panorama-1600w.avif",
+  "assets/images/culture/bridge-1280w.avif",
   ...["breakfast", "ferry", "street", "riverfront"].map(name => `assets/images/culture/${name}-720w.avif`),
   "assets/media/wuhan-city-night.mp4",
   "assets/media/wuhan-city-night-poster.webp"

@@ -194,7 +194,7 @@ test("两江示意图等待进入视口时保持未绘制初始态", () => {
 
 test("城市展馆使用响应式图组、折叠桁架和共享播放器", () => {
   assert.equal((html.match(/type="image\/webp" srcset="assets\/images\/culture\//g) || []).length, 6);
-  assert.equal((html.match(/type="image\/avif"/g) || []).length, 6);
+  assert.equal((html.match(/type="image\/avif"/g) || []).length, 7);
   assert.match(html, /<details class="culture-truss-details"/);
   assert.equal((html.match(/<video\b/g) || []).length, 1);
   assert.match(html, /data-film-src="assets\/media\/wuhan-city-night.mp4"/);

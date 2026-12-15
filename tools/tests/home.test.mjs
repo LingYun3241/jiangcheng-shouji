@@ -218,7 +218,7 @@ test("首页脚本顺序固定且引用实际存在的本地资源", () => {
 test("首页轮播使用无版本查询的本地资源，先读基础样式再读排版样式", () => {
   const html = read("index.html");
   const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(styles, ["css/site.css", "css/editorial.css"]);
+  assert.deepEqual(styles, ["css/site.css", "css/editorial.css", "css/showcase.css"]);
   assert.equal(html.split('src="js/carousel.js"').length - 1, 1);
 });
 
@@ -237,7 +237,7 @@ test("轮播初始化安排五张相纸的相对位置并同步当前主题", ()
 
 test("自动换图在停留结束后准备并原子提交下一组图文", async () => {
   const carousel = createCarousel();
-  carousel.step(2999);
+  carousel.step(4999);
   assert.equal(carousel.controller.getState().phase, "holding");
   carousel.step(1);
   assert.equal(carousel.controller.getState().phase, "switching");
@@ -290,7 +290,7 @@ test("临时暂停原因叠加且显式暂停优先", () => {
   carousel.step(6000);
   assert.equal(carousel.controller.getState().phase, "holding");
   carousel.controller.removeCause("focus");
-  carousel.step(3000);
+  carousel.step(5000);
   assert.equal(carousel.controller.getState().candidate, 1);
 
   const paused = createCarousel({ storageValues: [["jiangcheng-carousel-autoplay", "off"]] });
@@ -383,7 +383,7 @@ test("隐藏时立即收敛为完整图文且恢复后不续播候选", async ()
   assert.equal(carousel.controller.getState().phase, "holding");
   assert.deepEqual(carousel.slides.map(slide => slide.dataset.slot), ["2", "-2", "-1", "0", "1"]);
   carousel.controller.removeCause("hidden");
-  carousel.step(2999);
+  carousel.step(4999);
   assert.equal(carousel.controller.getState().phase, "holding");
   carousel.step(1);
   assert.equal(carousel.controller.getState().candidate, 4);
@@ -398,7 +398,7 @@ test("播放按钮明确开启时豁免自身焦点但不移除其他原因", ()
   assert.equal(carousel.controller.getState().phase, "holding");
   assert.equal(carousel.controller.getState().intent, true);
   carousel.controller.removeCause("hover");
-  carousel.step(3000);
+  carousel.step(5000);
   assert.equal(carousel.controller.getState().candidate, 1);
 });
 
@@ -425,7 +425,7 @@ test("手动切换重置停留时间但不改变自动播放意图", async () =>
   carousel.step(600);
   assert.equal(carousel.controller.getState().index, 4);
   assert.equal(carousel.controller.getState().intent, true);
-  carousel.step(2999);
+  carousel.step(4999);
   assert.equal(carousel.controller.getState().phase, "holding");
   carousel.step(1);
   assert.equal(carousel.controller.getState().candidate, 0);
@@ -627,12 +627,13 @@ test("首页印章按落章时序进入并提供可清理的油墨状态", () =>
   assert.equal(story.stampRotation(1), -6);
 });
 
-test("无脚本主题使用纵向堆叠结构并保留五组完整内容", () => {
+test("无脚本时首幕与手记入口保留，未加载的轮播按钮不显示", () => {
   const html = read("index.html");
-  const fallback = html.match(/<style id="home-no-js-fallback">([\s\S]*?)<\/style>/)?.[1] ?? "";
-  assert.match(fallback, /\.no-js \.hero-topics\s*\{[^}]*display:\s*grid[^}]*gap:/);
-  assert.match(fallback, /\.no-js \.hero-topic\s*\{[^}]*grid-area:\s*auto[^}]*position:\s*static/);
-  assert.equal((html.match(/data-hero-topic-stack="true"/g) ?? []).length, 5);
+  const css = read("css/showcase.css");
+  assert.match(css, /\.no-js \.showcase-home \.carousel-controls\s*\{ display: none; \}/);
+  assert.match(html, /<figure[^>]*data-carousel-index="0"[^>]*data-slot="0"[\s\S]*?fetchpriority="high"/);
+  assert.match(html, /href="#explore"/);
+  assert.equal((html.match(/data-carousel-topic/g) ?? []).length, 5);
 });
 
 test("相纸点击沿用主题切换并同步图钉和场景事件", async () => {
@@ -666,10 +667,10 @@ test("触摸取消清除滑动起点并独立解除触摸暂停", () => {
   assert.ok(!carousel.controller.getState().causes.includes("touch"));
 });
 
-test("胶带与票根卡提供悬停和聚焦状态钩子", () => {
+test("片轨与下方底片卡提供悬停和聚焦状态钩子", () => {
   const html = read("index.html");
-  assert.match(html, /data-carousel-tape[^>]*aria-hidden="true"/);
-  assert.match(html, /data-tape-state="attached"/);
+  assert.match(html, /class="carousel-controls" data-carousel-hover/);
+  assert.match(html, /data-carousel-progress role="progressbar"/);
   assert.equal((html.match(/data-ticket-card/g) ?? []).length, 3);
   assert.equal((html.match(/data-ticket-link/g) ?? []).length, 3);
 
@@ -891,27 +892,31 @@ test("首页晨雾实际挂载且只在晨时段显示", () => {
   assert.match(css, /\[data-tod="dawn"\][^{]*\.scene-mist/);
 });
 
-test("轮播响应式候选包含 720w 并按移动和桌面显示宽度声明 sizes", () => {
+test("五幕使用宽幅本地图，只有首幕在首屏同步请求", () => {
   const html = read("index.html");
   const pictures = [...html.matchAll(/<div class="carousel-photo" data-carousel-photo><picture>([\s\S]*?)<\/picture><\/div>/g)]
     .map(match => match[1]);
   assert.equal(pictures.length, 5);
-
-  const names = ["tower", "bridge", "lake", "bund", "noodles"];
+  const chapters = ["blue-hour", "bridge", "eastlake", "bund", "breakfast"];
   pictures.forEach((picture, index) => {
-    const prefix = `assets/images/carousel/${names[index]}`;
-    assert.ok(picture.includes(`src="${prefix}-480w.webp"`), names[index]);
-    assert.match(picture, /media="\(max-width: 560px\)"[^>]*sizes="62vw"/);
-    assert.match(picture, /sizes="\(max-width: 760px\) 42vw, min\(28vw, 330px\)"/);
-    for (const width of [480, 720, 960]) {
-      const file = `${prefix}-${width}w.webp`;
+    const prefix = `assets/images/showcase/wuhan-${chapters[index]}`;
+    assert.match(picture, /media="\(max-width: 760px\)"[^>]*sizes="100vw"/);
+    assert.match(picture, /type="image\/avif" media="\(min-width: 1101px\)"/);
+    assert.ok(picture.includes(`${prefix}-1536.avif`));
+    for (const width of [760, 1100, 1536]) {
+      const file = `${prefix}-${width}.webp`;
       assert.ok(picture.includes(`${file} ${width}w`), file);
       assert.ok(fs.existsSync(path.join(projectRoot, file)), file);
     }
+    if (index === 0) {
+      assert.match(picture, /fetchpriority="high"/);
+      assert.doesNotMatch(picture, /data-srcset=/);
+    } else {
+      assert.match(picture, /src="data:image\/gif/);
+      assert.match(picture, /data-srcset="/);
+      assert.ok(picture.includes(`data-src="${prefix}-760.webp"`));
+    }
   });
-  assert.match(pictures[0], /fetchpriority="high"/);
-  assert.match(pictures[1], /fetchpriority="low"/);
-
 });
 
 test("减少动态时先开启再暂停，刷新不能擅自重启播放", () => {
@@ -924,13 +929,13 @@ test("减少动态时先开启再暂停，刷新不能擅自重启播放", () =>
 
 test("解码中离屏不误报坏图，返回后仍可自动播放", async () => {
   const carousel = createCarousel();
-  carousel.step(3000);
+  carousel.step(5000);
   carousel.controller.addCause("outOfView");
   await Promise.resolve();
   assert.equal(carousel.controller.getState().failedIndex, null);
   assert.equal(carousel.options.error.hidden, true);
   carousel.controller.removeCause("outOfView");
-  carousel.step(3000);
+  carousel.step(5000);
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(carousel.controller.getState().index, 1);
 });
@@ -938,10 +943,10 @@ test("解码中离屏不误报坏图，返回后仍可自动播放", async () =>
 test("图注链接获得键盘焦点时不会因轮播被隐藏", async () => {
   const carousel = createCarousel();
   carousel.topics[0].dispatch("focusin");
-  carousel.step(4500);
+  carousel.step(5500);
   assert.equal(carousel.controller.getState().candidate, null);
   carousel.topics[0].dispatch("focusout");
-  carousel.step(3000);
+  carousel.step(5000);
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(carousel.controller.getState().index, 1);
 });

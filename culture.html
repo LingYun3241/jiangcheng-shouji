@@ -8,6 +8,7 @@
   <link rel="icon" href="assets/images/seal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/editorial.css">
+  <link rel="stylesheet" href="css/showcase.css">
   <script defer src="js/boot.js"></script>
   <script defer src="js/motion.js"></script>
   <script defer src="js/paper-texture.js"></script>
@@ -18,7 +19,7 @@
   <script defer src="js/reading-progress.js"></script>
   <script defer src="js/view-transition.js"></script>
 </head>
-<body>
+<body class="showcase showcase-culture">
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
     <div class="wrap masthead">
@@ -37,19 +38,25 @@
   <main id="main" tabindex="-1">
 
     <article class="wrap page culture-page">
-      <header class="page-heading">
-        <p class="kicker">CITY ARCHIVE / 江城城市档案</p>
-        <h1>拾忆 · 江城往事</h1>
-        <p class="intro">从蛇山望去，长江先把城分成两岸，汉江又把对岸分成了汉阳和汉口。</p>
-      </header>
-      <figure class="archive-photo">
+      <header class="archive-opening">
+        <div class="archive-masthead">
+          <p class="kicker"><span></span> 江城城市档案 <span class="archive-english" lang="en">WUHAN CITY ARCHIVE</span></p>
+          <span class="archive-catalog" aria-hidden="true">J · C　/　01—05</span>
+        </div>
+        <figure class="archive-photo archive-cover">
           <picture>
-            <source type="image/avif" srcset="assets/images/culture/panorama-480w.avif 480w, assets/images/culture/panorama-1280w.avif 1280w" sizes="(min-width: 1310px) 1180px, 92vw">
-            <source type="image/webp" srcset="assets/images/culture/panorama-480w.webp 480w, assets/images/culture/panorama-800w.webp 800w, assets/images/culture/panorama-1200w.webp 1200w, assets/images/culture/panorama-1600w.webp 1600w" sizes="(min-width: 1310px) 1180px, 92vw">
+            <source type="image/avif" media="(min-width: 1101px)" srcset="assets/images/culture/panorama-1600w.avif">
+            <source type="image/avif" media="(max-width: 640px)" srcset="assets/images/culture/panorama-480w.avif 480w, assets/images/culture/panorama-1280w.avif 1280w" sizes="100vw">
+            <source type="image/webp" srcset="assets/images/culture/panorama-800w.webp 800w, assets/images/culture/panorama-1200w.webp 1200w, assets/images/culture/panorama-1600w.webp 1600w" sizes="(min-width: 1580px) 1450px, 92vw">
             <img src="assets/images/culture/panorama.jpg" width="1200" height="525" fetchpriority="high" alt="暮色中的黄鹤楼、长江大桥与江城天际线">
           </picture>
-          <figcaption>暮色中的黄鹤楼、长江大桥与江城天际线</figcaption>
+          <figcaption><span>蛇山望江</span><span>卷首 / 01</span></figcaption>
         </figure>
+        <div class="archive-opening-title">
+          <div><h1>拾忆<small>江城往事</small></h1><p class="intro">登蛇山，望长江与汉江；两水相汇，三镇依岸。</p></div>
+          <a class="archive-opening-watch" href="#archive"><span class="watch-icon" aria-hidden="true">▶</span><span>去江城放映厅<small>《江城入夜》 · 16 秒</small></span></a>
+        </div>
+      </header>
       <nav class="contents" aria-label="本页目录">
         <a href="#rivers">01 两江三镇</a>
         <a href="#bridge">02 桥梁记忆</a>
@@ -292,7 +299,7 @@
         <ul>
           <li>页首 · 武汉日落全景 · <a href="assets/images/culture/panorama.jpg">查看展示图</a></li>
           <li>交通记忆 · 大桥夕照 · <a href="assets/images/culture/bridge.jpg">查看展示图</a></li>
-          <li>首页轮播、寻景图鉴和导游页的两江背景均为 AI 创作示意，不能作为实地导航依据。</li>
+          <li>展示版首页五幕与登录页渡轮由 OpenAI 图像生成制作；寻景图鉴和导游页的江景为项目原有 AI 创作示意。城市场景不能作为实地导航依据。</li>
           <li>市井烟火 · 清晨的烟火 · <a href="assets/images/culture/breakfast.jpg">查看展示图</a></li>
           <li>市井烟火 · 江上的日常 · <a href="assets/images/culture/ferry.jpg">查看展示图</a></li>
           <li>市井烟火 · 街巷里的岁月 · <a href="assets/images/culture/street.jpg">查看展示图</a></li>

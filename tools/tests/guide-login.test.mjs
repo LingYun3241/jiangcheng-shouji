@@ -744,14 +744,14 @@ test("导游和通行证 HTML 保留契约并提供无脚本静态路径", () =>
     "login-form", "account", "password", "toggle-password", "login-feedback",
     "pass-issued", "login-success", "logout", "current-state"
   ]) assert.ok(login.includes(`id="${id}"`), `login.html 缺少 #${id}`);
-  assert.match(login, /演示登录，非真实身份认证/);
+  assert.match(login, /课堂演示，非真实身份认证/);
   assert.match(login, /课堂演示/);
   assert.match(login, /class="passport pass-ticket pass-card"/);
   assert.match(login, /class="pass-flipper"/);
   assert.match(login, /class="pass-face pass-face-front"/);
   assert.match(login, /class="pass-face pass-face-back"/);
-  assert.match(login, /class="pass-security-pattern"/);
-  assert.match(login, /class="pass-fold"/);
+  assert.match(login, /class="pass-cover" aria-label="公开演示凭据"/);
+  assert.match(login, /class="login-art"/);
   assert.match(login, /data-pass-parallax/);
   assert.match(login, /id="login-submit" class="button primary login-submit"/);
   assert.match(login, /class="login-input"/);

@@ -39,6 +39,10 @@ test("预算脚本输出逐页首屏 JS、轮播资源、媒体和发布包体�
   const visit = report.representativeVisit.map(item => item.file);
   assert.equal(new Set(visit).size, visit.length, "共享资源只算一次");
   assert.ok(visit.includes("css/editorial.css"));
+  assert.ok(visit.includes("css/showcase.css"));
+  assert.ok(visit.includes("assets/fonts/jiangcheng-display.woff"));
+  assert.ok(report.pages.login.assets.includes("assets/fonts/jiangcheng-display.woff"));
+  assert.ok(report.pages.index.assets.includes("assets/images/showcase/wuhan-breakfast-1536.avif"));
   for (const photo of ["tower", "doupi", "street"]) {
     const file = `assets/images/notes/${photo}.webp`;
     assert.ok(visit.includes(file) && report.pages.index.assets.includes(file), file);

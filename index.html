@@ -9,10 +9,7 @@
   <link rel="icon" href="assets/images/seal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/editorial.css">
-  <style id="home-no-js-fallback">
-    .no-js .hero-topics { display: grid; gap: 1.5rem; min-height: 0; }
-    .no-js .hero-topic { grid-area: auto; position: static; }
-  </style>
+  <link rel="stylesheet" href="css/showcase.css">
   <script defer src="js/motion.js"></script>
   <script defer src="js/paper-texture.js"></script>
   <script defer src="js/time-of-day.js"></script>
@@ -23,7 +20,7 @@
   <script defer src="js/scroll-story.js"></script>
   <script defer src="js/view-transition.js"></script>
 </head>
-<body>
+<body class="showcase showcase-home">
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
     <div class="wrap masthead">
@@ -49,19 +46,12 @@
       </defs>
     </svg>
 
-    <section class="hero" aria-labelledby="home-title" data-pointer-parallax="true">
-      <div class="river-scene" data-river-scene aria-hidden="true">
-        <img class="scene-map" src="assets/illustrations/rivers-legible.svg" width="800" height="500" alt="">
-        <span class="scene-light"></span>
-        <span class="scene-ripple"></span>
-        <canvas class="steam-canvas scene-mist" data-mist aria-hidden="true" hidden></canvas>
-        <img class="scene-boat" src="assets/illustrations/paper-boat.svg" width="96" height="64" alt="">
-        <div class="model-slot river-model" data-model-slot="river" data-model-src="js/scene-river.js"></div>
-      </div>
+    <section class="hero" aria-labelledby="home-title">
       <div class="hero-inner wrap">
         <div class="hero-copy">
-          <p class="kicker"><span class="red-dash"></span> 湖北 · 武汉 <span class="kicker-divider">/</span> 城市旅行手账</p>
+          <p class="kicker cover-kicker"><span></span> 湖北 · 武汉 <b aria-hidden="true">/</b> <span lang="en">WUHAN FIELD NOTES</span></p>
           <h1 id="home-title">江城手记<span class="title-seal" aria-hidden="true">两江<br>三镇</span></h1>
+          <p class="cover-deck">长江穿城而过，故事在岸边展开。</p>
           <div class="hero-actions"><a class="button primary" href="#explore">翻开手记 <span aria-hidden="true">↓</span></a></div>
           <div class="hero-topics">
             <article class="hero-topic" data-carousel-topic data-carousel-index="0" data-hero-topic-stack="true">
@@ -91,60 +81,71 @@
             </article>
           </div>
         </div>
+        <p class="cover-margin-note" aria-hidden="true"><span>江汉之间</span><span lang="en">WUHAN<br>VOL. 01</span></p>
         <section class="river-carousel" data-carousel aria-roledescription="carousel" aria-label="武汉主题轮播">
           <div class="carousel-stage" aria-live="off">
-            <span class="carousel-tape" data-carousel-tape data-tape-state="attached" aria-hidden="true"></span>
-            <span class="carousel-pin" data-carousel-pin data-state="current" data-current-index="0" aria-hidden="true"></span>
             <figure class="carousel-slide" data-carousel-slide data-carousel-index="0" data-slot="0" role="group" aria-roledescription="幻灯片" aria-label="第 1 张，共 5 张：黄鹤楼">
               <div class="carousel-photo" data-carousel-photo><picture>
-                <source media="(max-width: 560px)" srcset="assets/images/carousel/tower-480w.webp 480w, assets/images/carousel/tower-720w.webp 720w" sizes="62vw">
-                <img src="assets/images/carousel/tower-480w.webp" srcset="assets/images/carousel/tower-480w.webp 480w, assets/images/carousel/tower-720w.webp 720w, assets/images/carousel/tower-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" fetchpriority="high" draggable="false" alt="蓝天下的黄鹤楼与层层飞檐">
+                <source type="image/avif" media="(min-width: 1101px)" srcset="assets/images/showcase/wuhan-blue-hour-1536.avif">
+                <source type="image/webp" media="(max-width: 760px)" srcset="assets/images/showcase/wuhan-blue-hour-760.webp 760w, assets/images/showcase/wuhan-blue-hour-1100.webp 1100w" sizes="100vw">
+                <source type="image/webp" srcset="assets/images/showcase/wuhan-blue-hour-760.webp 760w, assets/images/showcase/wuhan-blue-hour-1100.webp 1100w, assets/images/showcase/wuhan-blue-hour-1536.webp 1536w" sizes="100vw">
+                <img src="assets/images/showcase/wuhan-blue-hour-760.webp" width="1536" height="1024" fetchpriority="high" draggable="false" alt="黄昏后亮灯的黄鹤楼、跨江桥梁与蓝色江面">
               </picture></div>
               <figcaption class="carousel-caption" data-carousel-caption data-preview-title="黄鹤楼"><span>武昌蛇山 · 黄鹤楼</span></figcaption>
             </figure>
             <figure class="carousel-slide" data-carousel-slide data-carousel-index="1" data-slot="1" role="group" aria-roledescription="幻灯片" aria-label="第 2 张，共 5 张：武汉长江大桥">
               <div class="carousel-photo" data-carousel-photo><picture>
-                <source media="(max-width: 560px)" srcset="assets/images/carousel/bridge-480w.webp 480w, assets/images/carousel/bridge-720w.webp 720w" sizes="62vw">
-                <img src="assets/images/carousel/bridge-480w.webp" srcset="assets/images/carousel/bridge-480w.webp 480w, assets/images/carousel/bridge-720w.webp 720w, assets/images/carousel/bridge-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" fetchpriority="low" draggable="false" alt="夕阳下武汉长江大桥的钢桁架与江面">
+                <source type="image/avif" media="(min-width: 1101px)" data-srcset="assets/images/showcase/wuhan-bridge-1536.avif">
+                <source type="image/webp" media="(max-width: 760px)" data-srcset="assets/images/showcase/wuhan-bridge-760.webp 760w, assets/images/showcase/wuhan-bridge-1100.webp 1100w" sizes="100vw">
+                <source type="image/webp" data-srcset="assets/images/showcase/wuhan-bridge-760.webp 760w, assets/images/showcase/wuhan-bridge-1100.webp 1100w, assets/images/showcase/wuhan-bridge-1536.webp 1536w" sizes="100vw">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/images/showcase/wuhan-bridge-760.webp" width="1536" height="1024" draggable="false" alt="暮色中的长江大桥，钢桁架、桥墩和江面上的暖色倒影">
               </picture></div>
               <figcaption class="carousel-caption" data-carousel-caption data-preview-title="长江大桥"><span>武汉长江大桥</span></figcaption>
             </figure>
             <figure class="carousel-slide" data-carousel-slide data-carousel-index="2" data-slot="2" role="group" aria-roledescription="幻灯片" aria-label="第 3 张，共 5 张：东湖">
               <div class="carousel-photo" data-carousel-photo><picture>
-                <source media="(max-width: 560px)" srcset="assets/images/carousel/lake-480w.webp 480w, assets/images/carousel/lake-720w.webp 720w" sizes="62vw">
-                <img src="assets/images/carousel/lake-480w.webp" srcset="assets/images/carousel/lake-480w.webp 480w, assets/images/carousel/lake-720w.webp 720w, assets/images/carousel/lake-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" draggable="false" alt="东湖水面上的小船和远处绿岸" loading="lazy">
+                <source type="image/avif" media="(min-width: 1101px)" data-srcset="assets/images/showcase/wuhan-eastlake-1536.avif">
+                <source type="image/webp" media="(max-width: 760px)" data-srcset="assets/images/showcase/wuhan-eastlake-760.webp 760w, assets/images/showcase/wuhan-eastlake-1100.webp 1100w" sizes="100vw">
+                <source type="image/webp" data-srcset="assets/images/showcase/wuhan-eastlake-760.webp 760w, assets/images/showcase/wuhan-eastlake-1100.webp 1100w, assets/images/showcase/wuhan-eastlake-1536.webp 1536w" sizes="100vw">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/images/showcase/wuhan-eastlake-760.webp" width="1536" height="864" draggable="false" alt="东湖沿岸的绿树、弯曲的步道、平静湖面和远山">
               </picture></div>
               <figcaption class="carousel-caption" data-carousel-caption data-preview-title="东湖"><span>东湖水面与远岸</span></figcaption>
             </figure>
             <figure class="carousel-slide" data-carousel-slide data-carousel-index="3" data-slot="-2" role="group" aria-roledescription="幻灯片" aria-label="第 4 张，共 5 张：汉口江滩">
               <div class="carousel-photo" data-carousel-photo><picture>
-                <source media="(max-width: 560px)" srcset="assets/images/carousel/bund-480w.webp 480w, assets/images/carousel/bund-720w.webp 720w" sizes="62vw">
-                <img src="assets/images/carousel/bund-480w.webp" srcset="assets/images/carousel/bund-480w.webp 480w, assets/images/carousel/bund-720w.webp 720w, assets/images/carousel/bund-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" draggable="false" alt="汉口江滩沿江步道上的行人、绿树和远处大桥" loading="lazy">
+                <source type="image/avif" media="(min-width: 1101px)" data-srcset="assets/images/showcase/wuhan-bund-1536.avif">
+                <source type="image/webp" media="(max-width: 760px)" data-srcset="assets/images/showcase/wuhan-bund-760.webp 760w, assets/images/showcase/wuhan-bund-1100.webp 1100w" sizes="100vw">
+                <source type="image/webp" data-srcset="assets/images/showcase/wuhan-bund-760.webp 760w, assets/images/showcase/wuhan-bund-1100.webp 1100w, assets/images/showcase/wuhan-bund-1536.webp 1536w" sizes="100vw">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/images/showcase/wuhan-bund-760.webp" width="1536" height="1024" draggable="false" alt="汉口江岸的沿江步道、远处的长江和亮着灯的武汉天际线">
               </picture></div>
               <figcaption class="carousel-caption" data-carousel-caption data-preview-title="汉口江滩"><span>汉口江滩</span></figcaption>
             </figure>
             <figure class="carousel-slide" data-carousel-slide data-carousel-index="4" data-slot="-1" role="group" aria-roledescription="幻灯片" aria-label="第 5 张，共 5 张：武汉过早">
               <div class="carousel-photo" data-carousel-photo><picture>
-                <source media="(max-width: 560px)" srcset="assets/images/carousel/noodles-480w.webp 480w, assets/images/carousel/noodles-720w.webp 720w" sizes="62vw">
-                <img src="assets/images/carousel/noodles-480w.webp" srcset="assets/images/carousel/noodles-480w.webp 480w, assets/images/carousel/noodles-720w.webp 720w, assets/images/carousel/noodles-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" draggable="false" alt="木桌上一碗撒有葱花和萝卜丁的热干面" loading="lazy">
+                <source type="image/avif" media="(min-width: 1101px)" data-srcset="assets/images/showcase/wuhan-breakfast-1536.avif">
+                <source type="image/webp" media="(max-width: 760px)" data-srcset="assets/images/showcase/wuhan-breakfast-760.webp 760w, assets/images/showcase/wuhan-breakfast-1100.webp 1100w" sizes="100vw">
+                <source type="image/webp" data-srcset="assets/images/showcase/wuhan-breakfast-760.webp 760w, assets/images/showcase/wuhan-breakfast-1100.webp 1100w, assets/images/showcase/wuhan-breakfast-1536.webp 1536w" sizes="100vw">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/images/showcase/wuhan-breakfast-760.webp" width="1536" height="1024" draggable="false" alt="热干面、筷子和芝麻酱，盛在暖色晨光中的瓷碗里">
               </picture></div>
               <figcaption class="carousel-caption" data-carousel-caption data-preview-title="武汉过早"><span>清晨的一碗热干面</span></figcaption>
             </figure>
           </div>
-          <div class="carousel-controls">
+          <div class="carousel-controls" data-carousel-hover>
+            <span class="carousel-position" data-carousel-position>01 / 05</span>
             <div class="carousel-navigation">
-              <button type="button" class="carousel-arrow" data-carousel-previous aria-label="上一张"><span aria-hidden="true">‹</span></button>
               <div class="carousel-dots" data-carousel-dots role="group" aria-label="选择主题">
-                <button type="button" data-carousel-dot aria-current="true" aria-label="跳到第 1 张：黄鹤楼"></button>
-                <button type="button" data-carousel-dot aria-label="跳到第 2 张：武汉长江大桥"></button>
-                <button type="button" data-carousel-dot aria-label="跳到第 3 张：东湖"></button>
-                <button type="button" data-carousel-dot aria-label="跳到第 4 张：汉口江滩"></button>
-                <button type="button" data-carousel-dot aria-label="跳到第 5 张：武汉过早"></button>
+                <button type="button" data-carousel-dot aria-current="true" aria-label="第 1 幕：黄鹤楼">黄鹤楼</button>
+                <button type="button" data-carousel-dot aria-label="第 2 幕：长江大桥">长江大桥</button>
+                <button type="button" data-carousel-dot aria-label="第 3 幕：东湖">东湖</button>
+                <button type="button" data-carousel-dot aria-label="第 4 幕：汉口江滩">汉口江滩</button>
+                <button type="button" data-carousel-dot aria-label="第 5 幕：武汉过早">武汉过早</button>
               </div>
-              <button type="button" class="carousel-arrow" data-carousel-next aria-label="下一张"><span aria-hidden="true">›</span></button>
+              <div class="carousel-arrows">
+                <button type="button" class="carousel-arrow" data-carousel-previous aria-label="上一张"><span aria-hidden="true">←</span></button>
+                <button type="button" class="carousel-arrow" data-carousel-next aria-label="下一张"><span aria-hidden="true">→</span></button>
+              </div>
             </div>
             <button type="button" class="carousel-toggle" data-carousel-toggle aria-pressed="true" aria-label="暂停自动播放">暂停</button>
-            <span class="carousel-position" data-carousel-position>01 / 05</span>
             <div class="carousel-progress" data-carousel-progress role="progressbar" aria-label="本张停留进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
           </div>
           <p class="carousel-status visually-hidden" data-carousel-status role="status"></p>
@@ -214,6 +215,17 @@
           </article>
         </div>
         <section class="reading-map" aria-labelledby="next-stop">
+          <figure class="cover-atlas" data-pointer-parallax="true">
+            <div class="river-scene" data-river-scene aria-hidden="true">
+              <img class="scene-map" src="assets/illustrations/rivers-legible.svg" width="800" height="500" alt="">
+              <span class="scene-light"></span>
+              <span class="scene-ripple"></span>
+              <canvas class="steam-canvas scene-mist" data-mist aria-hidden="true" hidden></canvas>
+              <img class="scene-boat" src="assets/illustrations/paper-boat.svg" width="96" height="64" alt="">
+              <div class="model-slot river-model" data-model-slot="river" data-model-src="js/scene-river.js"></div>
+            </div>
+            <figcaption><span>长江、汉江与纸船</span><span lang="en">WUHAN / 01</span></figcaption>
+          </figure>
           <div>
             <p class="kicker"><span class="red-dash"></span>沿江索引 / <span lang="en">RIVER GUIDE</span></p>
             <h2 id="next-stop">下一站，去哪儿？</h2>
