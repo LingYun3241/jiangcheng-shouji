@@ -221,13 +221,16 @@
         topic.addEventListener("pointerleave", () => removeCause("reading"));
       }
 
-      root.addEventListener("pointerdown", event => {
+      // 全幅构图的文字在图层上方，横滑也监听那里；链接和按键保留原生交互。
+      const gestureTarget = options.gestureTarget || root;
+      gestureTarget.addEventListener("pointerdown", event => {
         skipCardClick = false;
         if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+        if (event.target?.closest?.("a,button")) return;
         gesture = { x: event.clientX, y: event.clientY, id: event.pointerId };
         addCause("touch");
       });
-      root.addEventListener("pointerup", event => {
+      gestureTarget.addEventListener("pointerup", event => {
         if (!gesture || gesture.id !== event.pointerId) return;
         const dx = event.clientX - gesture.x;
         const dy = event.clientY - gesture.y;
@@ -239,7 +242,7 @@
           request(current() + (dx < 0 ? 1 : -1));
         }
       });
-      root.addEventListener("pointercancel", () => {
+      gestureTarget.addEventListener("pointercancel", () => {
         gesture = null;
         removeCause("touch");
       });
@@ -310,6 +313,7 @@
 
   window.JiangchengCarousel.instance = create({
     root, slides, storage, document, prepare,
+    gestureTarget: root.closest(".hero"),
     eventTarget: window,
     motion: window.JiangchengMotion,
     stage: root.querySelector(".carousel-stage"),

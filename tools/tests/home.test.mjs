@@ -667,6 +667,20 @@ test("触摸取消清除滑动起点并独立解除触摸暂停", () => {
   assert.ok(!carousel.controller.getState().causes.includes("touch"));
 });
 
+test("全幅首屏的叠字区可横滑，链接起手不拦截", async () => {
+  const gestureTarget = createElement();
+  const carousel = createCarousel({ options: { gestureTarget } });
+  gestureTarget.dispatch("pointerdown", { pointerType: "touch", pointerId: 1, clientX: 210, clientY: 120,
+    target: { closest: () => ({ tagName: "A" }) } });
+  gestureTarget.dispatch("pointerup", { pointerId: 1, clientX: 90, clientY: 121 });
+  assert.equal(carousel.controller.getState().candidate, null);
+  gestureTarget.dispatch("pointerdown", { pointerType: "touch", pointerId: 2, clientX: 210, clientY: 120,
+    target: { closest: () => null } });
+  gestureTarget.dispatch("pointerup", { pointerId: 2, clientX: 90, clientY: 121 });
+  await Promise.resolve();
+  assert.equal(carousel.controller.getState().index, 1);
+});
+
 test("片轨与下方底片卡提供悬停和聚焦状态钩子", () => {
   const html = read("index.html");
   assert.match(html, /class="carousel-controls" data-carousel-hover/);
