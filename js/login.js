@@ -18,6 +18,8 @@
   const issued = get("pass-issued");
 
   function showPass(signedIn, message = "", animate = false) {
+    get("pass-heading").textContent = signedIn ? "欢迎来武汉" : "旅人通行证";
+    get("pass-help").hidden = signedIn;
     form.hidden = signedIn;
     issued.hidden = !signedIn;
     state.classList.toggle("visually-hidden", signedIn && !message);

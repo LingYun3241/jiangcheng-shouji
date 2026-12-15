@@ -7,6 +7,7 @@
   <title>演示登录 · 旅人通行证｜江城手记</title>
   <link rel="icon" href="assets/images/seal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/editorial.css">
   <script defer src="js/boot.js"></script>
   <script defer src="js/motion.js"></script>
   <script defer src="js/paper-texture.js"></script>
@@ -35,8 +36,8 @@
     <section class="wrap page login-page">
       <header class="page-heading">
         <p class="kicker">TRAVEL PASS / 登记处</p>
-        <h1>旅人通行证</h1>
-        <p class="intro">演示登录，非真实身份认证。请只用卡片上的账号和密码，不要输入真实信息。</p>
+        <h1 id="pass-heading">旅人通行证</h1>
+        <p class="intro">演示登录，非真实身份认证。<span id="pass-help">请只用演示账号，勿填真实密码。</span></p>
       </header>
       <div id="passport-card" class="passport pass-ticket pass-card" data-pass-parallax>
         <div class="pass-flipper">
@@ -47,14 +48,19 @@
               <span class="kicker">JIANGCHENG · WUHAN</span>
               <div class="pass-emblem"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
               <h2>旅人登记卡</h2>
-              <dl><dt>演示账号</dt><dd><code>wuhan-demo</code></dd><dt>演示密码</dt><dd><code>jiangcheng2026</code></dd><dt>通行证号</dt><dd><code>JC-2026-0001</code></dd><dt>用途</dt><dd>课堂演示</dd></dl>
+              <dl>
+                <dt>演示账号</dt><dd><code>wuhan-demo</code></dd>
+                <dt>演示密码</dt><dd><code>jiangcheng2026</code></dd>
+                <dt class="pass-extra">通行证号</dt><dd class="pass-extra"><code>JC-2026-0001</code></dd>
+                <dt class="pass-extra">用途</dt><dd class="pass-extra">课堂演示</dd>
+              </dl>
               <button id="fill-demo" class="button secondary" type="button" aria-controls="login-form" disabled>一键填入演示账号和密码</button>
             </aside>
             <div class="pass-form">
               <p id="login-unavailable" role="status">登录需要 JavaScript。若此提示一直显示，请启用脚本并刷新页面，或先<a href="scenery.html">去寻景</a>。</p>
               <!-- 只在本页校验公开凭据。输入框不设 name，脚本绑定提交事件后才启用表单。 -->
               <form id="login-form" method="post" action="login.html" autocomplete="off" novalidate>
-                <h2>登录领通行证</h2>
+                <h2>演示登录</h2>
                 <label for="account">账号</label>
                 <input id="account" class="login-input" type="text" maxlength="32" spellcheck="false" autocapitalize="none" autocomplete="off" disabled aria-describedby="account-error login-feedback" required>
                 <span id="account-error-icon" class="field-error-icon" aria-hidden="true"></span>

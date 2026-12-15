@@ -7,7 +7,8 @@
   <title>江城手记｜我的家乡·湖北武汉</title>
   <script src="js/boot.js"></script>
   <link rel="icon" href="assets/images/seal.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=stack-3">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/editorial.css">
   <style id="home-no-js-fallback">
     .no-js .hero-topics { display: grid; gap: 1.5rem; min-height: 0; }
     .no-js .hero-topic { grid-area: auto; position: static; }
@@ -16,7 +17,7 @@
   <script defer src="js/paper-texture.js"></script>
   <script defer src="js/time-of-day.js"></script>
   <script defer src="js/status.js"></script>
-  <script defer src="js/carousel.js?v=stack-3"></script>
+  <script defer src="js/carousel.js"></script>
   <script defer src="js/scene-adapter.js"></script>
   <script defer src="js/steam.js"></script>
   <script defer src="js/scroll-story.js"></script>
@@ -29,7 +30,7 @@
       <a class="wordmark" href="index.html"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#a63f35"/><path d="M5 24h22M9 22h14m-12 0v-5m10 5v-5M7 17c5-1 7-3 9-6 2 3 4 5 9 6H7Zm4-6c2-1 4-3 5-5 1 2 3 4 5 5H11Z" stroke="#fff5df" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span>江城手记<small>WUHAN FIELD NOTES</small></span></a>
       <nav aria-label="主导航">
         <a href="index.html" aria-current="page">首页</a>
-        <a href="login.html">旅人通行证</a>
+        <a href="login.html">登录</a>
         <a href="scenery.html">寻景</a>
         <a href="food.html">过早</a>
         <a href="culture.html">拾忆</a>
@@ -58,153 +59,186 @@
         <div class="model-slot river-model" data-model-slot="river" data-model-src="js/scene-river.js"></div>
       </div>
       <div class="hero-inner wrap">
-      <div class="hero-copy">
-        <p class="kicker"><span class="red-dash"></span> 城市手账 <span class="kicker-divider">/</span> 湖北 · 武汉</p>
-        <h1 id="home-title">江城手记<span class="title-dot">。</span></h1>
-        <p class="hero-subtitle">我的家乡·湖北武汉</p>
-        <div class="hero-topics">
-          <article class="hero-topic" data-carousel-topic data-carousel-index="0" data-hero-topic-stack="true">
-            <h2 data-topic-layer="title">黄鹤楼</h2>
-            <p data-topic-layer="description">登上蛇山看飞檐，再从楼上辨认江面和对岸龟山。</p>
-            <a class="quiet-link topic-link" data-topic-layer="link" href="scenery.html#places">看黄鹤楼</a>
-          </article>
-          <article class="hero-topic" data-carousel-topic data-carousel-index="1" data-hero-topic-stack="true">
-            <h2 data-topic-layer="title">武汉长江大桥</h2>
-            <p data-topic-layer="description">沿着钢桁架看两岸，上层通行车辆和行人，下层有列车经过。</p>
-            <a class="quiet-link topic-link" data-topic-layer="link" href="culture.html#bridge">读大桥故事</a>
-          </article>
-          <article class="hero-topic" data-carousel-topic data-carousel-index="2" data-hero-topic-stack="true">
-            <h2 data-topic-layer="title">东湖</h2>
-            <p data-topic-layer="description">沿湖湾慢走，从林荫里出来，水面一下子开阔起来。</p>
-            <a class="quiet-link topic-link" data-topic-layer="link" href="scenery.html#places">看武汉风景</a>
-          </article>
-          <article class="hero-topic" data-carousel-topic data-carousel-index="3" data-hero-topic-stack="true">
-            <h2 data-topic-layer="title">汉口江滩</h2>
-            <p data-topic-layer="description">从江汉关附近走到滨水步道，看江上的船和对岸的楼。</p>
-            <a class="quiet-link topic-link" data-topic-layer="link" href="culture.html#street-life">读江边日常</a>
-          </article>
-          <article class="hero-topic" data-carousel-topic data-carousel-index="4" data-hero-topic-stack="true">
-            <h2 data-topic-layer="title">武汉过早</h2>
-            <p data-topic-layer="description">趁热把芝麻酱拌匀，武汉的清晨可以从一碗热干面开始。</p>
-            <a class="quiet-link topic-link" data-topic-layer="link" href="food.html">看武汉早点</a>
-          </article>
-        </div>
-        <div class="hero-actions"><a class="button primary" href="#explore">翻开手记</a><a class="quiet-link" href="scenery.html">浏览武汉风景</a></div>
-      </div>
-      <section class="river-carousel" data-carousel aria-roledescription="carousel" aria-label="江城实景轮播">
-        <div class="carousel-stage" aria-live="off">
-          <span class="carousel-tape" data-carousel-tape data-tape-state="attached" aria-hidden="true"></span>
-          <span class="carousel-pin" data-carousel-pin data-state="current" data-current-index="0" aria-hidden="true"></span>
-          <figure class="carousel-slide" data-carousel-slide data-carousel-index="0" data-slot="0" role="group" aria-roledescription="slide" aria-label="第 1 张，共 5 张：黄鹤楼">
-            <div class="carousel-photo" data-carousel-photo><picture>
-              <source media="(max-width: 560px)" srcset="assets/images/carousel/tower-480w.webp 480w, assets/images/carousel/tower-720w.webp 720w" sizes="62vw">
-              <img src="assets/images/carousel/tower-480w.webp" srcset="assets/images/carousel/tower-480w.webp 480w, assets/images/carousel/tower-720w.webp 720w, assets/images/carousel/tower-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" fetchpriority="high" draggable="false" alt="蓝天下的黄鹤楼与层层飞檐">
-            </picture></div>
-            <figcaption class="carousel-caption" data-carousel-caption data-preview-title="黄鹤楼"><span>武昌蛇山 · 黄鹤楼</span></figcaption>
-          </figure>
-          <figure class="carousel-slide" data-carousel-slide data-carousel-index="1" data-slot="1" role="group" aria-roledescription="slide" aria-label="第 2 张，共 5 张：武汉长江大桥">
-            <div class="carousel-photo" data-carousel-photo><picture>
-              <source media="(max-width: 560px)" srcset="assets/images/carousel/bridge-480w.webp 480w, assets/images/carousel/bridge-720w.webp 720w" sizes="62vw">
-              <img src="assets/images/carousel/bridge-480w.webp" srcset="assets/images/carousel/bridge-480w.webp 480w, assets/images/carousel/bridge-720w.webp 720w, assets/images/carousel/bridge-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" fetchpriority="low" draggable="false" alt="夕阳下武汉长江大桥的钢桁架与江面">
-            </picture></div>
-            <figcaption class="carousel-caption" data-carousel-caption data-preview-title="长江大桥"><span>武汉长江大桥</span></figcaption>
-          </figure>
-          <figure class="carousel-slide" data-carousel-slide data-carousel-index="2" data-slot="2" role="group" aria-roledescription="slide" aria-label="第 3 张，共 5 张：东湖">
-            <div class="carousel-photo" data-carousel-photo><picture>
-              <source media="(max-width: 560px)" srcset="assets/images/carousel/lake-480w.webp 480w, assets/images/carousel/lake-720w.webp 720w" sizes="62vw">
-              <img src="assets/images/carousel/lake-480w.webp" srcset="assets/images/carousel/lake-480w.webp 480w, assets/images/carousel/lake-720w.webp 720w, assets/images/carousel/lake-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" draggable="false" alt="东湖水面上的小船和远处绿岸" loading="lazy">
-            </picture></div>
-            <figcaption class="carousel-caption" data-carousel-caption data-preview-title="东湖"><span>东湖水面与远岸</span></figcaption>
-          </figure>
-          <figure class="carousel-slide" data-carousel-slide data-carousel-index="3" data-slot="-2" role="group" aria-roledescription="slide" aria-label="第 4 张，共 5 张：汉口江滩">
-            <div class="carousel-photo" data-carousel-photo><picture>
-              <source media="(max-width: 560px)" srcset="assets/images/carousel/bund-480w.webp 480w, assets/images/carousel/bund-720w.webp 720w" sizes="62vw">
-              <img src="assets/images/carousel/bund-480w.webp" srcset="assets/images/carousel/bund-480w.webp 480w, assets/images/carousel/bund-720w.webp 720w, assets/images/carousel/bund-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" draggable="false" alt="汉口江滩沿江步道上的行人、绿树和远处大桥" loading="lazy">
-            </picture></div>
-            <figcaption class="carousel-caption" data-carousel-caption data-preview-title="汉口江滩"><span>汉口江滩</span></figcaption>
-          </figure>
-          <figure class="carousel-slide" data-carousel-slide data-carousel-index="4" data-slot="-1" role="group" aria-roledescription="slide" aria-label="第 5 张，共 5 张：武汉过早">
-            <div class="carousel-photo" data-carousel-photo><picture>
-              <source media="(max-width: 560px)" srcset="assets/images/carousel/noodles-480w.webp 480w, assets/images/carousel/noodles-720w.webp 720w" sizes="62vw">
-              <img src="assets/images/carousel/noodles-480w.webp" srcset="assets/images/carousel/noodles-480w.webp 480w, assets/images/carousel/noodles-720w.webp 720w, assets/images/carousel/noodles-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" draggable="false" alt="木桌上一碗撒有葱花和萝卜丁的热干面" loading="lazy">
-            </picture></div>
-            <figcaption class="carousel-caption" data-carousel-caption data-preview-title="武汉过早"><span>清晨的一碗热干面</span></figcaption>
-          </figure>
-        </div>
-        <div class="carousel-controls">
-          <div class="carousel-navigation">
-            <button type="button" class="carousel-arrow" data-carousel-previous aria-label="上一张"><span aria-hidden="true">‹</span></button>
-            <div class="carousel-dots" data-carousel-dots role="group" aria-label="选择主题">
-              <button type="button" data-carousel-dot aria-current="true" aria-label="跳到第 1 张：黄鹤楼"></button>
-              <button type="button" data-carousel-dot aria-label="跳到第 2 张：武汉长江大桥"></button>
-              <button type="button" data-carousel-dot aria-label="跳到第 3 张：东湖"></button>
-              <button type="button" data-carousel-dot aria-label="跳到第 4 张：汉口江滩"></button>
-              <button type="button" data-carousel-dot aria-label="跳到第 5 张：武汉过早"></button>
-            </div>
-            <button type="button" class="carousel-arrow" data-carousel-next aria-label="下一张"><span aria-hidden="true">›</span></button>
+        <div class="hero-copy">
+          <p class="kicker"><span class="red-dash"></span> 湖北 · 武汉 <span class="kicker-divider">/</span> 城市旅行手账</p>
+          <h1 id="home-title">江城手记<span class="title-seal" aria-hidden="true">两江<br>三镇</span></h1>
+          <div class="hero-actions"><a class="button primary" href="#explore">翻开手记 <span aria-hidden="true">↓</span></a></div>
+          <div class="hero-topics">
+            <article class="hero-topic" data-carousel-topic data-carousel-index="0" data-hero-topic-stack="true">
+              <h2 data-topic-layer="title">黄鹤楼</h2>
+              <p data-topic-layer="description">上蛇山，先看见翘起的檐角。登上楼，才看清长江从两山之间穿过。</p>
+              <a class="quiet-link topic-link" data-topic-layer="link" href="scenery.html#place-tower">登楼看江 <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="hero-topic" data-carousel-topic data-carousel-index="1" data-hero-topic-stack="true">
+              <h2 data-topic-layer="title">武汉长江大桥</h2>
+              <p data-topic-layer="description">走在桥上，脚下传来一阵轰鸣。原来下层的火车也在过江。</p>
+              <a class="quiet-link topic-link" data-topic-layer="link" href="culture.html#bridge">读大桥往事 <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="hero-topic" data-carousel-topic data-carousel-index="2" data-hero-topic-stack="true">
+              <h2 data-topic-layer="title">东湖</h2>
+              <p data-topic-layer="description">沿着东湖绿道骑一段。风从树缝里钻进来，转个弯，就是一片湖光。</p>
+              <a class="quiet-link topic-link" data-topic-layer="link" href="scenery.html#place-east-lake">沿湖去骑行 <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="hero-topic" data-carousel-topic data-carousel-index="3" data-hero-topic-stack="true">
+              <h2 data-topic-layer="title">汉口江滩</h2>
+              <p data-topic-layer="description">从江汉关往江边走。等一艘船开过，看尾波一层层推到岸边。</p>
+              <a class="quiet-link topic-link" data-topic-layer="link" href="scenery.html#place-hankou-bund">去江滩散步 <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="hero-topic" data-carousel-topic data-carousel-index="4" data-hero-topic-stack="true">
+              <h2 data-topic-layer="title">武汉过早</h2>
+              <p data-topic-layer="description">武汉人把吃早饭叫作“过早”。热干面得趁热拌，芝麻酱才裹得匀。</p>
+              <a class="quiet-link topic-link" data-topic-layer="link" href="food.html#recipe-noodles">看拌面步骤 <span aria-hidden="true">→</span></a>
+            </article>
           </div>
-          <button type="button" class="carousel-toggle" data-carousel-toggle aria-pressed="true" aria-label="暂停自动播放">暂停</button>
-          <span class="carousel-position" data-carousel-position>01 / 05</span>
-          <div class="carousel-progress" data-carousel-progress role="progressbar" aria-label="本张停留进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
         </div>
-        <p class="carousel-status visually-hidden" data-carousel-status role="status"></p>
-        <div class="carousel-error" data-carousel-error hidden>
-          <span>下一张图片暂时无法显示，已保留当前内容。</span>
-          <button type="button" class="button secondary" data-carousel-retry>重试</button>
-        </div>
-      </section>
+        <section class="river-carousel" data-carousel aria-roledescription="carousel" aria-label="武汉主题轮播">
+          <div class="carousel-stage" aria-live="off">
+            <span class="carousel-tape" data-carousel-tape data-tape-state="attached" aria-hidden="true"></span>
+            <span class="carousel-pin" data-carousel-pin data-state="current" data-current-index="0" aria-hidden="true"></span>
+            <figure class="carousel-slide" data-carousel-slide data-carousel-index="0" data-slot="0" role="group" aria-roledescription="幻灯片" aria-label="第 1 张，共 5 张：黄鹤楼">
+              <div class="carousel-photo" data-carousel-photo><picture>
+                <source media="(max-width: 560px)" srcset="assets/images/carousel/tower-480w.webp 480w, assets/images/carousel/tower-720w.webp 720w" sizes="62vw">
+                <img src="assets/images/carousel/tower-480w.webp" srcset="assets/images/carousel/tower-480w.webp 480w, assets/images/carousel/tower-720w.webp 720w, assets/images/carousel/tower-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" fetchpriority="high" draggable="false" alt="蓝天下的黄鹤楼与层层飞檐">
+              </picture></div>
+              <figcaption class="carousel-caption" data-carousel-caption data-preview-title="黄鹤楼"><span>武昌蛇山 · 黄鹤楼</span></figcaption>
+            </figure>
+            <figure class="carousel-slide" data-carousel-slide data-carousel-index="1" data-slot="1" role="group" aria-roledescription="幻灯片" aria-label="第 2 张，共 5 张：武汉长江大桥">
+              <div class="carousel-photo" data-carousel-photo><picture>
+                <source media="(max-width: 560px)" srcset="assets/images/carousel/bridge-480w.webp 480w, assets/images/carousel/bridge-720w.webp 720w" sizes="62vw">
+                <img src="assets/images/carousel/bridge-480w.webp" srcset="assets/images/carousel/bridge-480w.webp 480w, assets/images/carousel/bridge-720w.webp 720w, assets/images/carousel/bridge-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" fetchpriority="low" draggable="false" alt="夕阳下武汉长江大桥的钢桁架与江面">
+              </picture></div>
+              <figcaption class="carousel-caption" data-carousel-caption data-preview-title="长江大桥"><span>武汉长江大桥</span></figcaption>
+            </figure>
+            <figure class="carousel-slide" data-carousel-slide data-carousel-index="2" data-slot="2" role="group" aria-roledescription="幻灯片" aria-label="第 3 张，共 5 张：东湖">
+              <div class="carousel-photo" data-carousel-photo><picture>
+                <source media="(max-width: 560px)" srcset="assets/images/carousel/lake-480w.webp 480w, assets/images/carousel/lake-720w.webp 720w" sizes="62vw">
+                <img src="assets/images/carousel/lake-480w.webp" srcset="assets/images/carousel/lake-480w.webp 480w, assets/images/carousel/lake-720w.webp 720w, assets/images/carousel/lake-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" draggable="false" alt="东湖水面上的小船和远处绿岸" loading="lazy">
+              </picture></div>
+              <figcaption class="carousel-caption" data-carousel-caption data-preview-title="东湖"><span>东湖水面与远岸</span></figcaption>
+            </figure>
+            <figure class="carousel-slide" data-carousel-slide data-carousel-index="3" data-slot="-2" role="group" aria-roledescription="幻灯片" aria-label="第 4 张，共 5 张：汉口江滩">
+              <div class="carousel-photo" data-carousel-photo><picture>
+                <source media="(max-width: 560px)" srcset="assets/images/carousel/bund-480w.webp 480w, assets/images/carousel/bund-720w.webp 720w" sizes="62vw">
+                <img src="assets/images/carousel/bund-480w.webp" srcset="assets/images/carousel/bund-480w.webp 480w, assets/images/carousel/bund-720w.webp 720w, assets/images/carousel/bund-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" draggable="false" alt="汉口江滩沿江步道上的行人、绿树和远处大桥" loading="lazy">
+              </picture></div>
+              <figcaption class="carousel-caption" data-carousel-caption data-preview-title="汉口江滩"><span>汉口江滩</span></figcaption>
+            </figure>
+            <figure class="carousel-slide" data-carousel-slide data-carousel-index="4" data-slot="-1" role="group" aria-roledescription="幻灯片" aria-label="第 5 张，共 5 张：武汉过早">
+              <div class="carousel-photo" data-carousel-photo><picture>
+                <source media="(max-width: 560px)" srcset="assets/images/carousel/noodles-480w.webp 480w, assets/images/carousel/noodles-720w.webp 720w" sizes="62vw">
+                <img src="assets/images/carousel/noodles-480w.webp" srcset="assets/images/carousel/noodles-480w.webp 480w, assets/images/carousel/noodles-720w.webp 720w, assets/images/carousel/noodles-960w.webp 960w" sizes="(max-width: 760px) 42vw, min(28vw, 330px)" width="480" height="600" draggable="false" alt="木桌上一碗撒有葱花和萝卜丁的热干面" loading="lazy">
+              </picture></div>
+              <figcaption class="carousel-caption" data-carousel-caption data-preview-title="武汉过早"><span>清晨的一碗热干面</span></figcaption>
+            </figure>
+          </div>
+          <div class="carousel-controls">
+            <div class="carousel-navigation">
+              <button type="button" class="carousel-arrow" data-carousel-previous aria-label="上一张"><span aria-hidden="true">‹</span></button>
+              <div class="carousel-dots" data-carousel-dots role="group" aria-label="选择主题">
+                <button type="button" data-carousel-dot aria-current="true" aria-label="跳到第 1 张：黄鹤楼"></button>
+                <button type="button" data-carousel-dot aria-label="跳到第 2 张：武汉长江大桥"></button>
+                <button type="button" data-carousel-dot aria-label="跳到第 3 张：东湖"></button>
+                <button type="button" data-carousel-dot aria-label="跳到第 4 张：汉口江滩"></button>
+                <button type="button" data-carousel-dot aria-label="跳到第 5 张：武汉过早"></button>
+              </div>
+              <button type="button" class="carousel-arrow" data-carousel-next aria-label="下一张"><span aria-hidden="true">›</span></button>
+            </div>
+            <button type="button" class="carousel-toggle" data-carousel-toggle aria-pressed="true" aria-label="暂停自动播放">暂停</button>
+            <span class="carousel-position" data-carousel-position>01 / 05</span>
+            <div class="carousel-progress" data-carousel-progress role="progressbar" aria-label="本张停留进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+          </div>
+          <p class="carousel-status visually-hidden" data-carousel-status role="status"></p>
+          <div class="carousel-error" data-carousel-error hidden>
+            <span>下一张图片暂时无法显示，已保留当前内容。</span>
+            <button type="button" class="button secondary" data-carousel-retry>重试</button>
+          </div>
+        </section>
       </div>
     </section>
     <section class="home-index river-route" id="explore" data-scroll-story aria-labelledby="explore-title">
       <div class="route-layer route-far" aria-hidden="true"></div>
       <div class="route-layer route-near" aria-hidden="true"></div>
       <div class="wrap route-content">
-        <div class="section-head"><div><p class="kicker">FIELD NOTES / 专题索引</p><h2 id="explore-title">从这里读武汉</h2></div><p>去江边吹风，也去巷子里过个早。</p></div>
-        <nav class="river-spatial-nav" aria-label="两江空间导航">
-          <a href="culture.html#rivers" data-river="yangtze" data-river-stop="confluence">长江与汉江交汇</a>
-          <a href="scenery.html#place-yangtze-bridge" data-river="yangtze" data-river-stop="bridge">长江大桥</a>
-          <a href="scenery.html#place-hankou-bund" data-river="han" data-river-stop="bund">汉口江滩</a>
-        </nav>
-        <a class="route-stop" href="culture.html#rivers" data-scroll-chapter="rivers">
-          <span class="chapter-stamp" aria-hidden="true">江</span>
-          <div><h3>两江三镇</h3><p>长江与汉江在这里相遇，一座城沿两江四岸展开。</p></div>
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span class="red-dash"></span>现场照片 / <span lang="en">FIELD NOTES</span></p>
+            <h2 id="explore-title">武汉的三张底片</h2>
+          </div>
           <dl class="route-facts">
-            <div><dt>景点</dt><dd data-fact-count="5" data-fact-unit="处">5 处</dd></div>
-            <div><dt>早点</dt><dd data-fact-count="3" data-fact-unit="道">3 道</dd></div>
+            <div><dt>寻景</dt><dd data-fact-count="5" data-fact-unit="处">5 处</dd></div>
+            <div><dt>过早</dt><dd data-fact-count="3" data-fact-unit="道">3 道</dd></div>
           </dl>
-        </a>
-        <a class="route-stop" href="scenery.html#places" data-scroll-chapter="scenery">
-          <span class="chapter-stamp" aria-hidden="true">景</span>
-          <div><h3>沿江也沿湖</h3><p>登楼、走桥、骑绿道，选一段喜欢的武汉。</p></div>
-        </a>
-        <a class="route-stop" href="food.html" data-scroll-chapter="food">
-          <span class="chapter-stamp" aria-hidden="true">早</span>
-          <div><h3>早餐里的江城</h3><p>芝麻香、糯米香，还有武汉人的早晨。</p></div>
-        </a>
-        <a class="route-stop" href="culture.html#street-life" data-scroll-chapter="culture">
-          <span class="chapter-stamp" aria-hidden="true">忆</span>
-          <div><h3>两江三镇的往事</h3><p>从两江交汇读到一座桥如何改变过江方式。</p></div>
-        </a>
+        </div>
         <div class="chapter-grid">
           <article class="chapter ticket-card" data-ticket-card>
             <a href="scenery.html" data-ticket-link>
-              <img src="assets/images/tower.jpg" width="960" height="1440" alt="蛇山上的黄鹤楼" loading="lazy">
-              <div class="chapter-copy"><span class="chapter-name">01 / 寻景</span><h3>沿江也沿湖</h3><p>登楼、走桥、骑绿道，选一段喜欢的武汉。</p><span class="ticket-enter">进入专题</span></div>
+              <figure>
+                <img src="assets/images/notes/tower.webp" width="640" height="960" alt="蓝天下的黄鹤楼和重重飞檐" loading="lazy" decoding="async">
+                <figcaption>武昌 · 蛇山　摄影 / Gary Todd</figcaption>
+              </figure>
+              <div class="chapter-copy">
+                <span class="chapter-name">01 / 寻景</span>
+                <h3>从蛇山望向江那边</h3>
+                <p>黄鹤楼立在武昌蛇山上。顺着大桥望去，对岸就是汉阳龟山。</p>
+                <span class="ticket-enter">打开景点地图 →</span>
+              </div>
             </a>
           </article>
           <article class="chapter ticket-card" data-ticket-card>
-            <a href="food.html" data-ticket-link>
-              <img src="assets/images/wuhan-hot-dry-noodles-illustration.webp" width="1440" height="1080" alt="一碗拌有芝麻酱的热干面" loading="lazy">
-              <div class="chapter-copy"><span class="chapter-name">02 / 过早</span><h3>早餐里的江城</h3><p>芝麻香、糯米香，还有武汉人的早晨。</p><span class="ticket-enter">进入专题</span></div>
+            <a href="food.html#recipe-doupi" data-ticket-link>
+              <figure>
+                <img src="assets/images/notes/doupi.webp" width="960" height="720" alt="切成小方块的武汉豆皮与两碗米酒" loading="lazy" decoding="async">
+                <figcaption>武汉 · 早餐桌　摄影 / ZhengZhou</figcaption>
+              </figure>
+              <div class="chapter-copy">
+                <span class="chapter-name">02 / 过早</span>
+                <h3>一份豆皮，一碗米酒</h3>
+                <p>铲子贴着锅底划几下，金黄的豆皮就切成了方块。趁外皮还脆，先来一口。</p>
+                <span class="ticket-enter">翻看豆皮食记 →</span>
+              </div>
             </a>
           </article>
           <article class="chapter ticket-card" data-ticket-card>
-            <a href="culture.html" data-ticket-link>
-              <img src="assets/illustrations/rivers-legible.svg" width="800" height="500" alt="长江与汉江交汇的原创示意图" loading="lazy">
-              <div class="chapter-copy"><span class="chapter-name">03 / 拾忆</span><h3>两江三镇的往事</h3><p>从两江交汇读到一座桥如何改变过江方式。</p><span class="ticket-enter">进入专题</span></div>
+            <a href="culture.html#street-life" data-ticket-link>
+              <figure>
+                <img src="assets/images/notes/street.webp" width="960" height="720" alt="江汉路两旁的店招、楼房和步行街上的行人" loading="lazy" decoding="async">
+                <figcaption>汉口 · 江汉路　摄影 / 螺钉</figcaption>
+              </figure>
+              <div class="chapter-copy">
+                <span class="chapter-name">03 / 拾忆</span>
+                <h3>在江汉路抬一次头</h3>
+                <p>一楼的店招常换。越过招牌往上看，老楼的窗框和檐线还在原处。</p>
+                <span class="ticket-enter">读街巷故事 →</span>
+              </div>
             </a>
           </article>
         </div>
+        <section class="reading-map" aria-labelledby="next-stop">
+          <div>
+            <p class="kicker"><span class="red-dash"></span>沿江索引 / <span lang="en">RIVER GUIDE</span></p>
+            <h2 id="next-stop">下一站，去哪儿？</h2>
+            <nav class="river-spatial-nav" aria-label="沿江景点">
+              <a href="scenery.html#place-tower" data-river="yangtze" data-river-stop="tower">黄鹤楼</a>
+              <a href="scenery.html#place-yangtze-bridge" data-river="yangtze" data-river-stop="bridge">长江大桥</a>
+              <a href="scenery.html#place-hankou-bund" data-river="yangtze" data-river-stop="bund">汉口江滩</a>
+              <a href="culture.html#rivers" data-river="han" data-river-stop="confluence">两江交汇</a>
+            </nav>
+          </div>
+          <div class="reading-links">
+            <a class="route-stop" href="culture.html#rivers" data-scroll-chapter="rivers">
+              <span class="chapter-stamp" aria-hidden="true">江</span><span>看地图，认一认两江三镇</span>
+            </a>
+            <a class="route-stop" href="scenery.html#place-east-lake" data-scroll-chapter="scenery">
+              <span class="chapter-stamp" aria-hidden="true">景</span><span>离开江岸，去东湖骑行</span>
+            </a>
+            <a class="route-stop" href="food.html#bowl-view" data-scroll-chapter="food">
+              <span class="chapter-stamp" aria-hidden="true">早</span><span>动手拌一碗热干面</span>
+            </a>
+            <a class="route-stop" href="culture.html#archive" data-scroll-chapter="culture">
+              <span class="chapter-stamp" aria-hidden="true">映</span><span>在放映厅看两岸华灯初上</span>
+            </a>
+          </div>
+        </section>
       </div>
     </section>
   </main>

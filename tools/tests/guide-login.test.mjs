@@ -488,6 +488,8 @@ function loginFixture(storage = [], options = {}) {
   flipper.append(front, back);
   card.append(flipper);
   const elements = [
+    new FakeElement("h1", { id: "pass-heading" }),
+    new FakeElement("span", { id: "pass-help" }),
     new FakeElement("form", { id: "login-form" }),
     new FakeElement("p", { id: "login-unavailable" }),
     new FakeElement("button", { id: "fill-demo" }),
@@ -595,6 +597,8 @@ test("登录保留五种提交场景、焦点和字段级错误", () => {
   password.value = "jiangcheng2026";
   form.dispatch("submit");
   assert.equal(runtime.byId("pass-issued").hidden, false);
+  assert.equal(runtime.byId("pass-help").hidden, true);
+  assert.equal(runtime.byId("pass-heading").textContent, "欢迎来武汉");
   assert.equal(runtime.byId("login-success").focused, true);
   assert.equal(runtime.byId("login-submit").disabled, true);
   assert.equal(runtime.byId("current-state").textContent, "当前登录状态：已登录（wuhan-demo）。");

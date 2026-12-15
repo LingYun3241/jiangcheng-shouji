@@ -215,12 +215,11 @@ test("首页脚本顺序固定且引用实际存在的本地资源", () => {
   assert.doesNotMatch(html, /assets\/images\/bridge\.jpg/);
 });
 
-test("首页轮播脚本和样式使用同一资源版本，避免旧脚本隐藏侧卡", () => {
+test("首页轮播使用无版本查询的本地资源，先读基础样式再读排版样式", () => {
   const html = read("index.html");
-  const styleVersion = html.match(/href="css\/site\.css\?v=([^"&]+)"/)?.[1];
-  const carouselVersion = html.match(/src="js\/carousel\.js\?v=([^"&]+)"/)?.[1];
-  assert.ok(styleVersion);
-  assert.equal(carouselVersion, styleVersion);
+  const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(styles, ["css/site.css", "css/editorial.css"]);
+  assert.equal(html.split('src="js/carousel.js"').length - 1, 1);
 });
 
 test("轮播初始化安排五张相纸的相对位置并同步当前主题", () => {
@@ -913,4 +912,47 @@ test("轮播响应式候选包含 720w 并按移动和桌面显示宽度声明 s
   assert.match(pictures[0], /fetchpriority="high"/);
   assert.match(pictures[1], /fetchpriority="low"/);
 
+});
+
+test("减少动态时先开启再暂停，刷新不能擅自重启播放", () => {
+  const first = createCarousel({ reduced: true });
+  first.controller.setIntent(true);
+  first.controller.setIntent(false);
+  const next = createCarousel({ reduced: true, storageValues: [...first.storageValues] });
+  assert.equal(next.controller.getState().intent, false);
+});
+
+test("解码中离屏不误报坏图，返回后仍可自动播放", async () => {
+  const carousel = createCarousel();
+  carousel.step(3000);
+  carousel.controller.addCause("outOfView");
+  await Promise.resolve();
+  assert.equal(carousel.controller.getState().failedIndex, null);
+  assert.equal(carousel.options.error.hidden, true);
+  carousel.controller.removeCause("outOfView");
+  carousel.step(3000);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(carousel.controller.getState().index, 1);
+});
+
+test("图注链接获得键盘焦点时不会因轮播被隐藏", async () => {
+  const carousel = createCarousel();
+  carousel.topics[0].dispatch("focusin");
+  carousel.step(4500);
+  assert.equal(carousel.controller.getState().candidate, null);
+  carousel.topics[0].dispatch("focusout");
+  carousel.step(3000);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(carousel.controller.getState().index, 1);
+});
+
+test("快按两次下一张以待显示目标为基准，存储不可用时仍能切换", async () => {
+  const carousel = createCarousel({ options: { storage: undefined } });
+  carousel.options.nextButton.dispatch("click");
+  carousel.options.nextButton.dispatch("click");
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(carousel.controller.getState().index, 2);
+  assert.equal(carousel.events.length, 1);
+  carousel.controller.setIntent(false);
+  assert.equal(carousel.controller.getState().intent, false);
 });
