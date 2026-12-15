@@ -294,6 +294,7 @@ test("过早每张卡包含蒸汽画布、工序按钮和无数值口感纹理",
 
 test("工序讲解在没有动效脚本时依旧可用，每道食记提供四步提示", () => {
   for (const card of articles(read("food.html"), "recipe")) {
+    assert.match(card.body, /<details name="breakfast">/, "三道食记共用一组原生折叠面板");
     const tips = [...card.body.matchAll(/data-tip="([^"]+)"/g)].map(match => match[1]);
     assert.equal(new Set(tips).size, 4, "工序说明不能重复或缺失");
     const buttons = tips.map(tip => ({

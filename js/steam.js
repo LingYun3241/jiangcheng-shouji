@@ -173,7 +173,8 @@
         { duration: 220, easing: "ease-out" }
       );
       const settle = () => {
-        finish(expanding);
+        // 手风琴切换到另一道时，旧动画不能再次打开刚合起的食记。
+        finish(expanding && details.open);
         animation = null;
       };
       animation.finished.then(settle, settle);

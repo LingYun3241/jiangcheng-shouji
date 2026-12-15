@@ -522,6 +522,59 @@ dt { font-weight: 700; color: var(--green); }
 .recipe-steps button { min-height: 2.65rem; padding: .3rem .5rem; font-size: .875rem; border: 1px solid var(--river); border-radius: 2px; background: transparent; color: var(--river); font-weight: 700; }
 .recipe-tip { margin: 0 1rem 1rem; padding: .65rem .9rem; border-left: 2px solid var(--red); background: var(--paper); font-size: .92rem; }
 .recipe-steps button[aria-pressed="true"] { background: var(--river); color: var(--paper-2); }
+
+/* 桌面三张食记共享同一行标题和第二行笔记；旧浏览器仍在各自卡片内展开。 */
+@media (min-width: 901px) {
+  @supports (grid-template-rows: subgrid) and selector(details::details-content) {
+    .recipe-grid, .recipe-grid:has(details[open]) {
+      --gap: clamp(1rem, 2.3vw, 2rem);
+      container-type: inline-size;
+      gap: 0 var(--gap);
+      align-items: stretch;
+    }
+    .recipe, .recipe details {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: 1 / span 2;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
+    }
+    .recipe, .recipe:hover { padding: 0; border: 0; background: none; transform: none; box-shadow: none; }
+    .recipe summary {
+      grid-row: 1;
+      padding: clamp(.42rem, .9vw, .72rem);
+      border: 1px solid var(--line);
+      background: var(--light);
+      border-radius: 3px;
+    }
+    .recipe summary:hover, .recipe details[open] summary { border-color: var(--river); }
+    .recipe details::details-content { grid-row: 2; min-width: 0; }
+    .recipe:nth-child(2) { --column: 1; }
+    .recipe:nth-child(3) { --column: 2; }
+    .recipe:has(details[open]) { z-index: 1; }
+    .recipe-content .texture-strip { display: none; }
+    .recipe-content {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-content: center;
+      gap: 1rem 1.75rem;
+      /* 回到第一列的起点，再铺满三栏。cqw 随早餐容器而非屏幕缩放。 */
+      width: 100cqw;
+      margin-inline-start: calc(var(--column, 0) * (100cqw + var(--gap)) / -3);
+      margin-top: 1rem;
+      padding: 1.5rem;
+      border-block: 1px solid var(--line);
+      background: var(--light);
+    }
+    .recipe-content:has(figure) { grid-template-columns: minmax(8rem, .49fr) minmax(0, 1.1fr) minmax(0, 1fr); }
+    .recipe-detail-photo { grid-row: 1 / 3; grid-template-columns: 1fr; align-content: start; gap: .35rem; padding: 0; }
+    .recipe-detail-photo img { width: 100%; min-width: 0; }
+    .recipe-detail-photo figcaption { font-size: .8rem; }
+    .recipe-content dl { grid-row: 1 / 3; padding: 0; }
+    .recipe-content .recipe-steps { padding: 0; align-content: end; }
+    .recipe-content .recipe-tip { margin: 0; align-self: start; }
+  }
+}
+
 .model-slot { min-height: 0; }
 .model-slot:not([data-model-enabled]),
 .model-slot:is([data-webgl="unsupported"], [data-webgl="lost"], [data-webgl="disposed"]) { display: none; }
