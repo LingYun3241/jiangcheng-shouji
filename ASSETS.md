@@ -58,7 +58,7 @@
 | `assets/media/wuhan-timelapse-480p.mp4` | 由上述 WebM 转码的 H.264 兼容源，无音轨 | `6D2C11FBA2F28AFFEC54CD6E22F6115FF4FA2CA5E5DC3C236991EC474C540732` |
 | `assets/media/wuhan-timelapse-frame.jpg` | 从真实视频 3 秒处取得的封面帧 | `FFD4DA2D8190DC18D6D975B13896B966C829E876EEEBB8CECC297F45CDEDBD14` |
 
-`rivers.svg`、`shaomai.svg`、`seal.svg`、`paper.svg` 及 `assets/illustrations/` 中的两江地图、桥桁架、市井生活、问询亭和纸船为本项目原创 SVG 或其派生图。地图为示意图，非比例、非导航地图，未使用精确坐标。
+`rivers.svg`、`shaomai.svg`、`seal.svg`、`paper.svg` 及 `assets/illustrations/` 中的两江地图、桥桁架、市井生活、问询亭和纸船为本项目原创 SVG 或其派生图。地图为示意图，非比例、非导航地图，未使用精确坐标。导游页的 `assets/illustrations/rivers-atlas.svg` 从 `rivers-legible.svg` 派生，仅调整地名和罗盘的标注位置，停靠点示意锚保持不变。
 
 ## 首页「现场照片」与过早页的派生图
 

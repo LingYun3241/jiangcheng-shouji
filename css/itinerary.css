@@ -1,65 +1,91 @@
-.daybook { padding-block: clamp(2rem,5vw,4rem); }
-.daybook header { margin-bottom: 1.25rem; border-bottom: 1px solid var(--line); padding-bottom: 1.1rem; }
-.daybook header h2 { margin: .25rem 0 .5rem; }
-.daybook-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); gap: clamp(1rem,3vw,2.25rem); align-items: start; }
-.daybook-figure { border: 1px solid var(--line); background: var(--light); padding: .45rem; }
-.daybook-map { position: relative; aspect-ratio: 8/5; overflow: hidden; }
-.daybook-map img, .daybook-map svg, .daybook-map [data-day-map] { position: absolute; inset: 0; width: 100%; height: 100%; }
-.daybook-map button { position: absolute; transform: translate(-50%,-50%); width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 2px solid #fff8e7; background: #73382b; color: #fff8e7; font-weight: 700; }
-.daybook-map button[aria-pressed="true"] { background: #1e4e43; }
-.daybook-figure figcaption, .daybook-status { padding: .45rem; color: var(--muted); font-size: .86rem; }
-.daybook-controls { min-width: 0; }
-.daybook-presets, .daybook-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-.daybook-controls button:not(.button) { background: var(--paper-2); border: 1px solid var(--line); color: var(--deep); border-radius: 2px; min-height: 2.5rem; padding: .25rem .6rem; }
-.daybook-controls button:disabled { opacity: .55; }
-.daybook-controls form { margin-block: .85rem; }
-.daybook-controls form div { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .4rem; }
-.daybook-controls ol { list-style: none; padding: 0; margin: 0; }
-.daybook-controls li { display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center; gap: .6rem; border-top: 1px solid var(--line); padding: .5rem .22rem; }
-.daybook-controls li.selected { background: var(--soft-green); }
-.daybook-number { font-family: Georgia,serif; color: var(--red); }
-.daybook-controls li label { white-space: nowrap; font-size: .82rem; margin: 0; }
-.daybook-controls li input { width: 3.75rem; }
-.daybook-controls li div { display: flex; gap: .22rem; }
-.daybook-controls [data-day-total] { padding-block: .7rem; border-top: 1px solid var(--line); }
-.daybook-controls textarea { min-height: 8rem; }
-@media (max-width: 880px) { .daybook-grid { grid-template-columns: minmax(0,1fr); } }
-@media (max-width: 460px) { .daybook-controls li { grid-template-columns: auto minmax(0,1fr) auto; gap: .35rem; } .daybook-controls li div { grid-column: 2/-1; } }
 .guide-hero .guide-intro { padding-block: .9rem; }
 .guide-hero .guide-intro h1 { font-size: clamp(2.5rem,4.1vw,3.45rem); }
-.guide-hero .guide-features { margin-top: .55rem; }
+.guide-hero .guide-features { margin-top: .55rem; flex-wrap: wrap; }
 .guide-hero .guide-kiosk { width: min(29%, 20rem); }
-.daybook { padding-block: clamp(1.3rem,3vw,2.4rem); }
-.daybook header h2 { font-size: clamp(2.1rem,4vw,3.65rem); }
-@media (max-width: 760px) { .guide-hero .guide-kiosk { width: min(100%, 20rem); } }
 
-/* 路线和随页地图是一张双栏手账，手机先呈现可操作路线。 */
-.daybook header h2 { font-size: clamp(1.85rem,3.2vw,2.75rem); }
-.daybook > header { margin-bottom: .95rem; padding-bottom: .7rem; }
-.daybook-grid { border: 1px solid var(--line); grid-template-areas: "map itinerary"; gap: 0; background: var(--paper-2); }
-.daybook-controls { grid-area: itinerary; padding: clamp(.85rem,2.1vw,1.6rem); border-inline-start: 1px solid var(--line); }
-.daybook-figure { grid-area: map; padding: clamp(.7rem,1.4vw,1rem); border: 0; background: transparent; margin: 0; }
-.daybook-maphead, .daybook-panelhead { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); margin-bottom: .7rem; }
-.daybook-maphead, .daybook-panelhead > span { font-size: .75rem; letter-spacing: .12em; color: var(--red); }
-.daybook-panelhead h3 { font-size: 1.45rem; color: var(--deep); }
-.daybook-map { border: 1px solid var(--line); }
-.daybook-map svg polyline { stroke: #8f392a; stroke-width: 7; paint-order: stroke; }
-.daybook-presets button[aria-pressed="true"] { color: #fff7e3; background: #235348; border-color: #235348; }
-.daybook-controls li { grid-template-columns: auto minmax(0,1fr) auto auto; padding-block: .65rem; }
-.daybook-number { border: 1px solid var(--line); display: grid; place-items: center; width: 2.12rem; height: 2.12rem; }
-.daybook-stop { min-width: 0; }
-.daybook-stop a { font-weight: 700; }
-.daybook-stop small { display: block; color: var(--muted); font-size: .75rem; }
-.daybook-controls .daybook-adjust button { border-color: transparent; background: transparent; font-size: 1.1rem; min-width: 2rem; padding-inline: .25rem; }
-.daybook-controls .daybook-adjust button:hover:not(:disabled) { border-color: var(--line); }
-@media (max-width: 880px) {
-  .daybook-grid { grid-template-areas: "itinerary" "map"; }
-  .daybook-controls { border-inline-start: 0; border-bottom: 1px solid var(--line); }
+.daybook { padding-block: clamp(1.3rem,3vw,2.4rem); }
+.daybook > header { margin-bottom: .85rem; }
+.daybook > header h2 { margin: .15rem 0; font-size: clamp(1.85rem,3.2vw,2.65rem); }
+.daybook-grid { display:grid; grid-template-columns: 1.13fr 1fr; grid-template-areas:"map index"; background:#faf5e9; border:1px solid #b9ac92; }
+.daybook-figure { grid-area:map; min-width:0; margin:0; color:#fbf1d6; background:#193a33; padding:clamp(.85rem,2.2vw,1.9rem); display:flex; flex-direction:column; }
+.daybook-maphead, .daybook-panelhead { display:flex; gap:.5rem; align-items:center; justify-content:space-between; margin-bottom:.75rem; }
+.daybook-maphead h3, .daybook-panelhead h3 { margin:.1rem 0 0; font-size:clamp(1.4rem,2.1vw,2.1rem); line-height:1.15; }
+.daybook-overline { font-family:Georgia,serif; font-size:.71rem; letter-spacing:.16em; color:#8e3e30; }
+.daybook-maphead .daybook-overline { color:#dfc58b; }
+.daybook-seal { background:#853e31; color:#fff3dc; padding:.22rem .42rem; border:1px solid #e0a78f; line-height:1.05; font-family:serif; }
+.daybook-map { position:relative; aspect-ratio:8/5; border:1px solid #bcae8c; overflow:hidden; }
+.daybook-map > * { position:absolute; inset:0; width:100%; height:100%; }
+.daybook-map svg polyline { stroke:#583e30; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; opacity:.68; }
+.daybook-leg { stroke:#a43624; stroke-width:6; stroke-linecap:round; paint-order:stroke; }
+.daybook-map button { position:absolute; transform:translate(-50%,-50%); width:2rem; height:2rem; border-radius:50%; border:2px solid #fdf0d3; background:#274c41; color:#fff9e7; font:700 .85rem Georgia,serif; }
+.daybook-map button[aria-pressed="true"] { background:#8d382a; box-shadow:0 0 0 2px #8d382a; }
+.daybook-mapkey { display:flex; flex-wrap:wrap; gap:.3rem .9rem; font-size:.75rem; color:#f1e1bf; margin:.5rem 0 .75rem; }
+.daybook-mapkey span { display:flex; align-items:center; gap:.3rem; }
+.daybook-mapkey i { width:1.3rem; border-top:2px dashed #e1c798; }
+.daybook-mapkey span:nth-child(2) i { border-top:2px solid #ef987d; }
+.daybook-annotation { margin-top:.5rem; border-top:1px solid #7a8a72; padding:.75rem 0 .5rem; }
+.daybook-annotation-meta { color:#f0d391; font-size:.76rem; letter-spacing:.09em; margin:0 0 .2rem; }
+.daybook-annotation strong { font-family:var(--serif,serif); font-size:1.4rem; }
+.daybook-annotation [data-day-note-copy] { max-width:34em; min-height:3em; margin:.2rem 0 0; font-size:.91rem; color:#f8ecd2; }
+.daybook-map-caution { color:#dbc9a9; font-size:.73rem; margin:.3rem 0 0; }
+
+.daybook-controls { grid-area:index; min-width:0; padding:clamp(.85rem,2.2vw,1.9rem); }
+.daybook-panelhead { padding-bottom:.65rem; border-bottom:1px solid #b9ac92; }
+.daybook-controls button:not(.button) { color:#24483b; border:1px solid #ae9f82; padding:.35rem .62rem; background:transparent; min-height:2.35rem; }
+.daybook-controls button:not(.button):hover:not(:disabled) { background:#ebe3d0; }
+.daybook-controls button:disabled { opacity:.48; }
+.daybook-presets, .daybook-actions { display:flex; flex-wrap:wrap; gap:.4rem; }
+.daybook-edit { border-bottom:1px solid #b9ac92; margin-bottom:.45rem; padding-bottom:.65rem; }
+.daybook-presets button[aria-pressed="true"] { color:#fff8e7!important; background:#295348!important; }
+.daybook-controls form { margin-top:.6rem; }
+.daybook-controls form div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.4rem; }
+.daybook-capacity { font-size:.84rem; margin-top:.45rem; }
+.daybook-controls ol { list-style:none; padding:0; margin:0; }
+.daybook-controls li { position:relative; display:grid; grid-template-columns:2.2rem minmax(0,1fr) auto; align-items:center; gap:0 .62rem; min-height:3.48rem; padding:.25rem .35rem; border-bottom:1px solid #ded4bd; }
+.daybook-controls li.selected { background:#eee4ce; }
+.daybook-controls li:not(:last-child)::after { content:""; pointer-events:none; position:absolute; left:1.43rem; top:calc(50% + .88rem); height:calc(100% - 1.76rem); border-left:1px solid #b7a888; }
+.daybook-controls .daybook-number { justify-self:center; position:relative; z-index:1; border-radius:50%; background:#faf5e9; width:1.88rem; min-height:1.88rem!important; padding:0!important; font:700 .8rem Georgia,serif; }
+.daybook-controls li.selected .daybook-number { background:#853e31!important; color:#fff8e7; border-color:#853e31; }
+.daybook-stop { min-width:0; line-height:1.25; }
+.daybook-stop a { color:#183b30; font-family:var(--serif,serif); font-size:1.05rem; font-weight:700; text-decoration-thickness:1px; text-underline-offset:.17em; }
+.daybook-stop small { display:block; color:#534938; font-size:.72rem; margin-top:.22rem; }
+.daybook-duration { font:700 .96rem Georgia,serif; color:#24483b; white-space:nowrap; }
+.daybook-duration small { font-size:.73rem; }
+.daybook-controls li .daybook-minute, .daybook-controls li .daybook-adjust { display:none; }
+.daybook.is-editing .daybook-duration { display:none; }
+.daybook.is-editing .daybook-minute { display:block; margin:0; font-size:.77rem; white-space:nowrap; }
+.daybook-minute input { width:3.45rem; padding:.35rem; min-height:2.15rem; }
+.daybook.is-editing .daybook-adjust { display:flex; gap:.18rem; grid-column:2/-1; }
+.daybook-controls .daybook-adjust button { min-width:2.15rem; border-color:transparent; font-size:1.03rem; padding:.15rem .25rem; }
+.daybook-controls [data-day-total] { padding-top:.65rem; color:#24483b; font-size:.86rem; font-weight:700; }
+.daybook-status { color:#594f3b; font-size:.82rem; margin:.4rem 0 0; }
+.daybook-controls textarea { min-height:8rem; }
+.daybook [data-day-form] .button { white-space:nowrap; }
+@media (max-width:880px) {
+  .daybook-grid { grid-template-columns:minmax(0,1fr); grid-template-areas:"index" "map"; }
 }
-@media (max-width: 460px) {
-  .daybook-controls li { grid-template-columns: auto minmax(0,1fr) auto; }
-  .daybook-controls .daybook-adjust { grid-column: 2/-1; }
-  .guide-features { flex-wrap: wrap; }
+@media (max-width:760px) { .guide-hero .guide-kiosk { width:min(100%,20rem); } }
+@media (max-width:460px) { .daybook-map button { width:1.58rem; height:1.58rem; font-size:.76rem; } }
+/* 紧凑版心：放映/课堂窗口里也能同时扫读地图、路线与导出。 */
+.daybook { padding-block:clamp(1.05rem,2vw,1.65rem); }
+.daybook-figure, .daybook-controls { padding:clamp(.8rem,1.65vw,1.45rem); }
+.daybook-grid { grid-template-columns:1.17fr 1fr; }
+.daybook-maphead, .daybook-panelhead { margin-bottom:.55rem; }
+.daybook-maphead h3, .daybook-panelhead h3 { font-size:clamp(1.35rem,1.9vw,1.86rem); }
+.daybook-annotation { padding:.52rem 0 .28rem; }
+.daybook-annotation strong { color:#fff1d3; }
+.daybook-annotation [data-day-note-copy] { min-height:0; }
+.daybook-controls li { min-height:3.04rem; }
+.daybook-total { display:flex; align-items:baseline; column-gap:.55rem; flex-wrap:wrap; margin:.65rem 0 .45rem; }
+.daybook-total strong { color:#24483b; }
+.daybook-total small { color:#594f3b; font-size:.75rem; }
+.daybook-actions > .button { min-height:2.5rem; padding-block:.38rem; }
+.daybook-status:empty { margin:0; }
+@media (min-width:1000px) {
+  .daybook.is-editing .daybook-controls li { grid-template-columns:2.12rem minmax(0,1fr) auto auto; gap:0 .35rem; }
+  .daybook.is-editing .daybook-adjust { grid-column:auto; }
+  .daybook-controls .daybook-adjust button { min-width:1.73rem; }
 }
-.daybook [data-day-form] .button { white-space: nowrap; }
-@media (max-width: 460px) { .daybook-map button { width: 1.65rem; height: 1.65rem; font-size: .82rem; } }
+@media (max-width:880px) {
+  .daybook-grid { grid-template-columns:minmax(0,1fr); }
+}

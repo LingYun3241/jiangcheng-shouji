@@ -28,10 +28,14 @@
     return [...valid.values()];
   }
   const notes = {
-    tower: "蛇山登楼 · 看两岸", bridge: "公铁双层 · 沿江看桥",
-    lake: "湖中道 · 沿湖慢行", bund: "江岸步道 · 看渡轮",
-    road: "汉口老街 · 看骑楼", noodles: "武汉过早 · 趁热拌",
-    doupi: "武汉过早 · 脆皮糯米", shaomai: "武汉过早 · 油饼夹烧麦"
+    tower: ["武昌 · 蛇山", "登楼看两岸", "从蛇山望出去，长江大桥把龟山与蛇山两端的城市连在一起。"],
+    bridge: ["长江 · 武昌至汉阳", "沿江看桥", "在江边先看钢桁架，再留意上层公路与下层铁路。"],
+    lake: ["武昌 · 东湖", "沿湖慢行", "湖中道把步道伸进水面，适合把步子放慢，看看两侧开阔的湖景。"],
+    bund: ["汉口 · 长江岸", "江岸看渡轮", "沿江滩边走边看渡轮和对岸天际线，体会武汉与江水的距离。"],
+    road: ["汉口 · 老城", "老街看骑楼", "逛街时抬头看看旧楼立面，街口与檐下是两种不同的城市风景。"],
+    noodles: ["武昌 · 过早示意", "芝麻酱趁热拌", "先把芝麻酱和面拌匀，再尝萝卜丁的脆。图上仅标记过早主题，不指定店家。"],
+    doupi: ["汉口 · 过早示意", "脆皮与糯米", "切开金黄外皮，里面是软糯的饭与咸香馅料；趁热最容易尝出层次。"],
+    shaomai: ["汉口 · 过早示意", "油饼夹烧麦", "烧麦夹进刚炸的油饼里，一口同时咬到脆皮和胡椒味糯米。"]
   };
   function move(stops, index, direction) {
     const other = index + direction;
@@ -41,10 +45,12 @@
     return next;
   }
   const total = stops => stops.reduce((sum, item) => sum + item.minutes, 0);
+  const durationText = minutes => minutes < 60 ? `${minutes} 分钟` :
+    `${Math.floor(minutes / 60)} 小时${minutes % 60 ? ` ${minutes % 60} 分` : ""}`;
   const exportText = stops => ["江城手记 · 武汉一日路线", "", ...stops.map((stop, i) =>
     `${i + 1}. ${places[stop.id][0]} · 停留 ${stop.minutes} 分钟`), "",
     `预计停留合计：${total(stops)} 分钟（不含交通、排队）`, "请以景点现场开放信息为准。"].join("\n");
-  if (typeof module !== "undefined") module.exports = { places, presets, clean, fromIds, move, total, exportText };
+  if (typeof module !== "undefined") module.exports = { places, presets, clean, fromIds, move, total, durationText, exportText };
   if (typeof document === "undefined") return;
   const section = document.querySelector("#daybook");
   if (!section) return;
@@ -54,9 +60,38 @@
   const key = "jiangcheng-daybook-v1";
   let stops = fromIds(presets[0]);
   let selected = "";
+  let editing = false;
   let storageOK = true;
   try { stops = clean(JSON.parse(localStorage.getItem(key))) ?? stops; }
   catch { storageOK = false; }
+
+  function inspect(id) {
+    selected = id;
+    list.querySelectorAll("[data-stop]").forEach(row => {
+      const active = row.dataset.stop === id;
+      row.classList.toggle("selected", active);
+      row.querySelector("[data-day-inspect]").setAttribute("aria-pressed", String(active));
+    });
+    markers.querySelectorAll("button").forEach(marker => marker.setAttribute("aria-pressed", String(marker.dataset.id === id)));
+    const index = stops.findIndex(stop => stop.id === id);
+    const current = stops[index];
+    const previous = stops[index - 1];
+    const point = stop => [places[stop.id][1] * 8, places[stop.id][2] * 5].join(" ");
+    section.querySelector(".daybook-leg").setAttribute("d", previous && current ? `M${point(previous)}L${point(current)}` : "");
+    get("note-meta").textContent = current ? `第 ${String(index + 1).padStart(2, "0")} 站 / ${notes[id][0]}` : "地图注记 / FIELD NOTE";
+    get("note-title").textContent = current ? places[id][0] : "由一站开始";
+    get("note-copy").textContent = current ? notes[id][2] : "把感兴趣的地点排进路线；地图会标出每一站的次序。";
+  }
+
+  function setEditing(value) {
+    editing = value;
+    section.classList.toggle("is-editing", value);
+    get("edit").hidden = !value;
+    get("mode").setAttribute("aria-pressed", String(value));
+    get("mode").textContent = value ? "完成编辑" : "编辑路线";
+    if (!value && storageOK) status.textContent = "";
+  }
+  get("mode").addEventListener("click", () => setEditing(!editing));
 
   function plot() {
     markers.replaceChildren();
@@ -81,9 +116,8 @@
       marker.setAttribute("aria-label", `第 ${index + 1} 站：${name}`);
       marker.setAttribute("aria-pressed", String(id === selected));
       marker.addEventListener("click", () => {
-        selected = id;
-        render();
-        list.querySelector(`[data-stop="${id}"] a`)?.focus();
+        inspect(id);
+        list.querySelector(`[data-stop="${id}"] [data-day-inspect]`)?.focus({ preventScroll: true });
       });
       markers.append(marker);
     });
@@ -95,6 +129,8 @@
     select.replaceChildren(...available.map(([id, entry]) => new Option(entry[0], id)));
     if (available.some(([id]) => previous === id)) select.value = previous;
     select.disabled = get("form").querySelector("button").disabled = !available.length;
+    get("form").hidden = !available.length;
+    get("capacity").hidden = !!available.length;
     section.querySelectorAll("[data-day-preset]").forEach(button => {
       const route = presets[Number(button.dataset.dayPreset)];
       button.setAttribute("aria-pressed", String(route.length === stops.length && route.every((id, i) => id === stops[i].id)));
@@ -102,19 +138,22 @@
     list.innerHTML = stops.map(({ id, minutes }, i) => {
       const [name, , , , url] = places[id];
       return `<li data-stop="${id}" class="${id === selected ? "selected" : ""}">
-        <span class="daybook-number">${String(i + 1).padStart(2, "0")}</span>
-        <div class="daybook-stop"><a href="${url}">${name}</a><small>${notes[id]}</small></div>
-        <label><span class="visually-hidden">${name}停留分钟</span><input type="number" min="5" max="240" step="1" value="${minutes}"> 分钟</label>
+        <button type="button" class="daybook-number" data-day-inspect aria-controls="daybook-note" aria-label="${String(i + 1).padStart(2, "0")} · 在地图上标出${name}">${String(i + 1).padStart(2, "0")}</button>
+        <div class="daybook-stop"><a href="${url}">${name}</a><small>${notes[id][0]}<span aria-hidden="true"> / </span>${notes[id][1]}</small></div>
+        <span class="daybook-duration" data-day-duration>${minutes}<small> 分钟</small></span>
+        <label class="daybook-minute"><span class="visually-hidden">${name}停留分钟</span><input type="number" min="5" max="240" step="1" value="${minutes}"> 分钟</label>
         <div class="daybook-adjust"><button type="button" data-move="-1" aria-label="上移${name}" ${i === 0 ? "disabled" : ""}>↑</button>
         <button type="button" data-move="1" aria-label="下移${name}" ${i === stops.length - 1 ? "disabled" : ""}>↓</button>
         <button type="button" data-remove aria-label="移除${name}">×</button></div></li>`;
     }).join("");
     plot();
+    inspect(stops.some(stop => stop.id === selected) ? selected : stops[0]?.id);
     updateSummary();
   }
 
   function updateSummary() {
-    get("total").textContent = stops.length ? `${stops.length} 站 · 停留 ${total(stops)} 分钟，不含交通与排队` : "尚无停靠点，可从上方加入。";
+    get("total").textContent = stops.length ? `${stops.length} 站 · 预计停留 ${durationText(total(stops))}` : "尚无停靠点，可从上方加入。";
+    get("estimate").hidden = !stops.length;
     get("copy").disabled = !stops.length;
     download.hidden = !stops.length;
     download.href = "data:text/plain;charset=utf-8," + encodeURIComponent("\ufeff" + exportText(stops));
@@ -148,6 +187,7 @@
     if (!button) return;
     const id = button.closest("[data-stop]").dataset.stop;
     const index = stops.findIndex(stop => stop.id === id);
+    if (button.hasAttribute("data-day-inspect")) { inspect(id); return; }
     if (button.hasAttribute("data-remove")) {
       stops.splice(index, 1);
       selected = "";
@@ -172,6 +212,7 @@
       return;
     }
     stop.minutes = newValue;
+    event.target.closest("[data-stop]").querySelector("[data-day-duration]").firstChild.data = String(newValue);
     save("停留时间已更新。", false);
   });
   get("copy").addEventListener("click", async () => {
@@ -189,6 +230,7 @@
   render();
   const requested = new URLSearchParams(location.search).get("stop");
   if (Object.hasOwn(places, requested)) {
+    setEditing(true);
     if (stops.some(stop => stop.id === requested)) {
       status.textContent = `${places[requested][0]}已在路线中。`;
     } else {
@@ -196,6 +238,7 @@
       status.textContent = `已选好${places[requested][0]}，按「加入」确认。`;
     }
   }
+  if (!stops.length) setEditing(true);
   section.hidden = false;
   if (location.hash === "#daybook") section.scrollIntoView();
 })();

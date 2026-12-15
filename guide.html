@@ -56,24 +56,35 @@
       </header>
       <noscript><p class="wrap">编排行程需要 JavaScript。也可直接浏览<a href="#walks">三条慢行路线</a>。</p></noscript>
       <section class="wrap daybook" id="daybook" aria-labelledby="daybook-title" hidden>
-        <header><p class="kicker">FIELD PLANNER / 武汉一日手记</p><h2 id="daybook-title">把武汉排进一天</h2><p>从一条慢行模板开始，按自己的节奏增减停靠点。</p></header>
+        <header><p class="kicker">FIELD PLANNER / 武汉一日手记</p><h2 id="daybook-title">把武汉排进一天</h2><p>读一遍两江行程，或按自己的节奏编辑。</p></header>
         <div class="daybook-grid">
           <div class="daybook-controls">
-            <div class="daybook-panelhead"><h3>我的一日路线</h3><span>手账 / 01</span></div>
+            <div class="daybook-panelhead"><div><span class="daybook-overline">02 / ROUTE INDEX</span><h3>我的一日路线</h3></div><button type="button" class="daybook-mode" data-day-mode aria-pressed="false">编辑路线</button></div>
+            <div class="daybook-edit" data-day-edit hidden>
             <div class="daybook-presets" aria-label="路线模板">
               <button type="button" data-day-preset="0">蛇山望江</button><button type="button" data-day-preset="1">汉口老街</button><button type="button" data-day-preset="2">东湖慢行</button>
             </div>
             <form data-day-form><label for="day-stop">加入地点</label><div><select id="day-stop"></select><button class="button primary">加入</button></div></form>
+            <p class="daybook-capacity" data-day-capacity hidden>八处地点均已排入，可在下方调整顺序或移除。</p>
+            </div>
             <ol data-day-list aria-label="停靠顺序"></ol>
-            <p data-day-total></p>
+            <p class="daybook-total"><strong data-day-total></strong><small data-day-estimate>不计交通与排队</small></p>
             <div class="daybook-actions"><button class="button secondary" type="button" data-day-copy>复制路线</button><a class="button secondary" data-day-download download="江城一日手记.txt">下载 TXT</a></div>
             <p class="daybook-status" data-day-status role="status"></p>
             <textarea data-day-export aria-label="可手动复制的路线" readonly hidden></textarea>
           </div>
           <figure class="daybook-figure">
-            <header class="daybook-maphead"><span>01 / 行程地图</span><span lang="en">RIVER ATLAS</span></header>
-            <div class="daybook-map"><img src="assets/illustrations/rivers-legible.svg" width="800" height="500" alt=""><svg viewBox="0 0 800 500" aria-hidden="true"><polyline fill="none" stroke="#9c4534" stroke-width="5" stroke-dasharray="9 7"></polyline><g data-day-leaders fill="none" stroke="#56372c" stroke-width="2.3"></g></svg><div data-day-map></div></div>
-            <figcaption>两江三镇示意 · 连线只表示顺序；早点标记不代表店址，也不表示实际道路。</figcaption>
+            <header class="daybook-maphead"><div><span class="daybook-overline">01 / RIVER ATLAS</span><h3>两江行旅图</h3></div><span class="daybook-seal" aria-hidden="true">江<br>城</span></header>
+            <div class="daybook-map"><img src="assets/illustrations/rivers-atlas.svg" width="800" height="500" alt=""><svg viewBox="0 0 800 500" aria-hidden="true"><polyline fill="none" stroke="#9c4534" stroke-width="5" stroke-dasharray="9 7"></polyline><path class="daybook-leg" fill="none"/><g data-day-leaders fill="none" stroke="#56372c" stroke-width="2.3"></g></svg><div data-day-map></div></div>
+            <figcaption>
+              <div class="daybook-mapkey"><span><i></i>先后顺序</span><span><i></i>当前站路段</span><span>不按比例</span></div>
+              <div class="daybook-annotation" id="daybook-note" aria-live="polite">
+                <p class="daybook-annotation-meta" data-day-note-meta></p>
+                <strong data-day-note-title></strong>
+                <p data-day-note-copy></p>
+              </div>
+              <p class="daybook-map-caution">连线仅表示顺序，不代表实际道路；早点标记不代表店址。</p>
+            </figcaption>
           </figure>
         </div>
       </section>

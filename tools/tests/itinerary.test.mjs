@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { places, presets, clean, fromIds, move, total, exportText } from "../../js/itinerary.js";
+import { places, presets, clean, fromIds, move, total, durationText, exportText } from "../../js/itinerary.js";
 
 test("路线模板仅使用站内目录，有序且无重复", () => {
   for (const preset of presets) {
@@ -29,4 +29,12 @@ test("调整顺序不改变分钟数，边界不修改，文本不假冒导航",
   assert.equal(total(stops), total(revised));
   assert.match(exportText(revised), /2\. 武汉长江大桥 · 停留 35 分钟/);
   assert.match(exportText(revised), /不含交通、排队/);
+});
+
+
+test("预计总时长采用易扫读的小时和分钟，不影响文本导出的分钟值", () => {
+  assert.equal(durationText(55), "55 分钟");
+  assert.equal(durationText(60), "1 小时");
+  assert.equal(durationText(335), "5 小时 35 分");
+  assert.match(exportText(fromIds(Object.keys(places))), /335 分钟/);
 });
