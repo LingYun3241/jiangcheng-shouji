@@ -11,6 +11,7 @@
   const bridgeModel = document.querySelector('[data-model-slot="culture-bridge"]');
   const mapFigures = [...document.querySelectorAll("[data-map-figure]")];
   let selectedStage = null;
+  let currentSection = null;
 
   function reduced() {
     return window.JiangchengMotion?.reduced() ?? false;
@@ -29,8 +30,12 @@
     const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     const current = sections.filter(section => section.getBoundingClientRect().top <= window.innerHeight * .3).at(-1);
     const activeId = atEnd ? sections.at(-1)?.id : (current || sections[0])?.id;
+    if (currentSection === activeId) return;
+    currentSection = activeId;
     for (const link of links) {
-      link.classList.toggle("current", link.hash === `#${activeId}`);
+      const current = link.hash === "#" + activeId;
+      link.classList.toggle("current", current);
+      link.setAttribute?.("aria-current", current ? "location" : "false");
     }
   }
 
@@ -142,7 +147,7 @@
     for (const district of figure.querySelectorAll("[data-district]")) {
       district.classList.toggle("selected", district.dataset.district === key);
     }
-    const town = selected?.dataset.note;
+    const town = ["hankou", "hanyang", "wuchang"].includes(key);
     for (const path of figure.querySelectorAll("[data-river-path]")) {
       path.style.opacity = !key || town || path.dataset.riverPath === key ? "1" : ".65";
     }

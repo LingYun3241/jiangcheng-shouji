@@ -149,7 +149,7 @@ test("寻景脚本顺序固定且不引入外部资源", () => {
     "js/time-of-day.js",
     "js/status.js",
     "js/scenery-map.js",
-    "js/scenery.js?v=scenery-1",
+    "js/scenery.js",
     "js/view-transition.js"
   ]);
   assert.doesNotMatch(html, /(?:src|href)="https?:\/\//);
@@ -176,10 +176,14 @@ test("寻景五卡对应本地新图，桥桁架收在游览笔记内", () => {
   assert.match(cards[2].body, /<details>[\s\S]*<figure class="place-bridge">[\s\S]*程序化示意，非工程图[\s\S]*<\/details>/);
 });
 
-test("热干面主题图保留可见 AI 标识", () => {
+test("图鉴不盖角标，素材来源集中收录在拾忆", () => {
   const noodles = articles(read("food.html"), "recipe")[0];
   assert.match(noodles.body, /wuhan-hot-dry-noodles-960w\.webp/);
-  assert.match(noodles.body, /AI 创作示意/);
+  assert.doesNotMatch(read("food.html") + read("scenery.html"), /AI 创作示意/);
+  const [article, sources] = read("culture.html").split('<section class="sources"');
+  assert.doesNotMatch(article, /AI 创作示意|AI 生成影像/);
+  assert.match(sources, /过早图鉴的热干面/);
+  assert.match(sources, /寻景图鉴和导游页.*AI 创作示意/);
   assert.match(noodles.body, /alt="一碗热干面，芝麻酱裹着面条，碗中点缀葱花和萝卜丁"/);
 });
 
@@ -215,7 +219,8 @@ test("地图控制器增强链接、联动筛选并聚焦目标标题", () => {
     disabled: false,
     attributes: {},
     setAttribute(name, value) { this.attributes[name] = value; },
-    addEventListener(type, listener) { events[`${id}:${type}`] = listener; }
+    handlers: {},
+    addEventListener(type, listener) { this.handlers[type] = listener; }
   });
   const buttons = ["place-tower", "place-east-lake"].map(createControl);
   const links = ["place-tower", "place-east-lake"].map(createControl);
@@ -236,7 +241,17 @@ test("地图控制器增强链接、联动筛选并聚焦目标标题", () => {
   assert.equal(buttons[1].disabled, true);
   assert.equal(points[1].dataset.state, "out");
 
-  events["place-tower:click"]();
+  points[1].handlers.click();
+  assert.equal(events.focused, undefined, "筛掉的地图编号不能打开景点");
+  buttons[0].handlers.focus();
+  assert.equal(points[0].dataset.active, "true");
+  buttons[0].handlers.blur();
+  assert.equal(points[0].dataset.active, "false");
+  points[0].handlers.click();
+  assert.equal(heading.open, true, "地图编号展开游览笔记");
+  assert.equal(events.focused, true);
+  events.focused = false;
+  buttons[0].handlers.click();
   assert.equal(events.scroll.behavior, "smooth");
   assert.equal(events.focused, true);
 });
@@ -253,12 +268,12 @@ test("过早使用三个真实 h2、稳定锚点和固定脚本顺序", () => {
   assert.equal((html.match(/<h2 class="recipe-title"/g) ?? []).length, 3);
   assert.doesNotMatch(html, /role="heading"/);
   assert.deepEqual(scriptSources(html), [
-    "js/boot.js?v=food-1",
+    "js/boot.js",
     "js/motion.js",
     "js/paper-texture.js",
     "js/time-of-day.js",
     "js/status.js",
-    "js/steam.js?v=food-1",
+    "js/steam.js",
     "js/view-transition.js"
   ]);
   assert.doesNotMatch(html, /(?:src|href)="https?:\/\//);
@@ -274,6 +289,38 @@ test("过早每张卡包含蒸汽画布、工序按钮和无数值口感纹理",
     assert.ok(texture);
     assert.equal(stripTags(texture[1]), "");
     assert.doesNotMatch(texture[1], /<meter|value=|%|评分/);
+  }
+});
+
+test("工序讲解在没有动效脚本时依旧可用，每道食记提供四步提示", () => {
+  for (const card of articles(read("food.html"), "recipe")) {
+    const tips = [...card.body.matchAll(/data-tip="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(new Set(tips).size, 4, "工序说明不能重复或缺失");
+    const buttons = tips.map(tip => ({
+      dataset: { tip },
+      addEventListener(type, listener) { this[type] = listener; },
+      setAttribute(name, value) { this[name] = value; }
+    }));
+    const steps = { hidden: true, querySelectorAll: () => buttons };
+    const tip = { hidden: true };
+    const details = { open: false };
+    const recipe = {
+      id: attribute(card.attributes, "id"),
+      querySelector: key => ({ ".recipe-steps": steps, ".recipe-tip": tip, details })[key]
+    };
+    loadClassicScript("js/steam.js", {
+      location: { hash: "#" + recipe.id },
+      document: { querySelectorAll: selector => selector === ".recipe" ? [recipe] : [] }
+    });
+    assert.equal(details.open, true);
+    assert.equal(steps.hidden || tip.hidden, false);
+    assert.equal(tip.textContent, tips[0]);
+    for (const [index, button] of buttons.entries()) {
+      button.click();
+      assert.equal(tip.textContent, tips[index]);
+      assert.equal(button["aria-pressed"], "true");
+      assert.equal(buttons.filter(b => b["aria-pressed"] === "true").length, 1);
+    }
   }
 });
 

@@ -12,12 +12,30 @@
     function focusPlace(placeId) {
       const card = cards.get(placeId);
       if (!card || card.hidden) return;
+      const details = card.querySelector("details");
+      if (details) details.open = true;
       card.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
       card.querySelector("h2")?.focus({ preventScroll: true });
     }
 
     for (const button of buttons) {
-      button.addEventListener("click", () => focusPlace(button.dataset.mapTarget));
+      const point = points.find(item => item.dataset.mapPoint === button.dataset.mapTarget);
+      const visit = () => {
+        if (!button.disabled) focusPlace(button.dataset.mapTarget);
+      };
+      button.addEventListener("click", visit);
+      if (!point) continue;
+      // 鼠标与触屏可点图，键盘使用下方对应的原生按钮，避免重复焦点。
+      point.addEventListener("click", visit);
+      function highlight(active) {
+        point.dataset.active = button.dataset.active = String(active && !button.disabled);
+      }
+      for (const item of [button, point]) {
+        item.addEventListener("pointerenter", () => highlight(true));
+        item.addEventListener("pointerleave", () => highlight(false));
+      }
+      button.addEventListener("focus", () => highlight(true));
+      button.addEventListener("blur", () => highlight(false));
     }
 
     function setState(visibleIds) {
@@ -26,7 +44,6 @@
         const matches = visible.has(button.dataset.mapTarget);
         button.dataset.state = matches ? "match" : "out";
         button.disabled = !matches;
-        button.setAttribute("aria-pressed", String(matches));
       }
       for (const point of points) {
         point.dataset.state = visible.has(point.dataset.mapPoint) ? "match" : "out";
@@ -50,7 +67,7 @@
       section.dataset.drawn = "true";
     }
 
-    if (!motion || motion.reduced() || typeof window.IntersectionObserver !== "function") {
+    if (!motion || motion.reduced() || !window.IntersectionObserver || !paths.every(path => path.animate)) {
       finish();
       return;
     }

@@ -1,13 +1,6 @@
 "use strict";
 
 (() => {
-  // file 下跨文档过渡可能在检索结果页中断，保留普通锚点导航。
-  if (window.location.protocol === "file:") {
-    const style = document.createElement("style");
-    style.textContent = "@view-transition { navigation: none; }";
-    document.head.append(style);
-  }
-
   const config = window.JIANGCHENG_GUIDE;
   const chat = document.querySelector("#guide-chat");
   const state = document.querySelector("#guide-state");

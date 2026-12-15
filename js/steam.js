@@ -129,14 +129,18 @@
   function initializeSteps(recipe) {
     const steps = recipe.querySelector(".recipe-steps");
     if (!steps) return;
-    steps.hidden = false;
     const buttons = [...steps.querySelectorAll("[data-step-source]")];
+    const tip = recipe.querySelector(".recipe-tip");
+    if (!tip || buttons.length === 0) return;
+    steps.hidden = false;
+    tip.hidden = false;
+    tip.textContent = buttons[0].dataset.tip;
     for (const button of buttons) {
       button.addEventListener("click", () => {
         for (const candidate of buttons) {
           candidate.setAttribute("aria-pressed", String(candidate === button));
         }
-        recipe.dataset.step = button.dataset.stepSource + ":" + buttons.indexOf(button);
+        tip.textContent = button.dataset.tip;
       });
     }
   }
@@ -180,10 +184,19 @@
     const recipes = [...document.querySelectorAll(".recipe")];
     const count = document.querySelector("[data-food-count]");
     if (count) count.textContent = "本页收录 " + recipes.length + " 道早点";
+    if (recipes.length) {
+      function openLinkedRecipe() {
+        const recipe = recipes.find(item => "#" + item.id === window.location.hash);
+        if (recipe) recipe.querySelector("details").open = true;
+      }
+      openLinkedRecipe();
+      window.addEventListener("hashchange", openLinkedRecipe);
+    }
+    // 工序说明只依赖页面内容。动效脚本不可用时，食记仍可翻阅。
+    for (const recipe of recipes) initializeSteps(recipe);
     const motion = window.JiangchengMotion;
     if (!motion) return;
     for (const recipe of recipes) {
-      initializeSteps(recipe);
       animateDisclosure(recipe, motion);
       const canvas = recipe.querySelector(".steam-canvas");
       const steam = canvas ? createSteam(canvas, recipe, motion) : null;

@@ -3,6 +3,16 @@
 document.documentElement.classList.remove("no-js");
 
 (() => {
+  // file: 跨文档转场可能中断普通链接；课堂双击打开时不启用。
+  if (["http:", "https:"].includes(window.location.protocol)
+      && typeof document.startViewTransition === "function"
+      && window.CSS?.supports?.("view-transition-name: none")) {
+    const style = document.createElement("style");
+    style.media = "(prefers-reduced-motion: no-preference)";
+    style.textContent = "@view-transition { navigation: auto; }";
+    document.head.append(style);
+  }
+
   // 普通跳转和历史缓存返回都要反映本标签页的通行证状态。
   function updateNav(issued) {
     const link = document.querySelector('.masthead nav a[href="login.html"]');

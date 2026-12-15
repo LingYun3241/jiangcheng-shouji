@@ -114,8 +114,28 @@ test("跨页转场声明原生支持、文件协议回退和减少动态关闭",
   window.listeners.pageshow();
   assert.equal(root.classList.contains("is-arriving"), true);
 
+  function navigationStyle(protocol) {
+    const styles = [];
+    const document = {
+      documentElement: createElement(),
+      head: { append: style => styles.push(style) },
+      createElement, startViewTransition() {}, addEventListener() {}
+    };
+    const window = {
+      location: { protocol }, CSS: { supports: () => true }, addEventListener() {}
+    };
+    load("js/boot.js", { window, document });
+    return styles;
+  }
+
   const css = read("css/site.css");
-  assert.match(css, /@view-transition\s*\{\s*navigation:\s*auto;/);
+  assert.doesNotMatch(css, /@view-transition\s*\{\s*navigation:\s*auto;/);
+  assert.deepEqual(navigationStyle("file:"), []);
+  for (const protocol of ["http:", "https:"]) {
+    const [style] = navigationStyle(protocol);
+    assert.equal(style.media, "(prefers-reduced-motion: no-preference)");
+    assert.match(style.textContent, /@view-transition\s*\{\s*navigation:\s*auto;/);
+  }
   assert.match(css, /view-transition-name:\s*scenery-image/);
   assert.match(css, /view-transition-name:\s*food-image/);
   assert.match(css, /view-transition-name:\s*culture-image/);
