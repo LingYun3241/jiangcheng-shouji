@@ -1,0 +1,67 @@
+# 图片、影像与文字来源
+
+摄影、示意图和影像按下列来源分开标注。第三方许可只适用于对应作品，不改变项目其他文件的权利归属。
+
+## 历史与文化资料
+- 武汉市地方志工作办公室，[武汉市情](https://dfz.wuhan.gov.cn/sqgk/whsq/)。
+- 武汉市人民政府转载中国新闻网，[武汉长江大桥建成通车65周年](https://www.wuhan.gov.cn/sy/kwh/202210/t20221016_2059302.shtml)。
+- 中共湖北省委外事工作委员会办公室，[用英语介绍湖北（2）](https://www.fohb.gov.cn/info/2024-07/20240710210900_5260.html)。
+- 武汉市人民政府，[武汉过早文化专题](https://www.wuhan.gov.cn/ztzl/25zt/whgzwh/index.shtml)。
+- 武汉市人民政府，[中华路码头长90米新趸船试运营](https://www.wuhan.gov.cn/sy/whyw/202309/t20230912_2262183.shtml)。
+
+### 路线笺的地名与路线参考
+
+- 武汉市园林和林业局，[武汉市黄鹤楼公园管理处](https://ylj.wuhan.gov.cn/zwgk/zwxxgkzl_12298/jggk_12304/xsdwszjzz_12308/202001/t20200110_726398.shtml)。
+- 武汉市人民政府，[江汉区：三线解锁武汉城市记忆与时尚美学](https://www.wuhan.gov.cn/ztzl/25zt/zjwhxq/202505/t20250521_2584427.shtml)。
+- 武汉市人民政府，[五一去东湖享受诗意慢生活](https://www.wuhan.gov.cn/sy/whyw/202404/t20240430_2395548.shtml)，参考湖光序曲至湖中道一带的地名与顺序，不引用历史活动的时间或通行信息。
+
+## 图片、插画与影像许可
+
+以下列出原项目使用的纪实照片及授权。表中列的是母图文件名，提交包只需保留页面引用的展示文件。
+
+| 本地图片 | 题材 | 作者 | 来源 | 许可 |
+| --- | --- | --- | --- | --- |
+| `bridge.jpg` | 蛇山公园与远处大桥 | Yumeto | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:20231125_Wuhan_Yangtze_River_Bridge_seen_from_the_Yellow_Crane_Tower.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `tower.jpg` | 黄鹤楼 | Gary Todd | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Yellow_Crane_Tower%2C_Wuhan_(10160289433).jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `lake.jpg` | 武汉东湖景区 | Fxqf | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wuhan_East_Lake_01.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `bund.jpg` | 汉口江滩 | Chen Huang | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%E6%B1%89%E5%8F%A3%E6%B1%9F%E6%BB%A9_-_Hankou_River_Beach_Park_-_2016.04_-_panoramio.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `street.jpg` | 江汉路步行街 | 螺钉 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%E6%B1%9F%E6%B1%89%E8%B7%AF%E6%AD%A5%E8%A1%8C%E8%A1%97.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `noodles.jpg` | 热干面实景近照 | Syouziiye | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hot_dry_noodles.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `doupi.jpeg` | 豆皮与米酒 | ZhengZhou | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Doupi_breakfast_in_Wuhan.jpeg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+两张较早的 AI 创作示意由项目负责人通过 ChatGPT 图像生成提供，保留文件及原用途记录。
+
+| 文件 | 用途 | SHA-256 |
+| --- | --- | --- |
+| `assets/images/wuhan-yangtze-bridge-illustration.webp` | 原大桥景点卡 | `CC84F64413F78E16D47015D4101E75D98980712F7CB3483318453DCB9249506C` |
+| `assets/images/wuhan-hot-dry-noodles-illustration.webp` | 原过早首卡 | `46337A7D4C1B70D83098A8A333D414948FE034888C04F9E90F8B9B62C985BF5C` |
+
+首页五张轮播图由项目作者提供，均为 AI 创作示意。`assets/images/carousel/` 保存按原比例缩放的 480、720 和 960 像素宽 WebP 派生图，导游页的江景背景同为 AI 创作。
+
+寻景页的五张景点图由项目作者提供，均为 AI 创作示意。页面使用 `assets/images/scenery/` 下的响应式 WebP 和 JPEG 兼容图。
+
+过早页使用热干面、三鲜豆皮、油饼包烧麦三张由项目作者提供的 ChatGPT 创作图。统一为 4:3，提供 480、720、960 像素宽 WebP 和 720 像素宽 JPEG 回退。热干面、三鲜豆皮的食记另收录上表中的实景照片与摄影署名。
+
+拾忆页的六张 AI 创作示意使用响应式 AVIF、WebP 和 JPEG 回退。桥梁模型根据图稿与结构资料程序化绘制，不能用作工程图。
+
+放映厅默认选中项目作者提供的 MiniMax AI 生成影像《江城入夜》。网页文件为 `assets/media/wuhan-city-night.mp4`，H.264、1280×720、30 fps、16 秒、无音轨。封面为原片 5.8 秒的亮灯画面。按需播放，切换影片后需主动点击播放。无脚本时可用原生控件和影片链接。
+
+真实影像为 Liuxingy 的《武昌与汉阳 武珞路、黄鹤楼、长江大桥与龟山电视塔延时摄影》，[Wikimedia Commons 作品页](https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%98%8C%E4%B8%8E%E6%B1%89%E9%98%B3_%E6%AD%A6%E7%8F%9E%E8%B7%AF%E3%80%81%E9%BB%84%E9%B9%A4%E6%A5%BC%E3%80%81%E9%95%BF%E6%B1%9F%E5%A4%A7%E6%A1%A5%E4%B8%8E%E9%BE%9F%E5%B1%B1%E7%94%B5%E8%A7%86%E5%A1%94%E5%BB%B6%E6%97%B6%E6%91%84%E5%BD%B1.webm)，许可为 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
+
+| 文件 | 规格 | SHA-256 |
+| --- | --- | --- |
+| `assets/media/wuhan-timelapse-480p.webm` | Commons 480p VP9，854×480，约 6.98 秒，无音轨 | `C420C660725C423D843A6F0611AC25E942A6CEE19D5266D431EA973154FF2186` |
+| `assets/media/wuhan-timelapse-480p.mp4` | 由上述 WebM 转码的 H.264 兼容源，无音轨 | `6D2C11FBA2F28AFFEC54CD6E22F6115FF4FA2CA5E5DC3C236991EC474C540732` |
+| `assets/media/wuhan-timelapse-frame.jpg` | 从真实视频 3 秒处取得的封面帧 | `FFD4DA2D8190DC18D6D975B13896B966C829E876EEEBB8CECC297F45CDEDBD14` |
+
+`rivers.svg`、`shaomai.svg`、`seal.svg`、`paper.svg` 及 `assets/illustrations/` 中的两江地图、桥桁架、市井生活、问询亭和纸船为本项目原创 SVG 或其派生图。地图为示意图，非比例、非导航地图，未使用精确坐标。
+
+## 首页「现场照片」与过早页的派生图
+
+| 派生文件 | 母图及作者 | 修改 | 对应许可 |
+| --- | --- | --- | --- |
+| `assets/images/notes/tower.webp` | `assets/images/tower.jpg`，Gary Todd | 等比缩至 640 × 960，转 WebP、去元数据，页面按版式裁切 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `assets/images/notes/doupi.webp` | `assets/images/doupi.jpeg`，ZhengZhou | 转为 960 × 720 WebP、去元数据，页面按版式裁切 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `assets/images/notes/street.webp` | `assets/images/street.jpg`，螺钉 | 转为 960 × 720 WebP、去元数据，页面按版式裁切 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+以上母图的 Commons 作品页见上方摄影资源表。豆皮派生图同时用于首页和过早页。
