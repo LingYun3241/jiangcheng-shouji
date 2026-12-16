@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/editorial.css">
   <link rel="stylesheet" href="css/showcase.css">
+  <link rel="stylesheet" href="css/review-home.css">
   <script defer src="js/motion.js"></script>
   <script defer src="js/paper-texture.js"></script>
   <script defer src="js/time-of-day.js"></script>
@@ -175,11 +176,11 @@
           <article class="chapter ticket-card" data-ticket-card>
             <a href="scenery.html" data-ticket-link>
               <figure>
-                <picture>
-                  <source type="image/avif" srcset="assets/images/notes/tower.avif">
-                  <img src="assets/images/notes/tower.webp" width="640" height="960" alt="蓝天下的黄鹤楼和重重飞檐" loading="lazy" decoding="async">
-                </picture>
-                <figcaption>武昌 · 蛇山　摄影 / Gary Todd</figcaption>
+                <img src="assets/images/scenery/yellow-crane-tower-960w.webp"
+                  srcset="assets/images/scenery/yellow-crane-tower-720w.webp 720w, assets/images/scenery/yellow-crane-tower-960w.webp 960w"
+                  sizes="(max-width: 700px) 92vw, (min-width: 1650px) 470px, 29vw"
+                  width="960" height="649" alt="林木间的黄鹤楼，身后是江面与对岸的天际线" loading="lazy" decoding="async">
+                <figcaption>武昌 · 蛇山　<span>树梢上的楼，江对岸的城</span></figcaption>
               </figure>
               <div class="chapter-copy">
                 <span class="chapter-name">01 / 寻景</span>
@@ -192,15 +193,12 @@
           <article class="chapter ticket-card" data-ticket-card>
             <a href="food.html#recipe-doupi" data-ticket-link>
               <figure>
-                <picture>
-                  <source type="image/avif" srcset="assets/images/notes/doupi.avif">
-                  <img class="doupi-print" src="assets/images/notes/doupi.webp" width="960" height="720" alt="切成小方块的武汉豆皮与两碗米酒" loading="lazy" decoding="async">
-                </picture>
-                <figcaption>武汉 · 早餐桌　摄影 / ZhengZhou</figcaption>
+                <img src="assets/images/notes/doupi-stall.webp" width="864" height="648" alt="早点摊上刚起锅的三鲜豆皮，焦脆的蛋皮裹着糯米和香菇丁" loading="lazy" decoding="async">
+                <figcaption>武汉 · 早点摊　<span>一铲下去，满锅焦香</span></figcaption>
               </figure>
               <div class="chapter-copy">
                 <span class="chapter-name">02 / 过早</span>
-                <h3>一份豆皮，一碗米酒</h3>
+                <h3>三鲜豆皮，趁热吃</h3>
                 <p>铲子贴着锅底划几下，金黄的豆皮就切成了方块。趁外皮还脆，先来一口。</p>
                 <span class="ticket-enter">翻看豆皮食记 →</span>
               </div>
@@ -210,15 +208,15 @@
             <a href="culture.html#street-life" data-ticket-link>
               <figure>
                 <picture>
-                  <source type="image/avif" srcset="assets/images/notes/jianghan-facade.avif">
-                  <img class="street-print" src="assets/images/notes/jianghan-facade.webp" width="960" height="689" alt="绿荫间的上海银行汉口分行旧址，拱门上方排列着长窗与石柱" loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="assets/images/culture/street-720w.avif">
+                  <img src="assets/images/culture/street-720w.webp" width="720" height="540" alt="汉口老街的红砖转角楼和树荫下延伸的街巷" loading="lazy" decoding="async">
                 </picture>
-                <figcaption>汉口 · 江汉路　摄影 / Saigyouji-Noriko</figcaption>
+                <figcaption>汉口 · 老街印象　<span>老楼窗前，树影斑驳</span></figcaption>
               </figure>
               <div class="chapter-copy">
                 <span class="chapter-name">03 / 拾忆</span>
                 <h3>在江汉路抬一次头</h3>
-                <p>在上海银行汉口分行旧址的拱门前抬头，石柱、窗格和檐线把这条街的旧模样留了下来。</p>
+                <p>走到江汉路，先别急着看橱窗。抬头沿着一排老楼的檐线，找找藏在树影里的拱窗。</p>
                 <span class="ticket-enter">读街巷故事 →</span>
               </div>
             </a>
@@ -228,7 +226,7 @@
           <div class="reading-index">
             <p class="kicker"><span class="red-dash"></span>沿江索引 / <span lang="en">RIVER GUIDE</span></p>
             <h2 id="next-stop">下一站，去哪儿？</h2>
-            <p>先认清两江，再选一段沿岸走。想把几站串起来，可以编排自己的一日路线。</p>
+            <p>点开沿江的四个编号，挑几处喜欢的地方，串成一日行程。</p>
             <nav class="river-spatial-nav" aria-label="沿江景点">
               <a href="scenery.html#place-tower" data-river="yangtze" data-river-stop="tower"><span aria-hidden="true">01</span>黄鹤楼</a>
               <a href="scenery.html#place-yangtze-bridge" data-river="yangtze" data-river-stop="bridge"><span aria-hidden="true">02</span>长江大桥</a>
@@ -246,27 +244,30 @@
             </div>
           </div>
           <figure class="cover-atlas">
-            <div class="atlas-plate" aria-hidden="true">
+            <div class="atlas-plate">
               <img src="assets/illustrations/rivers-legible.svg" width="800" height="500" alt="" loading="lazy">
-              <span class="atlas-pin" data-atlas-pin="tower">01</span>
-              <span class="atlas-pin" data-atlas-pin="bridge">02</span>
-              <span class="atlas-pin" data-atlas-pin="bund">03</span>
-              <span class="atlas-pin" data-atlas-pin="confluence">04</span>
+              <a class="atlas-pin" data-atlas-pin="tower" href="scenery.html#place-tower" aria-label="01 黄鹤楼">01</a>
+              <a class="atlas-pin" data-atlas-pin="bridge" href="scenery.html#place-yangtze-bridge" aria-label="02 长江大桥">02</a>
+              <a class="atlas-pin" data-atlas-pin="bund" href="scenery.html#place-hankou-bund" aria-label="03 汉口江滩">03</a>
+              <a class="atlas-pin" data-atlas-pin="confluence" href="culture.html#rivers" aria-label="04 两江交汇">04</a>
             </div>
-            <figcaption><span>两江三镇 · 示意图，非导航地图</span><span lang="en">WUHAN / 01</span></figcaption>
+            <figcaption>
+              <span>两江三镇 · 示意图，非导航地图</span>
+              <span lang="en">WUHAN / 01</span>
+              <details class="river-preview" data-model-opt-in>
+                <summary>看一眼立体江景</summary>
+                <div class="river-scene" data-river-scene data-pointer-parallax="true" aria-hidden="true">
+                  <img class="scene-map" src="assets/illustrations/rivers-legible.svg" width="800" height="500" alt="" loading="lazy">
+                  <span class="scene-light"></span>
+                  <span class="scene-ripple"></span>
+                  <canvas class="steam-canvas scene-mist" data-mist aria-hidden="true" hidden></canvas>
+                  <img class="scene-boat" src="assets/illustrations/paper-boat.svg" width="96" height="64" alt="" loading="lazy">
+                  <div class="model-slot river-model" data-model-slot="river" data-model-src="js/scene-river.js"></div>
+                </div>
+                <p class="river-preview-note">未能显示立体江景，可继续查看上面的两江示意图。</p>
+              </details>
+            </figcaption>
           </figure>
-          <details class="river-preview" data-model-opt-in>
-            <summary>看一眼立体江景</summary>
-            <div class="river-scene" data-river-scene data-pointer-parallax="true" aria-hidden="true">
-              <img class="scene-map" src="assets/illustrations/rivers-legible.svg" width="800" height="500" alt="" loading="lazy">
-              <span class="scene-light"></span>
-              <span class="scene-ripple"></span>
-              <canvas class="steam-canvas scene-mist" data-mist aria-hidden="true" hidden></canvas>
-              <img class="scene-boat" src="assets/illustrations/paper-boat.svg" width="96" height="64" alt="" loading="lazy">
-              <div class="model-slot river-model" data-model-slot="river" data-model-src="js/scene-river.js"></div>
-            </div>
-            <p class="river-preview-note">未能显示立体江景，可继续查看上面的两江示意图。</p>
-          </details>
         </section>
       </div>
     </section>
