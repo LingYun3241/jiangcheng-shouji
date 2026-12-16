@@ -127,7 +127,7 @@
       marker.dataset.id = id;
       marker.textContent = String(index + 1).padStart(2, "0");
       marker.title = name;
-      marker.setAttribute("aria-label", `第 ${index + 1} 站：${name}`);
+      marker.setAttribute("aria-label", `第 ${marker.textContent} 站：${name}`);
       marker.setAttribute("aria-pressed", String(id === selected));
       marker.addEventListener("click", () => {
         inspect(id);
