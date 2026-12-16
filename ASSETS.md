@@ -25,6 +25,8 @@
 | `tower.jpg` | 黄鹤楼 | Gary Todd | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Yellow_Crane_Tower%2C_Wuhan_(10160289433).jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `lake.jpg` | 武汉东湖景区 | Fxqf | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wuhan_East_Lake_01.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `bund.jpg` | 汉口江滩 | Chen Huang | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%E6%B1%89%E5%8F%A3%E6%B1%9F%E6%BB%A9_-_Hankou_River_Beach_Park_-_2016.04_-_panoramio.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `bridge-rail.webp` | 武汉长江大桥的下层铁路与钢桁架 | Bighandking | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wuhan_Yangtze_River_Bridge_-_the_railway_level.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `jianghan-facade.webp` | 江汉路上海银行汉口分行旧址 | Saigyouji-Noriko | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:20240519-上海银行汉口分行旧址-正面.png) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `street.jpg` | 江汉路步行街 | 螺钉 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%E6%B1%9F%E6%B1%89%E8%B7%AF%E6%AD%A5%E8%A1%8C%E8%A1%97.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `noodles.jpg` | 热干面实景近照 | Syouziiye | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hot_dry_noodles.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `doupi.jpeg` | 豆皮与米酒 | ZhengZhou | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Doupi_breakfast_in_Wuhan.jpeg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
@@ -46,7 +48,7 @@
 
 过早页使用热干面、三鲜豆皮、油饼包烧麦三张由项目作者提供的 ChatGPT 创作图。统一为 4:3，提供 480、720、960 像素宽 WebP 和 720 像素宽 JPEG 回退。热干面、三鲜豆皮的食记另收录上表中的实景照片与摄影署名。
 
-拾忆页的六张 AI 创作示意使用响应式 AVIF、WebP 和 JPEG 回退。桥梁模型根据图稿与结构资料程序化绘制，不能用作工程图。
+拾忆页卷首、早餐和轮渡为 AI 创作示意，使用响应式 AVIF、WebP 和 JPEG 回退。桥梁铁路层、江汉路、汉口江滩为上表纪实照片。旧版夕照大桥、街巷、江岸的三张插画留档。桥梁模型根据图稿与结构资料程序化绘制，不能用作工程图。
 
 放映厅默认选中项目作者提供的 MiniMax AI 生成影像《江城入夜》。网页文件为 `assets/media/wuhan-city-night.mp4`，H.264、1280×720、30 fps、16 秒、无音轨。封面为原片 5.8 秒的亮灯画面。按需播放，切换影片后需主动点击播放。无脚本时可用原生控件和影片链接。
 
@@ -60,12 +62,16 @@
 
 `rivers.svg`、`shaomai.svg`、`seal.svg`、`paper.svg` 及 `assets/illustrations/` 中的两江地图、桥桁架、市井生活、问询亭和纸船为本项目原创 SVG 或其派生图。地图为示意图，非比例、非导航地图，未使用精确坐标。导游页的 `assets/illustrations/rivers-atlas.svg` 从 `rivers-legible.svg` 派生，仅调整地名和罗盘的标注位置，停靠点示意锚保持不变。
 
-## 首页「现场照片」与过早页的派生图
+## 纪实照片的页面派生图
 
 | 派生文件 | 母图及作者 | 修改 | 对应许可 |
 | --- | --- | --- | --- |
 | `assets/images/notes/tower.webp` | `assets/images/tower.jpg`，Gary Todd | 等比缩至 640 × 960，转 WebP、去元数据，页面按版式裁切 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `assets/images/notes/doupi.webp` | `assets/images/doupi.jpeg`，ZhengZhou | 转为 960 × 720 WebP、去元数据，页面按版式裁切 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `assets/images/notes/doupi.webp` | `assets/images/doupi.jpeg`，ZhengZhou | 转为 960 × 720 WebP、去元数据，首页按版式裁切并略降饱和度、微调对比度 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `assets/images/notes/street.webp` | `assets/images/street.jpg`，螺钉 | 转为 960 × 720 WebP、去元数据，页面按版式裁切 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `assets/images/notes/jianghan-facade.webp` | 上方上海银行汉口分行旧址原图，Saigyouji-Noriko | 从 Commons 960 像素宽版本裁切上下边缘，转为 960 × 689 WebP、去元数据 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `assets/images/culture/bridge-rail.webp` | 上方武汉长江大桥铁路层原图，Bighandking | 转为 800 × 600 WebP、去元数据，页面依版式裁切 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `assets/images/notes/bund-day.webp` | `assets/images/bund.jpg`，Chen Huang | 等比缩至 900 × 675，转 WebP、去元数据 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `assets/images/food/hand-mixed-noodles.webp` | `assets/images/noodles.jpg`，Syouziiye | 取面条近景，缩至 760 × 574，转 WebP、去元数据 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-以上母图的 Commons 作品页见上方摄影资源表。豆皮派生图同时用于首页和过早页。
+以上母图的 Commons 作品页见上方摄影资源表。豆皮派生图同时用于首页和过早页。首页三图、拾忆的铁路层、江汉路和汉口江滩照片另附同版式 AVIF，不改变相应署名与许可。

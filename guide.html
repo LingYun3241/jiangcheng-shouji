@@ -43,14 +43,13 @@
           <div class="guide-intro">
             <p class="kicker">CITY GUIDE / 随身问路笺</p>
             <h1>江城小导游</h1>
-            <p class="intro">想登楼望江，还是沿湖慢走？</p>
-            <p class="guide-features"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7zM12 1v2m0 18v2M1 12h2m18 0h2"/></svg><a href="#daybook">排路线</a> · <a href="#notebook-title">查手记</a> · <a href="#guide-chat">问导游</a> · <a href="guide.html?prototype=3d">立体问询亭</a></p>
+            <p class="guide-features"><svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7zM12 1v2m0 18v2M1 12h2m18 0h2"/></svg><a href="#daybook">排路线</a> · <a href="#notebook-title">查手记</a> · <a href="#guide-chat">问导游</a> · <a href="guide.html?prototype=3d#guide-kiosk">立体问询亭</a></p>
           </div>
           <figure id="guide-kiosk" class="guide-kiosk" data-state="idle">
             <img src="assets/illustrations/dock-kiosk.svg" alt="江畔码头的旅行问询亭与纸船" width="640" height="360">
             <span id="guide-kiosk-lamp" class="guide-kiosk-lamp" aria-hidden="true"></span>
             <div class="model-slot kiosk-model" data-model-slot="kiosk" data-model-src="js/model-kiosk.js" data-model-prototype><span class="kiosk-sign" aria-hidden="true">江城旅行问询</span></div>
-            <figcaption class="visually-hidden">江城旅行问询 · 码头微缩场景，背景为 AI 创作示意</figcaption>
+            <figcaption class="visually-hidden">江城旅行问询 · 码头微缩场景</figcaption>
           </figure>
         </div>
       </header>
@@ -72,6 +71,7 @@
             <div class="daybook-actions"><button class="button secondary" type="button" data-day-copy>复制路线</button><a class="button secondary" data-day-download download="江城一日手记.txt">下载 TXT</a></div>
             <p class="daybook-status" data-day-status role="status"></p>
             <textarea data-day-export aria-label="可手动复制的路线" readonly hidden></textarea>
+            <div data-day-note-desk></div>
           </div>
           <figure class="daybook-figure">
             <header class="daybook-maphead"><div><span class="daybook-overline">01 / RIVER ATLAS</span><h3>两江行旅图</h3></div><span class="daybook-seal" aria-hidden="true">江<br>城</span></header>

@@ -1,7 +1,13 @@
-.guide-hero .guide-intro { padding-block: .9rem; }
-.guide-hero .guide-intro h1 { font-size: clamp(2.5rem,4.1vw,3.45rem); }
-.guide-hero .guide-features { margin-top: .55rem; flex-wrap: wrap; }
-.guide-hero .guide-kiosk { width: min(29%, 20rem); }
+.guide-hero { border-bottom: 1px solid var(--line); }
+.guide-hero .wrap { min-height: 7rem; }
+.guide-hero .guide-intro { padding-block: .75rem .8rem; }
+.guide-hero .guide-intro h1 { font-size: clamp(1.6rem, 2.6vw, 2.05rem); margin-block: .16rem .25rem; }
+.guide-hero .guide-features { margin-top: .22rem; gap: .15rem .55rem; flex-wrap: wrap; font-size: .86rem; }
+.guide-hero .guide-features .guide-icon { width: 1.3rem; height: 1.3rem; }
+.guide-hero .guide-river { object-position: center 44%; opacity: .63; filter: saturate(.6); }
+.guide-hero .guide-kiosk { width: min(19%, 11rem); filter: saturate(.52); }
+.guide-hero .guide-kiosk:has([data-model-enabled]) { width: min(32%, 21rem); filter: none; }
+
 
 .daybook { padding-block: clamp(1.3rem,3vw,2.4rem); }
 .daybook > header { margin-bottom: .85rem; }
@@ -64,7 +70,12 @@
 @media (max-width:880px) {
   .daybook-grid { grid-template-columns:minmax(0,1fr); grid-template-areas:"index" "map"; }
 }
-@media (max-width:760px) { .guide-hero .guide-kiosk { width:min(100%,20rem); } }
+@media (max-width:760px) {
+  .guide-hero .wrap { min-height: 0; }
+  .guide-hero .guide-river { height: 100%; opacity: .22; }
+  .guide-hero .guide-kiosk:not(:has([data-model-enabled])) { display: none; }
+  .guide-hero .guide-kiosk:has([data-model-enabled]) { width: min(100%, 17rem); }
+}
 @media (max-width:460px) { .daybook-map button { width:1.58rem; height:1.58rem; font-size:.76rem; } }
 /* 紧凑版心：放映/课堂窗口里也能同时扫读地图、路线与导出。 */
 .daybook { padding-block:clamp(1.05rem,2vw,1.65rem); }
@@ -74,6 +85,10 @@
 .daybook-maphead h3, .daybook-panelhead h3 { font-size:clamp(1.35rem,1.9vw,1.86rem); }
 .daybook-annotation { padding:.52rem 0 .28rem; }
 .daybook-annotation strong { color:#fff1d3; }
+.daybook-controls [data-day-note-desk] .daybook-annotation { margin-top: 1.25rem; padding: .8rem .95rem; border: solid #d1c1a4; border-width: 1px 0; background: #eee6d4; }
+.daybook-controls [data-day-note-desk] .daybook-annotation-meta { color: #873e30; }
+.daybook-controls [data-day-note-desk] .daybook-annotation strong { color:#193a33; }
+.daybook-controls [data-day-note-desk] [data-day-note-copy] { color:#3d382d; }
 .daybook-annotation [data-day-note-copy] { min-height:0; }
 .daybook-controls li { min-height:3.04rem; }
 .daybook-total { display:flex; align-items:baseline; column-gap:.55rem; flex-wrap:wrap; margin:.65rem 0 .45rem; }

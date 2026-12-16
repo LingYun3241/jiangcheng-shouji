@@ -175,7 +175,10 @@
           <article class="chapter ticket-card" data-ticket-card>
             <a href="scenery.html" data-ticket-link>
               <figure>
-                <img src="assets/images/notes/tower.webp" width="640" height="960" alt="蓝天下的黄鹤楼和重重飞檐" loading="lazy" decoding="async">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/notes/tower.avif">
+                  <img src="assets/images/notes/tower.webp" width="640" height="960" alt="蓝天下的黄鹤楼和重重飞檐" loading="lazy" decoding="async">
+                </picture>
                 <figcaption>武昌 · 蛇山　摄影 / Gary Todd</figcaption>
               </figure>
               <div class="chapter-copy">
@@ -189,7 +192,10 @@
           <article class="chapter ticket-card" data-ticket-card>
             <a href="food.html#recipe-doupi" data-ticket-link>
               <figure>
-                <img src="assets/images/notes/doupi.webp" width="960" height="720" alt="切成小方块的武汉豆皮与两碗米酒" loading="lazy" decoding="async">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/notes/doupi.avif">
+                  <img class="doupi-print" src="assets/images/notes/doupi.webp" width="960" height="720" alt="切成小方块的武汉豆皮与两碗米酒" loading="lazy" decoding="async">
+                </picture>
                 <figcaption>武汉 · 早餐桌　摄影 / ZhengZhou</figcaption>
               </figure>
               <div class="chapter-copy">
@@ -203,55 +209,64 @@
           <article class="chapter ticket-card" data-ticket-card>
             <a href="culture.html#street-life" data-ticket-link>
               <figure>
-                <img src="assets/images/notes/street.webp" width="960" height="720" alt="江汉路两旁的店招、楼房和步行街上的行人" loading="lazy" decoding="async">
-                <figcaption>汉口 · 江汉路　摄影 / 螺钉</figcaption>
+                <picture>
+                  <source type="image/avif" srcset="assets/images/notes/jianghan-facade.avif">
+                  <img class="street-print" src="assets/images/notes/jianghan-facade.webp" width="960" height="689" alt="绿荫间的上海银行汉口分行旧址，拱门上方排列着长窗与石柱" loading="lazy" decoding="async">
+                </picture>
+                <figcaption>汉口 · 江汉路　摄影 / Saigyouji-Noriko</figcaption>
               </figure>
               <div class="chapter-copy">
                 <span class="chapter-name">03 / 拾忆</span>
                 <h3>在江汉路抬一次头</h3>
-                <p>一楼的店招常换。越过招牌往上看，老楼的窗框和檐线还在原处。</p>
+                <p>在上海银行汉口分行旧址的拱门前抬头，石柱、窗格和檐线把这条街的旧模样留了下来。</p>
                 <span class="ticket-enter">读街巷故事 →</span>
               </div>
             </a>
           </article>
         </div>
         <section class="reading-map" aria-labelledby="next-stop">
-          <figure class="cover-atlas" data-pointer-parallax="true">
-            <div class="river-scene" data-river-scene aria-hidden="true">
-              <img class="scene-map" src="assets/illustrations/rivers-legible.svg" width="800" height="500" alt="">
+          <div class="reading-index">
+            <p class="kicker"><span class="red-dash"></span>沿江索引 / <span lang="en">RIVER GUIDE</span></p>
+            <h2 id="next-stop">下一站，去哪儿？</h2>
+            <p>先认清两江，再选一段沿岸走。想把几站串起来，可以编排自己的一日路线。</p>
+            <nav class="river-spatial-nav" aria-label="沿江景点">
+              <a href="scenery.html#place-tower" data-river="yangtze" data-river-stop="tower"><span aria-hidden="true">01</span>黄鹤楼</a>
+              <a href="scenery.html#place-yangtze-bridge" data-river="yangtze" data-river-stop="bridge"><span aria-hidden="true">02</span>长江大桥</a>
+              <a href="scenery.html#place-hankou-bund" data-river="yangtze" data-river-stop="bund"><span aria-hidden="true">03</span>汉口江滩</a>
+              <a href="culture.html#rivers" data-river="han" data-river-stop="confluence"><span aria-hidden="true">04</span>两江交汇</a>
+            </nav>
+            <div class="reading-links">
+              <a class="button primary route-planner" href="guide.html#daybook">编排我的一日路线 <span aria-hidden="true">→</span></a>
+              <nav aria-label="更多游览方式">
+                <a class="route-stop" href="culture.html#rivers" data-scroll-chapter="rivers">认识两江三镇</a>
+                <a class="route-stop" href="scenery.html#place-east-lake" data-scroll-chapter="scenery">去东湖骑行</a>
+                <a class="route-stop" href="food.html#bowl-view" data-scroll-chapter="food">拌一碗热干面</a>
+                <a class="route-stop" href="culture.html#archive" data-scroll-chapter="culture">进放映厅看夜景</a>
+              </nav>
+            </div>
+          </div>
+          <figure class="cover-atlas">
+            <div class="atlas-plate" aria-hidden="true">
+              <img src="assets/illustrations/rivers-legible.svg" width="800" height="500" alt="" loading="lazy">
+              <span class="atlas-pin" data-atlas-pin="tower">01</span>
+              <span class="atlas-pin" data-atlas-pin="bridge">02</span>
+              <span class="atlas-pin" data-atlas-pin="bund">03</span>
+              <span class="atlas-pin" data-atlas-pin="confluence">04</span>
+            </div>
+            <figcaption><span>两江三镇 · 示意图，非导航地图</span><span lang="en">WUHAN / 01</span></figcaption>
+          </figure>
+          <details class="river-preview" data-model-opt-in>
+            <summary>看一眼立体江景</summary>
+            <div class="river-scene" data-river-scene data-pointer-parallax="true" aria-hidden="true">
+              <img class="scene-map" src="assets/illustrations/rivers-legible.svg" width="800" height="500" alt="" loading="lazy">
               <span class="scene-light"></span>
               <span class="scene-ripple"></span>
               <canvas class="steam-canvas scene-mist" data-mist aria-hidden="true" hidden></canvas>
-              <img class="scene-boat" src="assets/illustrations/paper-boat.svg" width="96" height="64" alt="">
+              <img class="scene-boat" src="assets/illustrations/paper-boat.svg" width="96" height="64" alt="" loading="lazy">
               <div class="model-slot river-model" data-model-slot="river" data-model-src="js/scene-river.js"></div>
             </div>
-            <figcaption><span>长江、汉江与纸船</span><span lang="en">WUHAN / 01</span></figcaption>
-          </figure>
-          <div>
-            <p class="kicker"><span class="red-dash"></span>沿江索引 / <span lang="en">RIVER GUIDE</span></p>
-            <h2 id="next-stop">下一站，去哪儿？</h2>
-            <nav class="river-spatial-nav" aria-label="沿江景点">
-              <a href="scenery.html#place-tower" data-river="yangtze" data-river-stop="tower">黄鹤楼</a>
-              <a href="scenery.html#place-yangtze-bridge" data-river="yangtze" data-river-stop="bridge">长江大桥</a>
-              <a href="scenery.html#place-hankou-bund" data-river="yangtze" data-river-stop="bund">汉口江滩</a>
-              <a href="culture.html#rivers" data-river="han" data-river-stop="confluence">两江交汇</a>
-            </nav>
-          </div>
-          <div class="reading-links">
-            <a class="route-stop" href="guide.html#daybook"><span class="chapter-stamp" aria-hidden="true">行</span><span>编排我的武汉一日路线</span></a>
-            <a class="route-stop" href="culture.html#rivers" data-scroll-chapter="rivers">
-              <span class="chapter-stamp" aria-hidden="true">江</span><span>看地图，认一认两江三镇</span>
-            </a>
-            <a class="route-stop" href="scenery.html#place-east-lake" data-scroll-chapter="scenery">
-              <span class="chapter-stamp" aria-hidden="true">景</span><span>离开江岸，去东湖骑行</span>
-            </a>
-            <a class="route-stop" href="food.html#bowl-view" data-scroll-chapter="food">
-              <span class="chapter-stamp" aria-hidden="true">早</span><span>动手拌一碗热干面</span>
-            </a>
-            <a class="route-stop" href="culture.html#archive" data-scroll-chapter="culture">
-              <span class="chapter-stamp" aria-hidden="true">映</span><span>在放映厅看两岸华灯初上</span>
-            </a>
-          </div>
+            <p class="river-preview-note">未能显示立体江景，可继续查看上面的两江示意图。</p>
+          </details>
         </section>
       </div>
     </section>

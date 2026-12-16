@@ -73,7 +73,7 @@ function pageReport(relativePath) {
     styles,
     scripts,
     deferredScripts,
-    prototype3d: /data-model-prototype/.test(html),
+    prototype3d: /data-model-(?:prototype|opt-in)/.test(html),
     assets,
     missing
   };
@@ -126,19 +126,19 @@ const representativeVisit = unique([
   "culture.html",
   ...["index", "culture"].flatMap(page => {
     const report = pages[page] || pageReport(`${page}.html`);
-    return [...report.styles, ...report.scripts, ...report.deferredScripts].filter(file => !report.missing.includes(file));
+    return [...report.styles, ...report.scripts, ...(report.prototype3d ? [] : report.deferredScripts)]
+      .filter(file => !report.missing.includes(file));
   }),
   ...carouselFiles("1536.avif"),
   "assets/fonts/jiangcheng-display.woff",
   "assets/illustrations/rivers-legible.svg",
-  "assets/illustrations/paper-boat.svg",
   "assets/images/paper.svg",
   "assets/images/seal.svg",
-  ...["tower", "doupi", "street"].map(name => `assets/images/notes/${name}.webp`),
+  ...["tower", "doupi", "jianghan-facade", "street", "bund-day"].map(name => `assets/images/notes/${name}.avif`),
   "assets/illustrations/river-street-life.svg",
   "assets/images/culture/panorama-1600w.avif",
-  "assets/images/culture/bridge-1280w.avif",
-  ...["breakfast", "ferry", "street", "riverfront"].map(name => `assets/images/culture/${name}-720w.avif`),
+  "assets/images/culture/bridge-rail.avif",
+  ...["breakfast", "ferry"].map(name => `assets/images/culture/${name}-720w.avif`),
   "assets/media/wuhan-city-night.mp4",
   "assets/media/wuhan-city-night-poster.webp"
 ]).map(file => ({ file, bytes: size(file) }));

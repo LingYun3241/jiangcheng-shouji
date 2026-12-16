@@ -41,6 +41,26 @@
         <p class="intro">从蛇山的飞檐到汉口的街角，选一个地方慢慢看。</p>
       </header>
 
+      <div class="scenery-lookup">
+        <form id="scenery-filters" class="filter-bar" role="search" aria-label="筛选武汉景点" hidden>
+          <div class="search-field"><label for="search" class="visually-hidden">搜索景点</label><span class="search-input"><svg class="search-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="search" type="search" placeholder="搜景点、骑行或老街"></span></div>
+          <div data-category-field><label for="category">景点类别</label><select id="category"><option value="">全部类别</option><option>古迹建筑</option><option>自然风光</option><option>城市街巷</option></select></div>
+          <div class="category-segments" data-category-segments role="radiogroup" aria-label="景点类别" hidden>
+            <button type="button" role="radio" data-category-option="" aria-checked="true" tabindex="0">全部</button>
+            <button type="button" role="radio" data-category-option="古迹建筑" aria-checked="false" tabindex="-1">古迹建筑</button>
+            <button type="button" role="radio" data-category-option="自然风光" aria-checked="false" tabindex="-1">自然风光</button>
+            <button type="button" role="radio" data-category-option="城市街巷" aria-checked="false" tabindex="-1">城市街巷</button>
+          </div>
+          <button class="button secondary" type="reset">重置</button>
+        </form>
+        <p id="result-count" class="result-count" aria-live="polite">共 5 处景点</p>
+        <details class="place-index" hidden>
+          <summary>查看分类索引</summary>
+          <div class="fact-chart" data-fact-chart hidden></div>
+        </details>
+        <a class="quiet-link" href="guide.html#walks">挑一条步行路线 →</a>
+      </div>
+
       <section class="scenery-map" data-scenery-map aria-labelledby="scenery-map-title">
         <div class="scenery-map-head visually-hidden">
           <div>
@@ -102,26 +122,6 @@
         </div>
       </section>
 
-      <div class="scenery-lookup">
-        <form id="scenery-filters" class="filter-bar" role="search" aria-label="筛选武汉景点" hidden>
-          <div class="search-field"><label for="search" class="visually-hidden">搜索景点</label><span class="search-input"><svg class="search-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="search" type="search" placeholder="搜景点、骑行或老街"></span></div>
-          <div data-category-field><label for="category">景点类别</label><select id="category"><option value="">全部类别</option><option>古迹建筑</option><option>自然风光</option><option>城市街巷</option></select></div>
-          <div class="category-segments" data-category-segments role="radiogroup" aria-label="景点类别" hidden>
-            <button type="button" role="radio" data-category-option="" aria-checked="true" tabindex="0">全部</button>
-            <button type="button" role="radio" data-category-option="古迹建筑" aria-checked="false" tabindex="-1">古迹建筑</button>
-            <button type="button" role="radio" data-category-option="自然风光" aria-checked="false" tabindex="-1">自然风光</button>
-            <button type="button" role="radio" data-category-option="城市街巷" aria-checked="false" tabindex="-1">城市街巷</button>
-          </div>
-          <button class="button secondary" type="reset">重置</button>
-        </form>
-        <p id="result-count" class="result-count" aria-live="polite">共 5 处景点</p>
-        <details class="place-index" hidden>
-          <summary>查看分类索引</summary>
-          <div class="fact-chart" data-fact-chart hidden></div>
-        </details>
-        <a class="quiet-link" href="guide.html#walks">挑一条步行路线 →</a>
-      </div>
-
       <div id="places" class="places" data-layout="featured-grid">
         <article class="place place-featured" id="place-tower" data-category="古迹建筑" data-keywords="登高 地标 古楼 园林" data-aliases="Yellow Crane Tower|tower">
           <figure class="place-media">
@@ -139,8 +139,11 @@
             <ul class="place-tags" aria-label="黄鹤楼关键词"><li>登高</li><li>古楼</li><li>地标</li></ul>
             <a class="daybook-entry quiet-link" href="guide.html?stop=tower#daybook">排进一日路线 →</a>
             <figure class="model-plate">
-              <div class="model-slot model-study" data-model-slot="tower" data-model-src="js/model-tower.js"></div>
-              <figcaption>黄鹤楼 · 立体图鉴<span>拖动或方向键旋转，Home 复位</span></figcaption>
+              <div class="tower-view">
+                <img src="assets/images/notes/tower.webp" width="640" height="960" alt="从下方看黄鹤楼重叠的飞檐" loading="lazy" decoding="async">
+                <div class="model-slot model-study" data-model-slot="tower" data-model-src="js/model-tower.js"></div>
+              </div>
+              <figcaption><span class="tower-live">黄鹤楼 · 立体图鉴</span><span class="tower-live">拖动或方向键旋转，Home 复位</span><span class="tower-print">黄鹤楼 · 飞檐近景</span><span class="tower-print">摄影 / Gary Todd</span></figcaption>
             </figure>
             <details><summary>翻阅游览笔记<span class="visually-hidden"> 黄鹤楼</span></summary>
               <div class="details-content"><dl><dt>推荐看点</dt><dd>登楼看不同楼层的视角，在户外回望飞檐。</dd><dt>游览方式</dt><dd>步行登楼，预留时间看楼内展陈。</dd><dt>搭配游览</dt><dd><a href="culture.html#bridge">武汉长江大桥 · 建桥往事</a></dd></dl></div>

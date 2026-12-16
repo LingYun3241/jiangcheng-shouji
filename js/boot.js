@@ -37,9 +37,6 @@ document.documentElement.classList.remove("no-js");
     if (!slot) return;
     const prototype = slot.hasAttribute("data-model-prototype");
     if (prototype && new URLSearchParams(location.search).get("prototype") !== "3d") return;
-    slot.hidden = false;
-    slot.dataset.modelEnabled = "";
-
     function load() {
       const modelSource = new URL(slot.dataset.modelSrc, document.baseURI);
       for (const src of ["js/model-host.js", "js/model-gl.js" + modelSource.search, modelSource.href]) {
@@ -51,10 +48,20 @@ document.documentElement.classList.remove("no-js");
       }
     }
 
-    const start = () => window.JiangchengMotion.observeOnce(slot, load);
-    if (slot.dataset.modelSlot === "river" && document.readyState !== "complete") {
-      window.addEventListener("load", start, { once: true });
-    } else start();
+    const start = () => {
+      if (slot.hasAttribute("data-model-enabled")) return;
+      slot.hidden = false;
+      slot.dataset.modelEnabled = "";
+      window.JiangchengMotion.observeOnce(slot, load);
+    };
+    const preview = slot.closest("details[data-model-opt-in]");
+    if (!preview) {
+      start();
+      return;
+    }
+    const startOnOpen = () => { if (preview.open) start(); };
+    preview.addEventListener("toggle", startOnOpen);
+    startOnOpen();
   }
 
   document.addEventListener("DOMContentLoaded", observe, { once: true });

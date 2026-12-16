@@ -43,10 +43,16 @@ test("预算脚本输出逐页首屏 JS、轮播资源、媒体和发布包体�
   assert.ok(visit.includes("assets/fonts/jiangcheng-display.woff"));
   assert.ok(report.pages.login.assets.includes("assets/fonts/jiangcheng-display.woff"));
   assert.ok(report.pages.index.assets.includes("assets/images/showcase/wuhan-breakfast-1536.avif"));
-  for (const photo of ["tower", "doupi", "street"]) {
-    const file = `assets/images/notes/${photo}.webp`;
+  for (const photo of ["tower", "doupi", "jianghan-facade"]) {
+    const file = `assets/images/notes/${photo}.avif`;
     assert.ok(visit.includes(file) && report.pages.index.assets.includes(file), file);
   }
+  for (const photo of ["culture/bridge-rail", "notes/street", "notes/bund-day"]) {
+    const file = `assets/images/${photo}.avif`;
+    assert.ok(visit.includes(file) && report.pages.culture.assets.includes(file), file);
+  }
+  assert.ok(!visit.includes("js/scene-river.js"), "立体江景由读者主动展开，不属于默认访问");
+  assert.ok(report.pages.index.deferredScripts.includes("js/scene-river.js"));
   assert.ok(report.pages.culture.assets.includes("assets/media/wuhan-timelapse-frame.jpg"));
   assert.equal(report.failures.length, 0);
 });

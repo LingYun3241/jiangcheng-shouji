@@ -538,14 +538,21 @@ test("滚动叙事状态把进度限制在有效范围并提供二维镜头", ()
   assert.equal(end.cameraScale, 0.86);
 });
 
-test("首页包含长卷、票根卡、事实条、印章和二维纸船", () => {
+test("首页包含长卷、票根卡、事实条、四个地图标记和按需立体江景", () => {
   const html = read("index.html");
   assert.match(html, /class="[^"]*river-route[^"]*"/);
   for (const chapter of ["rivers", "scenery", "food", "culture"]) {
     assert.match(html, new RegExp(`data-scroll-chapter="${chapter}"`));
   }
   assert.equal((html.match(/class="chapter ticket-card"/g) ?? []).length, 3);
-  assert.equal((html.match(/class="chapter-stamp"/g) ?? []).length, 5);
+  const targets = [...html.matchAll(/data-river-stop="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(targets.length, 4);
+  assert.equal(new Set(targets).size, 4);
+  assert.deepEqual([...html.matchAll(/data-atlas-pin="([^"]+)"/g)].map(match => match[1]), targets);
+  const preview = html.match(/<details class="river-preview" data-model-opt-in>[\s\S]*?<\/details>/)?.[0] ?? "";
+  assert.match(preview, /<summary>看一眼立体江景<\/summary>/);
+  assert.match(preview, /data-model-slot="river"/);
+  assert.match(preview, /data-pointer-parallax="true"/);
   assert.match(html, /data-fact-count="5"/);
   assert.match(html, /data-fact-count="3"/);
   assert.match(html, /class="scene-boat"/);

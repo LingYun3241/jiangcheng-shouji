@@ -269,30 +269,81 @@
 .home-index .route-facts div { gap: .35rem; }
 .home-index .route-facts dt { color: var(--exhibit-secondary); letter-spacing: .16em; }
 .home-index .route-facts dd { color: var(--exhibit-gold); font-size: clamp(1.3rem, 2vw, 1.85rem); }
-.showcase-home .reading-map { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.home-index .doupi-print { filter: saturate(.86) contrast(1.035); }
+.home-index .street-print { object-position: center 35%; }
+.showcase-home .reading-map {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 4.5rem);
+  row-gap: 1.3rem;
+  grid-template-areas: "atlas index" "preview preview";
+}
+.reading-index { grid-area: index; min-width: 0; }
+.reading-index > p:not(.kicker) { color: var(--ink-2); max-width: 29em; margin-top: .45rem; }
 .cover-atlas {
-  position: relative;
+  grid-area: atlas;
   min-width: 0;
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-rows: clamp(13rem, 29vw, 22rem) auto;
+  padding: clamp(.5rem, 1.2vw, .9rem) clamp(.5rem, 1.2vw, .9rem) 0;
   border: 1px solid var(--line);
   background: var(--paper-2);
-  overflow: hidden;
 }
-.cover-atlas .river-scene { position: relative; }
-.cover-atlas .river-model[data-webgl="ready"]::after { opacity: .22; }
-.cover-atlas .scene-map { inset: 0; width: 100%; height: 100%; opacity: .78; object-fit: contain; }
+.atlas-plate { position: relative; overflow: hidden; }
+.atlas-plate img { display: block; width: 100%; height: auto; }
+.atlas-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(1.2rem, 2.6vw, 1.9rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  font: 700 clamp(.6rem, 1.1vw, .8rem)/1 Georgia, serif;
+  color: #fff8e4;
+  background: #81392f;
+  border: 1px solid #fff8e4;
+  border-radius: 50%;
+}
+.atlas-pin[data-atlas-pin="tower"] { left: 66.5%; top: 60%; }
+.atlas-pin[data-atlas-pin="bridge"] { left: 50.5%; top: 64.4%; }
+.atlas-pin[data-atlas-pin="bund"] { left: 61%; top: 31%; }
+.atlas-pin[data-atlas-pin="confluence"] { left: 56.25%; top: 55.4%; }
+.reading-map:has([data-river-stop="tower"]:is(:hover,:focus)) [data-atlas-pin="tower"],
+.reading-map:has([data-river-stop="bridge"]:is(:hover,:focus)) [data-atlas-pin="bridge"],
+.reading-map:has([data-river-stop="bund"]:is(:hover,:focus)) [data-atlas-pin="bund"],
+.reading-map:has([data-river-stop="confluence"]:is(:hover,:focus)) [data-atlas-pin="confluence"] {
+  z-index: 1;
+  background: #143f34;
+  box-shadow: 0 0 0 3px #143f34, 0 0 0 6px #f6e7c8;
+}
 .cover-atlas figcaption {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: .65rem;
-  padding: .65rem 1rem;
+  gap: .25rem .6rem;
+  padding: .65rem .05rem;
   color: var(--ink-2);
-  border-top: 1px solid var(--line);
-  font-size: .82rem;
-  letter-spacing: .055em;
+  font-size: .8rem;
 }
+.reading-index .river-spatial-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.2rem;
+  max-width: none;
+}
+.river-spatial-nav a span { color: var(--cinnabar); font: italic 700 .85rem Georgia, serif; margin-right: .45rem; }
+.reading-links .route-planner { gap: 1.2rem; margin-block: 1.05rem .35rem; }
+.reading-links nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
+.reading-links nav .route-stop {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .25rem;
+  font-size: .9rem;
+  padding: .52rem 0;
+}
+.river-preview { grid-area: preview; border-top: 1px solid var(--line); }
+.river-preview summary { padding-block: .65rem; color: var(--deep); font-size: .9rem; }
+.river-preview .river-scene { position: relative; height: clamp(13rem, 32vw, 22rem); }
+.river-preview .river-model[data-webgl="ready"]::after { opacity: .22; }
+.river-preview .scene-map { inset: 0; width: 100%; height: 100%; opacity: .85; object-fit: contain; }
+.river-preview-note { color: var(--ink-2); padding-block: .45rem; font-size: .85rem; }
+.river-preview:has([data-webgl="ready"]) .river-preview-note { display: none; }
 
 /* 登记处：渡口的暗色延伸整张画面，纸色仅留给通行证。 */
 .showcase-login { background: #102020; color: var(--exhibit-ivory); }
@@ -635,6 +686,23 @@
   box-shadow: none;
   border-color: var(--exhibit-rule);
 }
+.bridge-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.bridge-detail img { width: 100%; height: 100%; min-height: 14rem; aspect-ratio: 1.7; object-fit: cover; object-position: center 52%; }
+.bridge-detail figcaption {
+  display: grid;
+  align-content: center;
+  gap: .65rem;
+  margin: 0;
+  padding: clamp(.85rem, 3vw, 2.4rem);
+  text-align: start;
+}
+.bridge-detail figcaption strong { color: var(--exhibit-ivory); font: 700 clamp(1.6rem, 3.1vw, 2.75rem)/1.2 var(--serif); }
+.bridge-detail figcaption small { color: var(--exhibit-secondary); margin-top: .75rem; font-size: .8rem; }
+@media (max-width: 680px) { .bridge-detail { grid-template-columns: minmax(0, 1fr); } }
 .showcase-culture .archive-opening-watch { border-color: #dfc99bbd; background: #111e20dd; }
 .showcase-culture .archive-opening-watch:hover { background: #172e31; border-color: var(--exhibit-gold); }
 :root[data-tod-mode="dawn"] :is(.login-art,.archive-cover) img { filter: brightness(1.19) sepia(.11); }
@@ -659,7 +727,7 @@
   .showcase-home .carousel-slide[data-carousel-index="0"] img { object-position: right 50%; }
   .showcase-home .carousel-dots button { min-height: 2.65rem; }
   .showcase-home .carousel-controls { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .showcase-home .reading-map { grid-template-columns: minmax(0, 1fr); }
+  .showcase-home .reading-map { grid-template-columns: minmax(0, 1fr); grid-template-areas: "index" "atlas" "preview"; }
   .login-spread { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
   .login-art figcaption { inset-inline-end: .5rem; }
   .archive-english { display: none; }

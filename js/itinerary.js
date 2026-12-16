@@ -57,6 +57,19 @@
   const get = name => section.querySelector(`[data-day-${name}]`);
   const list = get("list"), markers = get("map"), select = section.querySelector("select");
   const status = get("status"), download = get("download"), manual = get("export");
+  const note = section.querySelector("#daybook-note");
+  const noteCaption = note.parentElement;
+  const desk = get("note-desk");
+  const wide = window.matchMedia("(min-width: 881px)");
+  function placeNote() {
+    const shortRead = wide.matches && !editing && stops.length > 0 && stops.length <= 4;
+    const target = shortRead ? desk : noteCaption;
+    if (note.parentElement !== target) {
+      if (shortRead) desk.append(note);
+      else noteCaption.insertBefore(note, noteCaption.querySelector(".daybook-map-caution"));
+    }
+  }
+  wide.addEventListener("change", placeNote);
   const key = "jiangcheng-daybook-v1";
   let stops = fromIds(presets[0]);
   let selected = "";
@@ -90,6 +103,7 @@
     get("mode").setAttribute("aria-pressed", String(value));
     get("mode").textContent = value ? "完成编辑" : "编辑路线";
     if (!value && storageOK) status.textContent = "";
+    placeNote();
   }
   get("mode").addEventListener("click", () => setEditing(!editing));
 
@@ -147,6 +161,7 @@
         <button type="button" data-remove aria-label="移除${name}">×</button></div></li>`;
     }).join("");
     plot();
+    placeNote();
     inspect(stops.some(stop => stop.id === selected) ? selected : stops[0]?.id);
     updateSummary();
   }
