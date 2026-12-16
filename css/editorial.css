@@ -215,17 +215,13 @@
   .carousel-stage { padding-bottom: .6rem; }
 }
 
-/* 三张底片：左边竖幅，右边两张横幅。 */
-.home-index { padding-block: var(--space); }
+/* 三张底片：桌面横向联幅。抵消全站锚点留白，翻开时不截入上一幕控件。 */
+.home-index { border-top: 0; padding-top: 0; scroll-margin-top: -1.5rem; }
 .home-index .route-near { opacity: .3; }
-.home-index .section-head { align-items: center; margin-bottom: .9rem; }
+.home-index .route-content { width: calc(100% - var(--exhibit-gutter) * 2); gap: 0; }
 .home-index h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); margin-top: .5rem; }
-.route-facts { gap: clamp(1.2rem, 3vw, 2.5rem); }
-.route-facts div { gap: .4rem; }
-.route-facts dd { font-size: 1.85rem; }
-.home-index .chapter-grid { grid-template-columns: 1fr 1.55fr; gap: 1.65rem var(--gap); }
+.home-index .chapter-grid { gap: clamp(1rem, 2vw, 2rem); }
 .home-index .ticket-card {
-  align-self: start;
   border: 0;
   box-shadow: none;
   padding: 0;
@@ -233,19 +229,17 @@
   transform: none;
 }
 .home-index .ticket-card::before, .home-index .ticket-card::after { content: none; }
-.home-index .chapter a { display: grid; gap: 1.2rem; align-items: center; }
-.home-index .chapter:first-child { grid-row: span 2; }
-.home-index .chapter:first-child img { aspect-ratio: 1.06; object-position: center 18%; }
-.home-index .chapter:not(:first-child) a { grid-template-columns: 1fr 1fr; }
-.home-index .chapter:not(:first-child) img { aspect-ratio: 4 / 3; }
-.home-index .chapter:last-child { padding-top: 1.65rem; border-top: 1px solid var(--line); }
+.home-index .chapter a { display: grid; height: 100%; grid-template-rows: auto 1fr; gap: 1.2rem; }
+.home-index .chapter figure { overflow: hidden; }
+.home-index .chapter img { aspect-ratio: 4 / 3; }
+.home-index .chapter:first-child img { object-position: center 10%; }
 .home-index .chapter figcaption { font-size: .78rem; }
-.home-index .chapter-copy { padding-top: 0; gap: .64rem; }
+.home-index .chapter-copy { grid-template-rows: auto auto 1fr auto; padding-top: 0; gap: .64rem; }
 .home-index .chapter h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); }
 .home-index .chapter p { color: var(--ink); text-wrap: pretty; }
 .home-index .ticket-enter { width: fit-content; border-bottom: 1px solid currentColor; font-size: .9rem; }
 .reading-map {
-  margin-top: 2.25rem;
+  margin-top: 3.75rem;
   padding-top: 2rem;
   border-top: 1px solid var(--line);
   display: grid;
@@ -278,26 +272,15 @@
 .route-stop:hover { color: var(--cinnabar); }
 .chapter-stamp { --stamp-ink: 1; --stamp-scale: 1; width: 2.5rem; height: 2.5rem; font-size: 1.15rem; }
 @media (max-width: 960px) {
-  .home-index .chapter-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; }
-  .home-index .chapter:first-child { grid-row: auto; }
-  .home-index .chapter:not(:first-child) a { grid-template-columns: 1fr; }
-  .home-index .chapter:not(:first-child) img { aspect-ratio: 1.06; }
-  .home-index .chapter:last-child { border: 0; padding: 0; }
-  .home-index .chapter-grid { align-items: stretch; }
-  .home-index .chapter { align-self: stretch; }
-  .home-index .chapter a { height: 100%; grid-template-rows: auto 1fr; align-items: stretch; }
-  .home-index .chapter-copy { grid-template-rows: auto auto 1fr auto; }
   .reading-map { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .home-index .chapter-grid { grid-template-columns: 1fr; gap: 2.25rem; }
-  .home-index .chapter:not(:first-child) img { aspect-ratio: 4 / 3; }
-  .home-index .section-head { margin-bottom: 0; align-items: end; }
+  .home-index .chapter:first-child img { aspect-ratio: 1.06; object-position: center 18%; }
   .home-index .section-head .kicker, .reading-map .kicker { font-size: .76rem; }
-  .route-facts dd { font-size: 1.35rem; }
   .river-spatial-nav { justify-content: space-between; gap: .55rem; max-width: 21rem; }
   .reading-links .route-stop { gap: .7rem; }
-  .reading-map { margin-top: 1rem; }
+  .reading-map { margin-top: 2.5rem; }
 }
 
 /* 六页共享墨色书眉，内容区域保留各自的纸本色调。 */

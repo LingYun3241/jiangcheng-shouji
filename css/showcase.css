@@ -9,6 +9,7 @@
 .showcase :is(.hero, .archive-opening) :focus-visible { outline-color: var(--exhibit-gold); }
 
 /* 卷首：同一轨道里的五幕风景，图像铺满，文字与控制独立。 */
+.showcase-home { --cover-ink: #0b1513; }
 .showcase-home .hero {
   --cover-height: clamp(37.5rem, calc(100svh - 6.6rem), 58rem);
   min-height: var(--cover-height);
@@ -139,7 +140,7 @@
   content: "";
   position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(90deg, #0b1513ed 0%, #0b1513c4 23%, #0b15137a 42%, #0b151318 63%, transparent 80%),
-              linear-gradient(0deg, #0b1513fc 0%, #0b1513b0 11%, transparent 31%),
+              linear-gradient(0deg, var(--cover-ink) 0%, #0b1513b0 11%, transparent 31%),
               linear-gradient(180deg, #08120e5c 0, transparent 19%);
   pointer-events: none;
 }
@@ -244,7 +245,30 @@
 .showcase-home .carousel-error .button { color: var(--exhibit-ivory); border-color: var(--exhibit-rule); }
 .showcase-home .carousel-error .button:hover { color: var(--exhibit-ink); background: var(--exhibit-ivory); }
 .no-js .showcase-home .hero-topic:not(:first-child) { display: none; }
-.showcase-home .home-index { padding-top: clamp(2rem, 5.2vw, 5rem); }
+
+/* 墨色从封面延至三张实拍的中部；照片跨过纸边，图注落在纸上。 */
+.home-index .section-head {
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  margin: 0;
+  padding-block: clamp(2rem, 3.2vw, 3.25rem) clamp(1.3rem, 2vw, 2rem);
+  color: var(--exhibit-ivory);
+  background: var(--cover-ink);
+}
+.home-index .section-head::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--exhibit-gutter)) max(-10rem, -9vw);
+  background: var(--cover-ink);
+  pointer-events: none;
+}
+.home-index .section-head h2 { color: inherit; }
+.home-index .route-facts { gap: clamp(1.1rem, 3.25vw, 3.5rem); }
+.home-index .route-facts div { gap: .35rem; }
+.home-index .route-facts dt { color: var(--exhibit-secondary); letter-spacing: .16em; }
+.home-index .route-facts dd { color: var(--exhibit-gold); font-size: clamp(1.3rem, 2vw, 1.85rem); }
 .showcase-home .reading-map { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
 .cover-atlas {
   position: relative;
@@ -630,7 +654,7 @@
   .showcase-home .hero .hero-inner { align-items: end; padding-block: 5rem 8.4rem; }
   .showcase-home .hero-copy h1 { font-size: clamp(2.9rem, 11vw, 5.4rem); }
   .showcase-home .hero-topics { margin-top: 1.25rem; }
-  .showcase-home .carousel-stage::after { background: linear-gradient(0deg, #0b1513fc 0, #0b1513dd 26%, #0b151390 67%, transparent 100%), linear-gradient(90deg,#0b151370,transparent 78%); }
+  .showcase-home .carousel-stage::after { background: linear-gradient(0deg, var(--cover-ink) 0, #0b1513dd 26%, #0b151390 67%, transparent 100%), linear-gradient(90deg,#0b151370,transparent 78%); }
   .showcase-home .carousel-photo img { object-position: center 43%; }
   .showcase-home .carousel-slide[data-carousel-index="0"] img { object-position: right 50%; }
   .showcase-home .carousel-dots button { min-height: 2.65rem; }
@@ -640,6 +664,12 @@
   .login-art figcaption { inset-inline-end: .5rem; }
   .archive-english { display: none; }
   .archive-cover img { height: clamp(16rem, 62vw, 30rem); aspect-ratio: auto; }
+}
+@media (max-width: 700px) {
+  .home-index .section-head::before { bottom: -35vw; }
+  .home-index .route-facts { gap: 1rem; }
+  .home-index .route-facts div { display: flex; align-items: baseline; }
+  .home-index .route-facts dd { font-size: 1rem; }
 }
 @media (max-width: 600px) {
   .showcase-home .cover-kicker { font-size: .66rem; gap: .45rem; letter-spacing: .14em; }
