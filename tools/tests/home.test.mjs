@@ -218,7 +218,7 @@ test("首页脚本顺序固定且引用实际存在的本地资源", () => {
 test("首页轮播使用无版本查询的本地资源，先读基础样式再读排版样式", () => {
   const html = read("index.html");
   const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(styles, ["css/site.css", "css/editorial.css", "css/showcase.css"]);
+  assert.deepEqual(styles, ["css/site.css", "css/editorial.css", "css/showcase.css", "css/review-home.css"]);
   assert.equal(html.split('src="js/carousel.js"').length - 1, 1);
 });
 

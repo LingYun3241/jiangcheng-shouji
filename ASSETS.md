@@ -48,7 +48,7 @@
 
 过早页使用热干面、三鲜豆皮、油饼包烧麦三张由项目作者提供的 ChatGPT 创作图。统一为 4:3，提供 480、720、960 像素宽 WebP 和 720 像素宽 JPEG 回退。热干面、三鲜豆皮的食记另收录上表中的实景照片与摄影署名。
 
-拾忆页卷首、早餐和轮渡为 AI 创作示意，使用响应式 AVIF、WebP 和 JPEG 回退。桥梁铁路层、江汉路、汉口江滩为上表纪实照片。旧版夕照大桥、街巷、江岸的三张插画留档。桥梁模型根据图稿与结构资料程序化绘制，不能用作工程图。
+拾忆页卷首、早餐和轮渡为 AI 创作示意，使用响应式 AVIF、WebP 和 JPEG 回退。桥梁铁路层、江汉路、汉口江滩为上表纪实照片。旧版夕照大桥、街巷、江岸的三张插画保留；街巷插画复用于首页。桥梁模型根据图稿与结构资料程序化绘制，不能用作工程图。
 
 放映厅默认选中项目作者提供的 MiniMax AI 生成影像《江城入夜》。网页文件为 `assets/media/wuhan-city-night.mp4`，H.264、1280×720、30 fps、16 秒、无音轨。封面为原片 5.8 秒的亮灯画面。按需播放，切换影片后需主动点击播放。无脚本时可用原生控件和影片链接。
 
@@ -74,7 +74,13 @@
 | `assets/images/notes/bund-day.webp` | `assets/images/bund.jpg`，Chen Huang | 等比缩至 900 × 675，转 WebP、去元数据 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | `assets/images/food/hand-mixed-noodles.webp` | `assets/images/noodles.jpg`，Syouziiye | 取面条近景，缩至 760 × 574，转 WebP、去元数据 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-以上母图的 Commons 作品页见上方摄影资源表。豆皮派生图同时用于首页和过早页。首页三图、拾忆的铁路层、江汉路和汉口江滩照片另附同版式 AVIF，不改变相应署名与许可。
+以上母图的 Commons 作品页见上方摄影资源表。豆皮纪实派生图保留在过早页。拾忆的铁路层、江汉路和汉口江滩照片另附同版式 AVIF，不改变相应署名与许可。
+
+### 首页三张底片
+
+- 黄鹤楼和城市远景：复用原有寻景页的 `assets/images/scenery/yellow-crane-tower-*.webp`，为武汉地标主题创作。
+- 豆皮与早点摊：`assets/images/notes/doupi-stall.webp`，由 OpenAI 图像生成制作；裁为 4:3 并压缩，无对应实拍店址。
+- 汉口老街：复用项目原有 `assets/images/culture/street-720w.avif` 及 WebP，为汉口风貌主题创作，不是江汉路纪实照。实际街景另见拾忆的摄影及 CC BY-SA 4.0 署名。
 
 ### 地方细节核对
 
