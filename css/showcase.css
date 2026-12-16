@@ -350,7 +350,7 @@
 .login-spread {
   --landing: #102020;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
   align-items: center;
   position: relative;
   isolation: isolate;
@@ -370,14 +370,14 @@
 .login-art picture {
   position: absolute;
   inset: 0 auto 0 calc(-1 * var(--exhibit-gutter));
-  width: min(77vw, 1320px);
-  mask-image: linear-gradient(90deg, #000 0 60%, #000a 75%, transparent 100%);
+  width: min(66vw, 1320px);
+  mask-image: linear-gradient(90deg, #000 0 57%, #000e 68%, #0008 82%, transparent 100%);
 }
 .login-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 58% 58%;
+  object-position: 58% 53%;
   filter: brightness(1.1) saturate(1.025);
 }
 .login-art picture::after {
@@ -390,20 +390,21 @@
 .login-art figcaption {
   position: absolute;
   z-index: 2;
-  inset: auto clamp(3rem, 8vw, 8rem) clamp(1.6rem, 5vw, 4.25rem) 0;
+  inset: auto clamp(3rem, 8vw, 8rem) clamp(2.9rem, 7vw, 6.8rem) 0;
   display: grid;
   gap: .35rem;
   padding-block: .9rem .2rem;
   border-top: 1px solid var(--exhibit-rule);
 }
-.login-art .kicker { color: var(--exhibit-gold); letter-spacing: .14em; }
+.login-art .kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .32rem .8rem; color: var(--exhibit-gold); }
+.login-dock-note { color: var(--exhibit-secondary); font-size: var(--field-caption); }
 .login-art-quote {
   color: var(--exhibit-ivory);
   font: 700 clamp(1.22rem, 2.18vw, 1.85rem)/1.25 var(--exhibit-display);
   letter-spacing: .055em;
 }
 .showcase-login .login-page {
-  width: min(100%, 30rem);
+  width: min(100%, 29rem);
   min-width: 0;
   position: relative;
   z-index: 2;
@@ -436,8 +437,8 @@
 .showcase-login .login-page .intro { color: var(--exhibit-secondary); font-size: .9rem; }
 .showcase-login .pass-ticket {
   --paper: #f1e7d1;
-  --paper-2: #fff9ed;
-  --paper-3: #f0e6cf;
+  --paper-2: #f6eedf;
+  --paper-3: #efe2cb;
   --light: var(--paper-2);
   --ink: #202824;
   --ink-2: #625843;
@@ -467,10 +468,10 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: .25rem .7rem;
   align-items: center;
-  padding: .75rem clamp(.8rem, 2vw, 1.35rem);
+  padding: .88rem clamp(.85rem, 2.2vw, 1.7rem);
   border: 0;
   border-bottom: 1px dashed var(--line);
-  background: var(--paper-3);
+  background: var(--paper-3) url("../assets/images/paper.svg");
   color: var(--ink);
 }
 .showcase-login .pass-cover .kicker {
@@ -479,9 +480,9 @@
   justify-content: space-between;
   color: var(--red);
 }
-.showcase-login .pass-cover .kicker span[lang] { color: var(--ink-2); font-size: .75em; }
+.demo-ticket-seal { padding: .1rem .42rem; border: 1px solid currentColor; color: var(--field-seal); font-size: .8rem; letter-spacing: .09em; font-variant-numeric: tabular-nums; }
 .showcase-login .pass-cover dl { grid-area: 2 / 1; gap: .2rem .55rem; font-size: .88rem; }
-.showcase-login .pass-cover dt { color: var(--ink-2); font-size: .8rem; }
+.showcase-login .pass-cover dt { color: var(--ink-2); font-size: var(--field-caption); }
 .showcase-login .pass-cover code { color: var(--deep); background: var(--light); }
 .showcase-login .pass-cover #fill-demo {
   grid-column: 2;
@@ -492,7 +493,7 @@
   border-color: var(--line);
   color: var(--green);
   background: var(--light);
-  font-size: .76rem;
+  font-size: var(--field-caption);
   padding: .4rem .6rem;
   text-align: center;
   white-space: normal;
@@ -501,7 +502,7 @@
   background: var(--green);
   color: var(--light);
 }
-.showcase-login .pass-form { padding: clamp(.95rem, 2vw, 1.35rem); background: var(--light); }
+.showcase-login .pass-form { padding: clamp(.95rem, 2.25vw, 1.7rem); background: var(--light); }
 .showcase-login .pass-form label { color: var(--deep); }
 .showcase-login .pass-form input { color: var(--ink); border-color: var(--line); background: var(--paper-2); }
 .showcase-login .pass-form input[aria-invalid="true"] { border-color: var(--red); }
@@ -514,7 +515,7 @@
   background: var(--light);
   border: 1px solid var(--line);
   border-top: 1px dashed var(--line);
-  font-size: .81rem;
+  font-size: var(--field-caption);
 }
 .showcase-login .pass-card.is-issued .session-state { display: none; }
 .showcase-login .pass-issue-header { grid-template-columns: minmax(0, 1fr) minmax(0, .52fr); }
@@ -762,7 +763,8 @@
   .login-art picture { width: calc(100% + var(--exhibit-gutter) * 2); mask-image: none; }
   .login-art img { object-position: center 57%; }
   .login-art figcaption { inset: auto 0 0; gap: .24rem; padding-block: .35rem .1rem; }
-  .login-art .kicker { font-size: .68rem; }
+  .login-art .kicker { font-size: .75rem; }
+  .login-dock-note { display: none; }
   .login-art-quote { font-size: 1.15rem; }
   .showcase-login .login-page { padding: .95rem 0 2rem; }
   .showcase-login .login-page .page-heading { margin-bottom: .85rem; }

@@ -285,6 +285,11 @@
 
 /* 六页共享墨色书眉，内容区域保留各自的纸本色调。 */
 :root {
+  --field-caption: .875rem;
+  --field-label: .8125rem;
+  --field-seal: #a63f35;
+  --field-control: 2.85rem;
+  --field-rule: var(--line);
   --exhibit-ink: #101916;
   --exhibit-ink-dark: #0b1411;
   --exhibit-ivory: #fcf0d9;
@@ -310,6 +315,31 @@
 @media (max-width: 800px) { :root { --exhibit-gutter: max(1.05rem, 4.5vw); } }
 
 .masthead :focus-visible { outline-color: var(--exhibit-gold); }
+
+/* 共用页签、纸边与控制尺寸；深浅展区继续使用各自的配色。 */
+h1 { font-family: var(--exhibit-display); font-weight: 700; }
+.page-heading h1, .guide-intro h1 { letter-spacing: .04em; }
+.kicker { font-size: var(--field-label); letter-spacing: .13em; }
+.button { min-height: var(--field-control); border-radius: 0; gap: .55em; }
+.button.secondary:not(.primary):hover:not(:disabled) { text-decoration: underline; text-underline-offset: .2em; }
+:is(.recipe,.place,.daybook-grid) { border-color: var(--field-rule); border-radius: 0; }
+:is(.place,.recipe-content,.guide-kiosk,.daybook-figure) figcaption,
+:is(.map-note,.place .metadata,.place-tags li,.guide-prompts header p,.question-scenario,.walk-note) {
+  font-size: var(--field-caption);
+}
+.map-rivers { paint-order: stroke; stroke: #294e44; stroke-width: 2.2px; }
+.map-districts { font-family: var(--sans); }
+.scenery-map .map-legend span, .scenery-map :is(.map-buttons,.map-links) span {
+  font: 700 .875rem var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.field-margin-note {
+  margin-top: .55rem;
+  color: var(--muted);
+  font-size: var(--field-caption);
+  line-height: 1.5;
+}
+
 
 .daybook-entry { display: inline-flex; width: fit-content; padding: .45rem .25rem; margin: .22rem .6rem; font-size: .88rem; }
 .recipe-content .daybook-entry { grid-column: 1/-1; margin-inline: .85rem; }

@@ -125,7 +125,7 @@
       leader.setAttribute("d", `M${x * 8} ${y * 5}L${left * 8} ${top * 5}`);
       leaders.append(leader);
       marker.dataset.id = id;
-      marker.textContent = index + 1;
+      marker.textContent = String(index + 1).padStart(2, "0");
       marker.title = name;
       marker.setAttribute("aria-label", `第 ${index + 1} 站：${name}`);
       marker.setAttribute("aria-pressed", String(id === selected));

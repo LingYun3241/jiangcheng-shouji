@@ -75,3 +75,8 @@
 | `assets/images/food/hand-mixed-noodles.webp` | `assets/images/noodles.jpg`，Syouziiye | 取面条近景，缩至 760 × 574，转 WebP、去元数据 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 以上母图的 Commons 作品页见上方摄影资源表。豆皮派生图同时用于首页和过早页。首页三图、拾忆的铁路层、江汉路和汉口江滩照片另附同版式 AVIF，不改变相应署名与许可。
+
+### 地方细节核对
+
+- 登录页的武汉关与中华路参考[湖北省文化和旅游厅的码头介绍](https://wlt.hubei.gov.cn/bmdt/ztzl/lszt/hszjbjc/xwbd_hs/202109/t20210927_3783772.shtml)，不提供实时班次，配图也不是对应航线的纪实照片。
+- 寻景页汉口江滩三级亲水平台参考[武汉市地质遗迹名录](https://www.wuhan.gov.cn/zwgk/tzgg/202411/P020241101594512985338.pdf#page=35)。
