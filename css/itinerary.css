@@ -36,6 +36,23 @@
 .daybook-map-caution { color:#dbc9a9; font-size:.73rem; margin:.3rem 0 0; }
 
 .daybook-controls { grid-area:index; min-width:0; padding:clamp(.85rem,2.2vw,1.9rem); }
+/* 夜间外壳仍用浅色纸本路线笺，交互也沿用纸面配色。 */
+:root[data-tod="night"] .daybook-controls {
+  color-scheme: light;
+  --ink: #302b25;
+  --green: #24483b;
+  --deep: #193a33;
+  --light: #faf5e9;
+  --soft-green: #eee6d4;
+  --muted: #60544a;
+  --red: #873e30;
+  color: var(--ink);
+}
+:root[data-tod="night"] .daybook-controls :is(input, select, textarea) {
+  background: #fffdf8;
+  border-color: #8c887a;
+  color: var(--ink);
+}
 .daybook-panelhead { padding-bottom:.65rem; border-bottom:1px solid #b9ac92; }
 .daybook-controls button:not(.button) { color:#24483b; border:1px solid #ae9f82; padding:.35rem .62rem; background:transparent; min-height:2.35rem; }
 .daybook-controls button:not(.button):hover:not(:disabled) { background:#ebe3d0; }
