@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/editorial.css">
   <link rel="stylesheet" href="css/showcase.css">
+  <link rel="stylesheet" href="css/review-culture.css">
   <script defer src="js/boot.js"></script>
   <script defer src="js/motion.js"></script>
   <script defer src="js/paper-texture.js"></script>
@@ -58,17 +59,17 @@
         </div>
       </header>
       <nav class="contents" aria-label="本页目录">
-        <a href="#rivers">01 两江三镇</a>
-        <a href="#bridge">02 桥梁记忆</a>
-        <a href="#street-life">03 市井烟火</a>
-        <a href="#archive">04 江城影像</a>
-        <a href="#sources">05 资料来源</a>
+        <a href="#rivers"><span>01</span> 两江三镇</a>
+        <a href="#bridge"><span>02</span> 桥梁记忆</a>
+        <a href="#street-life"><span>03</span> 市井烟火</a>
+        <a href="#archive"><span>04</span> 江城影像</a>
+        <a href="#sources"><span>05</span> 资料来源</a>
       </nav>
       <progress class="reading-progress" data-reading-progress max="1" value="0" aria-label="本页阅读进度">0%</progress>
       <section class="story river-folio" id="rivers">
         <div class="river-folio-copy"><p class="kicker">01 / 城市地理</p><h2>两江三镇</h2>
-          <p>汉江从西边汇入长江。武昌在长江南岸，汉口与汉阳在对岸，分别位于汉江北侧和南侧。两江既把三处城区分开，也把码头、商路与日常往来汇聚到同一片水面。<sup><a href="#source-geography" aria-label="资料 1">[1]</a></sup></p>
-          <p>三镇是读懂武汉的地理线索。沿江走一趟，从武昌蛇山望向汉阳龟山，再顺着江面向汉口望去，地图上的关系就有了轮廓。</p>
+          <p>汉江从西边汇入长江。站在武昌的蛇山上看，对岸汉江以北是汉口，以南是汉阳。<sup><a href="#source-geography" aria-label="资料 1">[1]</a></sup></p>
+          <p>顺着长江大桥望过去，桥的另一头就是汉阳的龟山。再往下游看，汉江口连着汉口的码头。</p>
         </div>
         <figure class="map-figure archive-map" data-map-figure>
           <div class="archive-map-rail"><span>地图 / 01</span><span lang="en">THE TWO RIVERS</span></div>
@@ -141,7 +142,7 @@
       </section>
       <section class="story bridge-story" id="bridge">
         <div><p class="kicker">02 / 交通记忆</p><h2>一座桥，接起南北</h2>
-          <p>京汉铁路与粤汉铁路曾在长江两岸相隔。武汉长江大桥选在武昌蛇山和汉阳龟山之间，上层走公路、下层通铁路，建成后衔接了两条铁路，形成贯通南北的京广铁路。<sup><a href="#source-bridge" aria-label="资料 2">[2]</a></sup></p>
+          <p>武汉长江大桥横跨蛇山与龟山，接通了隔江相望的京汉、粤汉两条铁路，京广铁路由此贯通。<sup><a href="#source-bridge" aria-label="资料 2">[2]</a></sup></p>
           <figure class="archive-photo bridge-detail">
             <picture>
               <source type="image/avif" srcset="assets/images/culture/bridge-rail.avif">
@@ -150,23 +151,29 @@
             <figcaption>
               <span class="kicker">桥身细部 / RAILWAY LEVEL</span>
               <strong>一座桥，两层路</strong>
-              <span>顺着钢桁架向桥内看，火车从公路桥面下方穿过长江。</span>
+              <span>上层是公路，下层是铁路。顺着一排钢桁架望去，火车正从桥腹里驶出来。</span>
               <small>武汉长江大桥 · 摄影 / Bighandking</small>
             </figcaption>
           </figure>
-          <ol class="timeline" data-bridge-timeline>
-            <li id="bridge-1955-start"><button class="timeline-node" type="button" data-timeline-node="1" aria-controls="bridge-exhibit truss-stage-1"><time datetime="1955-09-01">1955.09.01</time></button><span>武汉长江大桥开工。</span></li>
-            <li id="bridge-1957-closure"><button class="timeline-node" type="button" data-timeline-node="2" aria-controls="bridge-exhibit truss-stage-2"><time datetime="1957-07-01">1957.07.01</time></button><span>主桥合龙。<sup><a href="#source-hubei" aria-label="资料 3">[3]</a></sup></span></li>
-            <li id="bridge-1957-opening"><button class="timeline-node" type="button" data-timeline-node="3" aria-controls="bridge-exhibit truss-stage-3"><time datetime="1957-10-15">1957.10.15</time></button><span>正式通车，火车和汽车有了固定的过江通道。</span></li>
-          </ol>
-          <div id="bridge-exhibit">
-            <div class="model-slot model-study bridge-model" data-model-slot="culture-bridge" data-model-src="js/model-bridge.js" data-stage="1" data-progress="0"></div>
-            <p class="model-instructions">拖动或用方向键旋转 · Home 复位</p>
-            <p>武汉长江大桥 · 程序化示意，非工程图</p>
+          <div class="bridge-study">
+            <div class="bridge-history">
+              <h3>大桥建设年表</h3>
+              <ol class="timeline" data-bridge-timeline>
+                <li id="bridge-1955-start"><button class="timeline-node" type="button" data-timeline-node="1" aria-controls="bridge-exhibit truss-stage-1"><time datetime="1955-09-01">1955.09.01</time></button><span>武汉长江大桥开工。</span></li>
+                <li id="bridge-1957-closure"><button class="timeline-node" type="button" data-timeline-node="2" aria-controls="bridge-exhibit truss-stage-2"><time datetime="1957-07-01">1957.07.01</time></button><span>主桥合龙。<sup><a href="#source-hubei" aria-label="资料 3">[3]</a></sup></span></li>
+                <li id="bridge-1957-opening"><button class="timeline-node" type="button" data-timeline-node="3" aria-controls="bridge-exhibit truss-stage-3"><time datetime="1957-10-15">1957.10.15</time></button><span>正式通车，火车和汽车有了固定的过江通道。</span></li>
+              </ol>
+            </div>
+            <div id="bridge-exhibit">
+              <h3><span>交互体验</span> 大桥怎样合龙？</h3>
+              <div class="model-slot model-study bridge-model" data-model-slot="culture-bridge" data-model-src="js/model-bridge.js" data-stage="1" data-progress="0"></div>
+              <p class="model-instructions">拖动或用方向键旋转 · Home 复位</p>
+              <p>选取日期，查看建桥阶段。模型非工程图。</p>
+            </div>
           </div>
           <details class="culture-truss-details">
             <summary>钢桁架结构说明</summary>
-            <p>上弦托住公路桥面，下弦沿铁路通道展开。竖杆与斜杆连成三角形，两侧桁架由横梁连接。选择上方日期，查看从两岸向江心合龙的过程。<a href="#source-bridge">查阅大桥资料</a></p>
+            <p>上弦托住公路桥面，下弦沿铁路通道展开。竖杆与斜杆连成三角形，两侧桁架由横梁连接。选择年表上的日期，查看从两岸向江心合龙的过程。<a href="#source-bridge">查阅大桥资料</a></p>
             <figure class="bridge-truss" data-bridge-figure aria-labelledby="bridge-truss-caption">
             <svg viewBox="0 0 640 180" role="img" aria-label="程序化钢桁架搭建示意：两岸向中间合龙">
               <g id="truss-stage-1" data-truss-stage="1" tabindex="-1"><path d="M20 142V58h100v84M20 58l50 84 50-84M120 58l50 84 50-84"/></g>
@@ -182,8 +189,8 @@
       <section class="life life-aligned" id="street-life">
         <div class="life-copy">
           <p class="kicker">03 / 日常记录</p><h2>从早点摊到轮渡</h2>
-          <p>清早，街巷里有人拌面、有人等一块刚切好的<a href="food.html#recipe-doupi">豆皮</a>。对武汉人来说，过早既是出门前的一餐，也是认识一条街的方式。<sup><a href="#source-breakfast" aria-label="资料 4">[4]</a></sup></p>
-          <p>渡船在武汉关一带把汉口和武昌的滨江空间连起来。坐在船上看水面的距离，和走桥、坐地铁的感受不一样。在汉口上岸，<a href="guide.html#walks">从江边走回老街</a>，钟楼、轮渡和早点铺就串成了一条散步路线。<sup><a href="#source-ferry" aria-label="资料 5">[5]</a></sup></p>
+          <p>武汉人管吃早饭叫“过早”。清晨到街头吃碗热干面，再捎一块<a href="food.html#recipe-doupi">豆皮</a>。<sup><a href="#source-breakfast" aria-label="资料 4">[4]</a></sup></p>
+          <p>临近傍晚，从武昌中华路码头乘轮渡过江。到了汉口武汉关，<a href="guide.html#walks">沿着江边走回老街</a>。<sup><a href="#source-ferry" aria-label="资料 5">[5]</a></sup></p>
         </div>
         <div class="field-grid">
           <figure>
@@ -193,9 +200,9 @@
             <img src="assets/images/culture/breakfast.jpg" width="720" height="540" loading="lazy" alt="江畔早点铺里冒着热气的热干面">
           </picture>
             <figcaption>
-              <small>FIELD NOTES / 01</small>
-              <h3>清晨的烟火</h3>
-              <p>面刚出锅，趁热拌匀，早点摊前已经排起了队。</p>
+              <small>01 / 清晨 · 江畔早点摊</small>
+              <h3>趁热拌一碗</h3>
+              <p>筷子挑起面条，把碗底的芝麻酱翻上来。</p>
             </figcaption>
           </figure>
           <figure>
@@ -205,9 +212,9 @@
             <img src="assets/images/culture/ferry.jpg" width="720" height="540" loading="lazy" alt="夕阳下驶过长江的双层渡船">
           </picture>
             <figcaption>
-              <small>FIELD NOTES / 02</small>
-              <h3>江上的日常</h3>
-              <p>渡船离岸，隔着一道栏杆，两岸的楼影慢慢错开。</p>
+              <small>02 / 黄昏 · 长江轮渡</small>
+              <h3>听一声汽笛</h3>
+              <p>太阳快落山时，船尾拖出一道长长的金光。</p>
             </figcaption>
           </figure>
           <figure>
@@ -216,9 +223,9 @@
               <img src="assets/images/notes/street.webp" width="960" height="720" loading="lazy" decoding="async" alt="江汉路步行街，两侧招牌与楼房夹着街上的行人">
             </picture>
             <figcaption>
-              <small>FIELD NOTES / 03 · 摄影 / 螺钉</small>
-              <h3>街巷里的岁月</h3>
-              <p>招牌和人群在一楼来往，抬头还看得见老楼的屋檐。</p>
+              <small>03 / 江汉路步行街 · 摄影 / 螺钉</small>
+              <h3>街巷深处</h3>
+              <p>商铺招牌挨着招牌，抬头还能看见老楼的屋檐。</p>
             </figcaption>
           </figure>
           <figure>
@@ -227,9 +234,9 @@
               <img src="assets/images/notes/bund-day.webp" width="900" height="675" loading="lazy" decoding="async" alt="白天的汉口江滩，市民在开阔江岸放风筝">
             </picture>
             <figcaption>
-              <small>FIELD NOTES / 04 · 摄影 / Chen Huang</small>
-              <h3>江岸的记忆</h3>
-              <p>走出窄街，江滩忽然开阔；风筝顺着江风越飞越高。</p>
+              <small>04 / 汉口江滩 · 摄影 / Chen Huang</small>
+              <h3>江风正好</h3>
+              <p>走出窄街，江滩忽然开阔。放风筝的人顺着江岸排开，线一直牵到天上。</p>
             </figcaption>
           </figure>
         </div>
@@ -246,18 +253,23 @@
       </section>
       <section class="archive" id="archive" aria-labelledby="archive-title">
         <div class="section-head">
-          <div><p class="kicker">04 / CITY CINEMA · 江城放映厅</p><h2 id="archive-title">夜色里的两江</h2></div>
-          <p>先看一段想象中的武汉，再对照镜头里真实的江岸。</p>
+          <div><p class="kicker">04 / 江城放映厅</p><h2 id="archive-title">夜色里的两江</h2></div>
+          <p>从黄鹤楼的灯火看到长江两岸。一段是想象中的武汉，一段是镜头留下的夜色。</p>
         </div>
         <figure class="archive-film" data-media-player data-playing="false">
           <div class="film-picker" aria-label="选择影片" role="group">
-            <a href="assets/media/wuhan-city-night.mp4" data-film-src="assets/media/wuhan-city-night.mp4" data-poster="assets/media/wuhan-city-night-poster.webp" aria-current="true">《江城入夜》</a>
-            <a href="assets/media/wuhan-timelapse-480p.mp4" data-film-src="assets/media/wuhan-timelapse-480p.mp4" data-webm="assets/media/wuhan-timelapse-480p.webm" data-poster="assets/media/wuhan-timelapse-frame.jpg">《武昌与汉阳》 · 夜景延时</a>
+            <a href="assets/media/wuhan-city-night.mp4" data-film-src="assets/media/wuhan-city-night.mp4" data-poster="assets/media/wuhan-city-night-poster.webp" aria-current="true">《江城入夜》<small>城市短片 · 16 秒</small></a>
+            <a href="assets/media/wuhan-timelapse-480p.mp4" data-film-src="assets/media/wuhan-timelapse-480p.mp4" data-webm="assets/media/wuhan-timelapse-480p.webm" data-poster="assets/media/wuhan-timelapse-frame.jpg">《武昌与汉阳》<small>延时摄影 · 约 7 秒</small></a>
           </div>
-          <video controls playsinline preload="none" poster="assets/media/wuhan-city-night-poster.webp" aria-label="《江城入夜》">
-            <source src="assets/media/wuhan-city-night.mp4" type="video/mp4">
-            <a href="assets/media/wuhan-city-night.mp4">打开影像文件</a>
-          </video>
+          <div class="cinema-screen">
+            <video controls playsinline preload="none" poster="assets/media/wuhan-city-night-poster.webp" aria-label="《江城入夜》">
+              <source src="assets/media/wuhan-city-night.mp4" type="video/mp4">
+              <a href="assets/media/wuhan-city-night.mp4">打开影像文件</a>
+            </video>
+            <button type="button" class="film-start" data-player-start aria-label="播放当前影片" hidden>
+              <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 3L25 14 7 25Z" fill="currentColor"/></svg>
+            </button>
+          </div>
           <div class="archive-controls" data-player-controls hidden>
             <button type="button" data-player-play>播放</button>
             <input type="range" min="0" max="0" step="0.01" value="0" data-player-seek aria-label="播放进度">
@@ -266,9 +278,8 @@
             <button type="button" data-player-retry hidden>重试</button>
           </div>
           <p class="archive-status status-bar" data-player-status role="status" data-state="idle">影像未加载</p>
-          <span class="archive-stamp" data-archive-stamp aria-hidden="true">放映中</span>
           <figcaption>
-            <span data-film-info>1280×720 · 30 fps · 16 秒 · 无声影像</span>
+            <span data-film-info>《江城入夜》 · 1280×720 · 30 fps · 16 秒 · 无声影像</span>
             <span data-film-info hidden>摄影 / Liuxingy · CC BY-SA 4.0 · 854×480 · 约 6.98 秒 · 无声影像</span>
           </figcaption>
         </figure>
@@ -302,18 +313,18 @@
           <li>热干面 · Syouziiye。<a href="https://commons.wikimedia.org/wiki/File:Hot_dry_noodles.jpg">Wikimedia Commons 原图</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
           <li>豆皮与米酒 · ZhengZhou。<a href="https://commons.wikimedia.org/wiki/File:Doupi_breakfast_in_Wuhan.jpeg">Wikimedia Commons 原图</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         </ul>
-        <p>展示图保留各原作许可。除个别取景裁切外，首页豆皮照仅在页面微调色彩；拾忆章内街照及江滩照等比缩放，过早页另附热干面近景裁切。</p>
+        <p>展示图保留各原作许可。拾忆章内的街照及江滩照等比缩放，按版面裁切；过早页另附热干面近景裁切。</p>
         <p><a href="assets/images/bridge.jpg">从黄鹤楼看蛇山公园 · Yumeto 摄</a></p>
         </details>
         <details><summary>插画、图鉴与城市风光</summary>
-        <p>以下为项目原作者提供的 AI 创作示意。拾忆卷首与章内过早、渡轮两张展示图来自这组素材，按原比例派生 AVIF、WebP 与 JPEG。</p>
+        <p>拾忆卷首与「市井烟火」前两幅（江畔早点摊、长江轮渡）为 AI 插画；后两幅（江汉路步行街、汉口江滩）为署名纪实摄影，授权见上节。</p>
         <ul>
           <li>页首 · 武汉日落全景 · <a href="assets/images/culture/panorama.jpg">查看展示图</a></li>
           <li>旧版留档 · 大桥夕照 · <a href="assets/images/culture/bridge.jpg">查看展示图</a></li>
-          <li>展示版首页五幕与登录页渡轮由 OpenAI 图像生成制作；寻景图鉴和导游页的江景为项目原有 AI 创作示意。城市场景不能作为实地导航依据。</li>
-          <li>市井烟火 · 清晨的烟火 · <a href="assets/images/culture/breakfast.jpg">查看展示图</a></li>
-          <li>市井烟火 · 江上的日常 · <a href="assets/images/culture/ferry.jpg">查看展示图</a></li>
-          <li>旧版留档 · 街巷 · <a href="assets/images/culture/street.jpg">查看展示图</a></li>
+          <li>首页「三张底片」中的黄鹤楼、三鲜豆皮和汉口街巷为 AI 视觉演绎，并非实地拍摄。首页五幕与登录页渡轮由 OpenAI 图像生成制作；寻景图鉴和导游页的江景为项目原有 AI 创作示意。城市场景不能作为实地导航依据。</li>
+          <li>市井烟火 · 江畔早点摊 · <a href="assets/images/culture/breakfast.jpg">查看展示图</a></li>
+          <li>市井烟火 · 长江轮渡 · <a href="assets/images/culture/ferry.jpg">查看展示图</a></li>
+          <li>汉口街巷 · <a href="assets/images/culture/street.jpg">查看展示图</a></li>
           <li>旧版留档 · 江岸 · <a href="assets/images/culture/riverfront.jpg">查看展示图</a></li>
           <li>武汉长江大桥 AI 创作示意 · 项目负责人通过 ChatGPT 图像生成提供。<a href="assets/images/wuhan-yangtze-bridge-illustration.webp">查看本地文件</a></li>
           <li>武汉热干面 AI 创作示意 · 项目负责人通过 ChatGPT 图像生成提供。<a href="assets/images/wuhan-hot-dry-noodles-illustration.webp">查看本地文件</a></li>

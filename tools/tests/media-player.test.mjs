@@ -131,6 +131,24 @@ test("播放器完整初始化后才隐藏原生控件", () => {
   assert.equal(instance.enhanced, true);
 });
 
+test("封面播放入口复用播放器并移交键盘焦点，短片时长按秒取整", () => {
+  const { player } = loadPlayer();
+  const video = createVideo();
+  const ui = createUi();
+  const cover = { hidden: true, addEventListener(type, fn) { this[type] = fn; } };
+  ui.root.querySelector = selector => selector === "[data-player-start]" ? cover : null;
+  let focused = false;
+  ui.play.focus = () => { focused = true; };
+  player.create(video, ui);
+  assert.equal(cover.hidden, false);
+  cover.click();
+  assert.equal(focused, true);
+  assert.equal(video.playCalls, 1);
+  video.emit("loadedmetadata");
+  assert.equal(ui.duration.textContent, "0:07");
+  assert.equal(Number(ui.seek.max), 6.984);
+});
+
 test("播放器未收到真实媒体事件时保持未加载状态", () => {
   const { player } = loadPlayer();
   const video = createVideo();
