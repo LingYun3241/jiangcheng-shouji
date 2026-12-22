@@ -156,7 +156,8 @@
       root.style?.setProperty("--story-camera-scale", String(state.cameraScale));
       root.style?.setProperty("--story-parallax-far", `${state.parallaxFar}px`);
       root.style?.setProperty("--story-parallax-near", `${state.parallaxNear}px`);
-      const heroProgress = clamp(window.scrollY / Math.max(1, (hero?.offsetHeight || window.innerHeight) * .76));
+      const atlas = hero?.getBoundingClientRect?.();
+      const heroProgress = atlas ? clamp((window.innerHeight - atlas.top) / Math.max(1, window.innerHeight + atlas.height)) : state.progress;
       scene.setScrollProgress(Math.max(state.progress, .72 * heroProgress), userInput, heroProgress);
     }
 

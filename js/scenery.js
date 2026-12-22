@@ -28,9 +28,12 @@
 
   function createFlip(motion) {
     let handle = null;
+    let active = [];
     return function animate(firstRects, visibleElements) {
-      if (!motion || motion.reduced() || firstRects.size === 0) return;
       handle?.dispose();
+      for (const element of active) element.style.transform = "";
+      active = [];
+      if (!motion || motion.reduced() || firstRects.size === 0) return;
       const moves = visibleElements
         .filter(element => firstRects.has(element))
         .map(element => {
@@ -40,6 +43,7 @@
         })
         .filter(move => move.x !== 0 || move.y !== 0);
       if (moves.length === 0) return;
+      active = moves.map(move => move.element);
       let elapsed = 0;
       const duration = 220;
       handle = motion.raf("scenery-flip", delta => {
@@ -52,13 +56,14 @@
         if (progress < 1) return;
         for (const move of moves) move.element.style.transform = "";
         handle.dispose();
+        active = [];
         handle = null;
       });
     };
   }
 
   function animateElement(element, keyframes, options) {
-    if (typeof element.animate !== "function") return null;
+    if (window.JiangchengMotion?.reduced() || typeof element.animate !== "function") return null;
     return element.animate(keyframes, options);
   }
 
@@ -89,6 +94,7 @@
 
     let pending;
     setExpanded(details.open);
+    details.addEventListener("toggle", () => setExpanded(details.open));
     summary.addEventListener("click", event => {
       if (motion?.reduced() || typeof content.animate !== "function") return;
       event.preventDefault();
@@ -115,7 +121,8 @@
     if (!container || typeof document.createElement !== "function") return;
     const list = document.createElement("div");
     list.className = "fact-chart-list";
-    list.setAttribute("role", "list");
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", "按类别查看全部景点");
     for (const category of [...new Set(places.map(place => place.category))]) {
       const matchingPlaces = places.filter(place => place.category === category);
       const count = matchingPlaces.length;
@@ -125,7 +132,6 @@
       item.className = "fact-chart-item";
       item.dataset.factCategory = category;
       item.dataset.factCount = String(count);
-      item.setAttribute("aria-label", `${category}，共 ${count} 处景点：${titles.join("、")}`);
       const label = document.createElement("span");
       label.className = "fact-chart-value";
       label.textContent = `${category} · ${count}`;
@@ -149,6 +155,7 @@
     const places = [...document.querySelectorAll(".place")].map(indexPlace);
     if (!filters || !search || !category || !count || !empty || places.length === 0) return null;
 
+    filters.hidden = false;
     const motion = window.JiangchengMotion;
     const map = window.JiangchengSceneryMap?.controller;
     const tower = document.querySelector('[data-model-slot="tower"]');
@@ -160,7 +167,6 @@
       for (const segment of segments) {
         const selected = segment.dataset.categoryOption === category.value;
         segment.setAttribute("aria-checked", String(selected));
-        segment.setAttribute("aria-pressed", String(selected));
         segment.tabIndex = selected ? 0 : -1;
       }
     }
@@ -299,12 +305,31 @@
     }
 
     for (const place of places) initializeDetails(place, motion);
+    const index = document.querySelector(".place-index");
+    if (index) index.hidden = false;
     initializeFactChart(document.querySelector("[data-fact-chart]"), places, selectedCategory => {
+      search.value = "";
+      if (index) index.open = false;
       category.value = selectedCategory;
       updatePlaces();
+      segments.find(item => item.dataset.categoryOption === selectedCategory)?.focus();
     });
 
+    function openLinkedPlace() {
+      const linked = places.find(place => "#" + place.element.id === window.location.hash);
+      if (!linked) return;
+      if (linked.element.hidden) {
+        search.value = "";
+        category.value = "";
+        updatePlaces();
+      }
+      linked.element.querySelector("details").open = true;
+      linked.element.scrollIntoView({ block: "start" });
+    }
+
     updatePlaces();
+    openLinkedPlace();
+    window.addEventListener("hashchange", openLinkedPlace);
     return { updatePlaces };
   }
 

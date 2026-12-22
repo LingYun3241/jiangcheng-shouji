@@ -43,14 +43,15 @@
 
     function updateProgress() {
       const current = Number.isFinite(video.currentTime) ? video.currentTime : 0;
-      ui.current.textContent = formatTime(current);
+      const time = formatTime(video.ended ? Math.round(current) : current);
+      ui.current.textContent = time;
       ui.seek.value = String(current);
-      ui.seek.setAttribute("aria-valuetext", formatTime(current));
+      ui.seek.setAttribute("aria-valuetext", time);
     }
 
     function updateDuration() {
       const duration = Number.isFinite(video.duration) ? video.duration : 0;
-      ui.duration.textContent = duration ? formatTime(duration) : "–:––";
+      ui.duration.textContent = duration ? formatTime(Math.round(duration)) : "–:––";
       ui.seek.max = String(duration);
       updateProgress();
     }
@@ -279,6 +280,14 @@
         event.preventDefault();
         chooseFilm(link, index, films);
       }));
+      const start = ui.root.querySelector?.("[data-player-start]");
+      if (start) {
+        start.hidden = false;
+        start.addEventListener("click", () => {
+          ui.play.focus({ preventScroll: true });
+          togglePlay();
+        });
+      }
       ui.play.addEventListener("click", togglePlay);
       ui.seek.addEventListener("input", seek);
       ui.fullscreen.addEventListener("click", fullscreen);

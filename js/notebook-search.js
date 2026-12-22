@@ -15,6 +15,17 @@
     source: "资料"
   };
 
+  form.hidden = false;
+  const examples = document.querySelector(".notebook-examples");
+  if (examples) examples.hidden = false;
+  for (const button of document.querySelectorAll(".notebook-term")) {
+    button.addEventListener("click", () => {
+      input.value = button.textContent;
+      render();
+      input.focus();
+    });
+  }
+
   function normalize(value) {
     return value.toLocaleLowerCase("zh-CN").trim().replace(/\s+/g, " ");
   }
@@ -26,6 +37,7 @@
       entry.title,
       entry.summary,
       entry.kind,
+      kindLabels[entry.kind],
       ...(entry.keywords || []),
       ...(entry.aliases || [])
     ].join(" "));
@@ -46,6 +58,7 @@
 
   function render() {
     const query = normalize(input.value);
+    status.hidden = !query;
     if (!query) {
       results.replaceChildren();
       status.textContent = "站内检索，不是 AI 回答。输入关键词查找站内内容。";
@@ -56,11 +69,11 @@
     results.replaceChildren(...found.map(createResult));
     const count = found.length;
     if (count === 0) {
-      status.textContent = "没有找到站内手记。站内检索，不是 AI 回答；可尝试黄鹤楼、东湖、大桥、过早或趸船。";
+      status.textContent = "没有找到站内手记。换个短词试试，例如「大桥」或「东湖」。";
       status.dataset.state = "empty";
       return;
     }
-    status.textContent = `站内检索，不是 AI 回答。找到 ${count} 条站内内容。`;
+    status.textContent = `找到 ${count} 条。站内检索，不是 AI 回答。`;
     status.dataset.state = "ready";
   }
 

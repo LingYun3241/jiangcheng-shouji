@@ -6,7 +6,7 @@
 
   const tau = Math.PI * 2;
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-  const noodleColors = [0xf3ba61, 0xe9a24b, 0xf1bf70, 0xd8953e, 0xeeb05a, 0xe7a64c];
+  const noodleColors = [0xe7b772, 0xd3a360, 0xf5cb87, 0xc69352, 0xe6b16a, 0xf0c17d];
 
   function circle(radius, height, angle) {
     return [Math.cos(angle) * radius, height, Math.sin(angle) * radius];
@@ -54,51 +54,55 @@
     const controls = Array.from({ length: count }, (_, point) => {
       const t = point / (count - 1);
       const angle = start + t * span + .14 * Math.sin(t * tau * 1.35 + phase);
-      const curl = .126 * Math.sin(t * tau * 1.4 + phase) + .057 * Math.sin(t * tau * 2.65 - start);
-      const radius = (outer ? .893 + .055 * Math.sin(phase * 1.8) : inner ? .49 : .73) - .19 * t + curl;
+      const curl = .154 * Math.sin(t * tau * (1.09 + .23 * Math.sin(phase)) + phase)
+        + (.043 + .019 * Math.cos(start)) * Math.sin(t * tau * 2.5 - start);
+      const radius = (outer ? .861 + .053 * Math.sin(phase * 1.8) : inner ? .49 : .72) - .17 * t + curl;
       const x = Math.cos(angle) * radius + Math.cos(start) * offset;
       const z = Math.sin(angle) * radius + Math.sin(start) * offset;
       const distance = Math.hypot(x, z);
       const buryEnds = .045 * Math.abs(2 * t - 1) ** 6;
-      const y = .755 + .265 * (1 - distance ** 2) + (outer ? .025 : inner ? .078 : .047)
-        + .035 * Math.sin(t * tau * 1.7 - phase) + .019 * Math.sin(t * tau * 2.8 + start) - buryEnds;
+      const y = .731 + .245 * (1 - distance ** 2) + (outer ? .035 : inner ? .105 : .066)
+        + .031 * Math.cos(start) * Math.sin(t * Math.PI)
+        + .039 * Math.sin(t * tau * 1.7 - phase) + .022 * Math.sin(t * tau * 2.8 + start) - buryEnds;
       return [x, y, z];
     });
     return spline(controls, outer ? 2 : 3).map(([x, y, z]) => {
       const distance = Math.hypot(x, z);
-      const fit = Math.min(1, 1.06 / (distance || 1));
+      const fit = Math.min(1, 1.04 / (distance || 1));
       return [x * fit, Math.max(.718, y), z * fit];
     });
   }
 
   function lowerFold(index) {
     const angle = index * goldenAngle;
-    const center = circle(.65 + .13 * Math.sin(index * 2.3), 0, angle);
+    const center = circle(.68 + .13 * Math.sin(index * 2.3), 0, angle);
     const controls = Array.from({ length: 11 }, (_, point) => {
       const t = point / 10;
       const turn = angle - 1.5 + t * (4.9 + .6 * Math.sin(index));
-      const curl = .20 + .055 * Math.sin(index * 1.3 + t * tau);
+      const curl = .23 + .051 * Math.sin(index * 1.3 + t * tau);
       const x = center[0] + Math.cos(turn) * curl;
       const z = center[2] + Math.sin(turn) * curl;
-      const y = .73 + .235 * (1 - x * x - z * z) + .024 * Math.sin(t * tau + index);
-      return [x, y, z];
+      const y = .725 + .215 * (1 - x * x - z * z) + .025 * Math.sin(t * tau + index);
+      return [x, Math.max(.698, y), z];
     });
     return spline(controls, 2);
   }
 
   function noodleBed(builder) {
-    const shade = 0xc38b48;
+    // Dark, irregular support hides gaps under the pile; no high, flat sauce surface.
     const bands = 8;
     const segments = 48;
     const point = (band, segment) => {
       const t = band / bands;
       const angle = tau * (segment % segments) / segments;
-      return circle(t * (1.065 + .011 * Math.sin(angle * 11)), .946 - .269 * t * t + .009 * t * Math.sin(angle * 13 + band), angle);
+      return circle(t * (.969 + .032 * Math.sin(angle * 11)), .894 - .268 * t * t + .025 * t * Math.sin(angle * 13 + band), angle);
     };
+    const colors = [0xa37644, 0x956c3e, 0xb28955, 0x8c6137, 0xa67c4c];
     for (let segment = 0; segment < segments; segment++) {
-      builder.tri(point(0, 0), point(1, segment + 1), point(1, segment), shade);
+      builder.tri(point(0, 0), point(1, segment + 1), point(1, segment), colors[segment % colors.length]);
       for (let band = 1; band < bands; band++) {
-        builder.quad(point(band, segment), point(band, segment + 1), point(band + 1, segment + 1), point(band + 1, segment), shade);
+        const pigment = colors[(segment * 3 + band * 7) % colors.length];
+        builder.quad(point(band, segment), point(band, segment + 1), point(band + 1, segment + 1), point(band + 1, segment), pigment);
       }
     }
   }
@@ -126,10 +130,10 @@
       const angle = index * goldenAngle;
       const radius = .08 + .40 * Math.sqrt(index / 44);
       const green = index % 5 < 3;
-      const position = circle(radius, 1.077 - .18 * radius ** 2 + .02 * Math.sin(index * 2.9), angle);
+      const position = circle(radius, 1.058 - .14 * radius ** 2 + .023 * Math.sin(index * 2.9), angle);
       position[0] += green ? -.16 : .22;
       position[2] -= .10;
-      const size = .028 + .016 * (.5 + .5 * Math.sin(index * 4.07));
+      const size = .025 + .017 * (.5 + .5 * Math.sin(index * 4.07));
       if (green) scallion(builder, position, size, angle, greens[index % greens.length]);
       else builder.box(position, [size * 1.8, size, size * (1.4 + .4 * Math.sin(index))], radish[index % radish.length]);
     }
@@ -163,15 +167,42 @@
 
   window.JiangchengGL.mount(slot, api => {
     const orbit = api.orbit({ pitch: 38 * Math.PI / 180, yaw: .28, speed: 0 });
+    let startedAt, timer, pulse;
+    function step(value) {
+      if (value === lastStep) return;
+      steps[lastStep]?.removeAttribute("aria-current");
+      steps[value]?.setAttribute("aria-current", "step");
+      lastStep = value;
+    }
+    function finish() {
+      elapsed = duration;
+      coating = 1;
+      step(2);
+      button.removeAttribute("aria-disabled");
+      button.textContent = "再拌一次";
+      if (status) status.textContent = "拌匀了，浅色面条已裹上棕金色的芝麻酱。";
+      pulse?.dispose();
+      pulse = null;
+      window.clearTimeout?.(timer);
+    }
     function requestMix() {
       if (elapsed < duration) return false;
       coating = 0;
       elapsed = 0;
+      startedAt = window.performance?.now();
+      step(0);
       button.setAttribute("aria-disabled", "true");
       if (status) status.textContent = "正在从碗底翻拌…";
+      button.textContent = "翻拌中";
       api.invalidate();
+      if (elapsed < duration) {
+        // The clock still runs if GPU frames are slow or the bowl scrolls off screen.
+        pulse = window.JiangchengMotion?.raf("bowl-mix", () => api.invalidate());
+        timer = window.setTimeout?.(() => { finish(); api.invalidate(); }, duration * 1000);
+      }
       return true;
     }
+    api.signal.addEventListener("abort", () => { if (elapsed < duration) finish(); }, { once: true });
     details?.addEventListener("toggle", () => {
       if (details.open) requestMix();
     }, { signal: api.signal });
@@ -195,10 +226,10 @@
     const ground = build(shadow);
     const noodles = Array.from({ length: 6 }, (_, group) => build(builder => {
       for (let index = group; index < 47; index += 6) {
-        builder.tube(noodleStrand(index), .024 + .004 * Math.cos(index * 2), 8, noodleColors[index % noodleColors.length], true);
+        builder.tube(noodleStrand(index), .021 + .0046 * Math.cos(index * 2.4), 8, noodleColors[index % noodleColors.length], true);
       }
-      for (let index = group; index < 12; index += 6) {
-        builder.tube(lowerFold(index), .020 + .002 * Math.sin(index), 7, noodleColors[(index + 2) % noodleColors.length], true);
+      for (let index = group; index < 15; index += 6) {
+        builder.tube(lowerFold(index), .0185 + .0025 * Math.sin(index), 7, noodleColors[(index + 2) % noodleColors.length], true);
       }
     }));
     const garnish = Array.from({ length: 3 }, (_, group) => build(builder => toppings(builder, group)));
@@ -211,32 +242,24 @@
       frame.draw(bowl, { ceramic: true, shine: .37 });
 
       if (elapsed < duration) {
-        elapsed = frame.reduced ? duration : Math.min(elapsed + frame.delta, duration);
+        const wallTime = startedAt === undefined ? 0 : (window.performance.now() - startedAt) / 1000;
+        elapsed = frame.reduced ? duration : Math.min(Math.max(elapsed + frame.delta, wallTime), duration);
         const progress = elapsed / duration;
         coating = progress * progress * (3 - 2 * progress);
-        const step = progress < .19 ? 0 : progress < .76 ? 1 : 2;
-        if (step !== lastStep) {
-          steps[lastStep]?.removeAttribute("aria-current");
-          steps[step]?.setAttribute("aria-current", "step");
-          lastStep = step;
-        }
-        if (elapsed === duration) {
-          button.removeAttribute("aria-disabled");
-          button.textContent = "再拌一次";
-          if (status) status.textContent = "拌匀了，面条已裹上芝麻酱。";
-        }
+        step(progress < .19 ? 0 : progress < .76 ? 1 : 2);
+        if (elapsed === duration) finish();
       }
 
       const progress = elapsed / duration;
       const envelope = progress < 1 ? Math.sin(progress * Math.PI) : 0;
-      frame.draw(bed, { coating });
+      frame.draw(bed);
       noodles.forEach((mesh, index) => {
         const phase = progress * tau * 1.15 + index * tau / 6;
         const turn = (index % 2 ? -.52 : .61) * (envelope + coating * .19);
         frame.draw(mesh, {
           position: [0, envelope * (.058 + .055 * Math.sin(phase)), 0],
           rotation: [envelope * .058 * Math.cos(phase), turn, envelope * .045 * Math.sin(phase)],
-          coating, shine: .32
+          coating, shine: .21 + coating * .14
         });
       });
       garnish.forEach((mesh, index) => {
@@ -248,5 +271,5 @@
         });
       });
     };
-  }, { label: "热干面程序化示意，可拖动或按方向键旋转", interactive: true });
+  }, { label: "热干面程序化示意，可拖动或按方向键旋转", interactive: true, animated: false });
 })();

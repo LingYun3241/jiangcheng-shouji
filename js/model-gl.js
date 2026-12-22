@@ -209,12 +209,15 @@
       float gloss = pow(max(0.0, dot(n, normalize(key + sight))), 22.0) * material.y * .32;
       if (foodFinish >= 0.0) {
         vec2 p = objectPoint.xz + vec2(.67, -.34) * objectPoint.y;
-        float texture = noise(p * 23.0);
-        float pour = 1.0 - smoothstep(.20, .68, length((objectPoint.xz + vec2(.20, .12)) * vec2(.83, 1.3)) + (texture - .5) * .28);
-        float coverage = mix(pour * .83, .38 + texture * .35, foodFinish);
-        vec3 sauce = mix(vec3(.57, .275, .082), vec3(.9, .56, .22), texture);
+        float texture = noise(p * 26.0);
+        float pour = 1.0 - smoothstep(.17, .57, length((objectPoint.xz + vec2(.20, .12)) * vec2(.98, 1.18)) + (texture - .5) * .23);
+        float coverage = mix(pour * .91, .63 + texture * .20, foodFinish);
+        vec3 sauce = mix(vec3(.39, .215, .092), vec3(.70, .475, .25), texture);
         color = mix(color, sauce, coverage);
-        gloss *= .82 + coverage * .45;
+        // A little baked contact shade where strands tuck under the pile.
+        float depth = smoothstep(.72, 1.06, objectPoint.y);
+        color *= (.81 + depth * .19) * (.96 + .07 * noise(p * 91.0));
+        gloss *= .75 + coverage * .45;
       } else if (foodFinish < -1.5) {
         vec2 p = vec2(atan(objectPoint.z, objectPoint.x), objectPoint.y);
         float fleck = smoothstep(.88, .985, noise(p * vec2(460.0, 230.0)));

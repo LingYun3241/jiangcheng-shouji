@@ -128,7 +128,7 @@
 
   window.JiangchengGL.mount(slot, api => {
     const meshes = Object.fromEntries(Object.entries(build(api)).map(([name, shape]) => [name, api.mesh(shape)]));
-    const hero = slot.closest(".hero");
+    const hero = slot.closest("[data-pointer-parallax]") || slot.parentElement;
     let snapshot = adapter.getState();
     let light = PALETTES[snapshot.tod].map(rgb);
     let currentCamera = cameraFrom(snapshot, false);
